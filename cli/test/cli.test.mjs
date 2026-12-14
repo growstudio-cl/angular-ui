@@ -63,7 +63,7 @@ describe('init', () => {
   it('writes the config and the styles, and imports them after Tailwind', () => {
     cli('init', '--css', 'styles.css');
 
-    assert.deepEqual(JSON.parse(read('angular-ui.json')), { version: '0.1.0', dir: 'src/app/ui', css: 'styles.css' });
+    assert.deepEqual(JSON.parse(read('angular-ui.json')), { version: '0.1.1', dir: 'src/app/ui', css: 'styles.css' });
     assert.ok(existsSync(join(project, 'src/app/ui/styles/theme.css')));
     assert.match(read('styles.css'), /^@import 'tailwindcss';\n@import '\.\/src\/app\/ui\/styles\/angular-ui\.css';/);
     assert.ok(output.some((line) => line.includes('npm install tailwindcss @tailwindcss/postcss')));

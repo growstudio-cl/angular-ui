@@ -55,7 +55,7 @@ Las fuentes son Figtree y DM Sans (`@fontsource-variable/figtree` y `@fontsource
 | `npm run build` | Compila los componentes y arma el paquete del CLI en `dist/cli` |
 
 - El código fuente de los componentes está en `projects/angular-ui/src/lib`; el catálogo se genera desde ahí con `scripts/build-registry.mjs`.
-- Para publicar una versión: sube `version` en `cli/package.json` y crea un release en GitHub. La acción publica en npm.
+- Para publicar una versión: sube `version` en `cli/package.json`, súbelo a `main` y crea un release `v<versión>` en GitHub. La acción publica en npm con trusted publishing (sin tokens) y falla si la versión no coincide con el release.
 - Las reglas del proyecto están en [CONTEXT.md](CONTEXT.md).
 
 ## Licencia

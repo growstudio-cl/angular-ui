@@ -1,16 +1,40 @@
 {
   "name": "@growstudio/angular-ui",
-  "version": "0.1.0",
-  "description": "Componentes Angular con Tailwind CSS que se copian a tu proyecto, para que el código sea tuyo.",
-  "keywords": ["angular", "tailwind", "tailwindcss", "ui", "components", "design-system", "cli", "signals"],
+  "version": "0.1.1",
+  "description": "Componentes Angular con Tailwind CSS que se copian a tu proyecto, para que el c\u00f3digo sea tuyo.",
+  "keywords": [
+    "angular",
+    "tailwind",
+    "tailwindcss",
+    "ui",
+    "components",
+    "design-system",
+    "cli",
+    "signals"
+  ],
   "license": "MIT",
   "author": "Grow Studio SpA",
   "homepage": "https://github.com/growstudio-cl/angular-ui#readme",
-  "repository": { "type": "git", "url": "git+https://github.com/growstudio-cl/angular-ui.git" },
-  "bugs": { "url": "https://github.com/growstudio-cl/angular-ui/issues" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/growstudio-cl/angular-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/growstudio-cl/angular-ui/issues"
+  },
   "type": "module",
-  "bin": { "angular-ui": "bin/angular-ui.mjs" },
-  "files": ["bin", "src", "registry"],
-  "engines": { "node": ">=20.12" },
-  "publishConfig": { "access": "public" }
+  "bin": {
+    "angular-ui": "bin/angular-ui.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "registry"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

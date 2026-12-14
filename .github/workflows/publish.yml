@@ -4,6 +4,10 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -14,10 +18,11 @@ jobs:
           node-version: 24
           cache: npm
           registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
       - run: npm ci
-      - run: npm test -- --watch=false
+      - run: npm test
       - run: npm run build
+      - name: Comprobar que la versión coincide con el release
+        run: test "v$(node -p "require('./cli/package.json').version")" = "$GITHUB_REF_NAME"
       - run: npm publish
         working-directory: dist/cli
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

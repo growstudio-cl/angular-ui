@@ -13,7 +13,7 @@ import { ValidationError } from '@angular/forms/signals';
 
 import { UiCalendar } from '../calendar/calendar';
 import { FIELD_CLASSES, LABEL_CLASSES } from '../field-classes';
-import { AnchoredPanel } from '../popover/anchored-panel';
+import { AnchoredPanel, POPOVER_MODE } from '../popover/anchored-panel';
 
 const PANEL_WIDTH = 278;
 const PANEL_HEIGHT = 340;
@@ -62,6 +62,7 @@ export abstract class DateField {
   protected readonly labelClasses = LABEL_CLASSES;
   protected readonly triggerClasses = `flex items-center justify-between h-11 text-left cursor-pointer gap-2 ${FIELD_CLASSES}`;
   protected readonly id = `ui-date-${nextId++}`;
+  protected readonly popoverMode = POPOVER_MODE;
   protected readonly isOpen = this.popover.isOpen;
   protected readonly position = this.popover.position;
   protected readonly showError = computed(() => this.touched() && this.invalid());

@@ -22,6 +22,11 @@
                 "glob": "*.css",
                 "input": "projects/angular-ui/styles",
                 "output": "styles"
+              },
+              {
+                "glob": "LICENSE",
+                "input": ".",
+                "output": "."
               }
             ]
           },

@@ -62,8 +62,16 @@ export class UiSheet extends ModalBase {
     if (!this.draggable()) return;
 
     this.dragStart = event.clientY;
-    (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+    this.capture(event);
     this.dialog().nativeElement.classList.add('dragging');
+  }
+
+  private capture(event: PointerEvent): void {
+    try {
+      (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+    } catch {
+      return;
+    }
   }
 
   protected drag(event: PointerEvent): void {

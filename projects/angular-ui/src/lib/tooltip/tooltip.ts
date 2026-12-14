@@ -1,5 +1,7 @@
 import { DestroyRef, Directive, ElementRef, inject, input } from '@angular/core';
 
+import { POPOVER_MODE } from '../popover/anchored-panel';
+
 export type UiTooltipPosition = 'top' | 'bottom' | 'left' | 'right';
 
 const CLASSES = 'w-max max-w-60 font-medium text-xs text-on-primary leading-snug m-0 px-2.5 py-1.5 rounded-lg shadow-lg overflow-visible pointer-events-none border-0 bg-primary fixed inset-auto z-50';
@@ -53,7 +55,7 @@ export class UiTooltip {
     tooltip.className = CLASSES;
     tooltip.textContent = this.text();
     tooltip.setAttribute('role', 'tooltip');
-    tooltip.setAttribute('popover', 'manual');
+    if (POPOVER_MODE) tooltip.setAttribute('popover', POPOVER_MODE);
     (this.anchor.closest('dialog') ?? document.body).appendChild(tooltip);
     tooltip.showPopover?.();
     this.tooltip = tooltip;

@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 
-import { AnchoredPanel } from '../popover/anchored-panel';
+import { AnchoredPanel, POPOVER_MODE } from '../popover/anchored-panel';
 
 const SPACE = 280;
 const ITEMS = '[role^="menuitem"]:not([disabled]):not([aria-disabled="true"])';
@@ -54,6 +54,7 @@ export class UiDropdownMenu {
 
   protected readonly content = contentChild.required(UiMenuContent);
   protected readonly id = `ui-menu-${nextId++}`;
+  protected readonly popoverMode = POPOVER_MODE;
   readonly isOpen = this.popover.isOpen;
   protected readonly position = this.popover.position;
   protected readonly maxHeight = signal(SPACE);

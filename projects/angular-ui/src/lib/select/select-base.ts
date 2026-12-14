@@ -13,7 +13,7 @@ import {
 import { ValidationError } from '@angular/forms/signals';
 
 import { FIELD_CLASSES, LABEL_CLASSES } from '../field-classes';
-import { AnchoredPanel } from '../popover/anchored-panel';
+import { AnchoredPanel, POPOVER_MODE } from '../popover/anchored-panel';
 
 export interface UiSelectOption {
   value: string;
@@ -79,6 +79,7 @@ export abstract class SelectBase {
 
   protected readonly labelClasses = LABEL_CLASSES;
   protected readonly id = `ui-select-${nextId++}`;
+  protected readonly popoverMode = POPOVER_MODE;
   private readonly popover = new AnchoredPanel(
     this.host,
     () => this.trigger().nativeElement,

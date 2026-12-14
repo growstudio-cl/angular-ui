@@ -21,6 +21,14 @@ import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
     </header>
 
     <section className="flex flex-col gap-4">
+      <h2 className="font-semibold text-lg">Empezar</h2>
+      <p className="text-sm text-muted">Los componentes se copian a tu proyecto: el código es tuyo y lo puedes cambiar.</p>
+      <pre className="text-[13px] text-on-inverse leading-relaxed m-0 p-5 rounded-2xl overflow-x-auto bg-inverse">
+        <code>{`npx @growstudio/angular-ui init\nnpx @growstudio/angular-ui add button input dialog`}</code>
+      </pre>
+    </section>
+
+    <section className="flex flex-col gap-4">
       <h2 className="font-semibold text-lg">Qué hay</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {[

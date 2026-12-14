@@ -4,7 +4,7 @@
   "compileOnSave": false,
   "compilerOptions": {
     "paths": {
-      "angular-ui": [
+      "angular-ui-source": [
         "./dist/angular-ui"
       ]
     },

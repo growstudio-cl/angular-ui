@@ -7,6 +7,9 @@ export interface PanelPosition {
   bottom: number | null;
 }
 
+export const POPOVER_MODE =
+  typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype ? 'manual' : null;
+
 const GAP = 4;
 const MARGIN = 8;
 

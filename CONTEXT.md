@@ -1,6 +1,6 @@
 # CONTEXT: reglas del proyecto
 
-**angular-ui**: librería de componentes para **Angular 22 + Tailwind 4**, documentada en **Storybook**. La usan los paneles y tiendas como dependencia.
+**@growstudio/angular-ui**: componentes para **Angular 22 + Tailwind 4**, documentados en **Storybook**. Como shadcn, no se instalan como dependencia: un CLI (`npx @growstudio/angular-ui add button`) copia el código al proyecto, que pasa a ser de quien lo usa.
 
 ## 1. Orden de las clases de Tailwind
 
@@ -44,7 +44,9 @@ El código debe explicarse con buenos nombres. Lo que necesite explicación se d
 
 ## 4. Componentes
 
-- Viven en `projects/angular-ui/src/lib/<nombre>/` y se exportan en `projects/angular-ui/src/public-api.ts`.
+- Viven en `projects/angular-ui/src/lib/<nombre>/`. Cada carpeta es un componente que el CLI puede copiar.
+- Entre componentes se importan con rutas relativas (`../button/button`): así funcionan igual al copiarlos. Las dependencias se calculan solas a partir de esas importaciones.
+- Nada de alias (`@/`) ni paquetes externos aparte de Angular y rxjs.
 - Selector con prefijo `ui-` y clase `Ui<Nombre>`: `ui-input`, `ui-button`.
 - **Sin librerías de UI, íconos ni utilidades de clases.** Antes de agregar una dependencia, preguntar.
 - Íconos como SVG en línea.
@@ -181,13 +183,14 @@ No hay modo oscuro todavía.
 
 | Comando | Qué hace |
 |---|---|
-| `npm run build` | Compila la librería en `dist/angular-ui` |
+| `npm run build` | Compila los componentes y arma el CLI con su catálogo en `dist/cli` |
 | `npm run storybook` | Storybook en el puerto 6006 |
 | `npm run build-storybook` | Storybook estático en `storybook-static` |
-| `npm test` | Revisa los colores y corre los tests |
+| `npm test` | Revisa los colores y corre las pruebas del CLI y de los componentes |
 
-- Estructura: componentes en `projects/angular-ui/src/lib`, estilos en `projects/angular-ui/styles`, páginas de Storybook en `docs` y logos en `public/brand`.
-- Lo que no esté en `public-api.ts` es interno y puede cambiar.
+- Estructura: componentes en `projects/angular-ui/src/lib`, estilos en `projects/angular-ui/styles`, CLI en `cli/`, páginas de Storybook en `docs` y logos en `public/brand`.
+- Versiones con SemVer en `cli/package.json`. Se publica creando un release en GitHub.
+- Las pruebas de los componentes también corren en el proyecto de quien las copia con `--with-tests`: no dependen de nada del repositorio.
 
 ## 8. Git y secretos
 

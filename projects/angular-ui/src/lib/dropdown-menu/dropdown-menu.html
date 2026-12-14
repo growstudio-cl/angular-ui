@@ -5,7 +5,7 @@
 @if (isOpen()) {
   <div
     #panel
-    popover="manual"
+    [attr.popover]="popoverMode"
     role="menu"
     tabindex="-1"
     class="text-ink text-left m-0 p-1 rounded-xl shadow-lg overflow-y-auto outline-none border border-line bg-surface fixed inset-auto z-50"

@@ -30,7 +30,7 @@
   @if (isOpen()) {
     <div
       #panel
-      popover="manual"
+      [attr.popover]="popoverMode"
       class="flex flex-col text-ink m-0 p-0 rounded-xl shadow-lg overflow-hidden border border-line bg-surface fixed inset-auto z-50"
       [style.left.px]="position().left"
       [style.width.px]="position().width"

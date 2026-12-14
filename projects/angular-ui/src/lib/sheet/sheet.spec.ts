@@ -103,6 +103,18 @@ describe('UiSheet', () => {
     expect(footer()).toContain('sm:justify-end');
   });
 
+  it('still drags when the pointer cannot be captured', async () => {
+    const { element, openIt, drag, host } = await setup('bottom');
+    await openIt();
+    const zone = element.querySelector<HTMLElement>('[data-drag]')!;
+    zone.setPointerCapture = () => {
+      throw new DOMException('No active pointer', 'NotFoundError');
+    };
+
+    await drag(160);
+    expect(host.open()).toBe(false);
+  });
+
   it('closes the drawer on a long drag and bounces back on a short one', async () => {
     const { element, dialog, openIt, drag, host } = await setup('bottom');
 

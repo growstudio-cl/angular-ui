@@ -1,0 +1,211 @@
+<div class="flex flex-wrap items-end empty:hidden mb-3 gap-2">
+  @if (searchable()) {
+    <div class="flex-1 min-w-48 max-w-xs relative">
+      <svg class="size-4 text-subtle pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <input
+        #searchBox
+        type="search"
+        autocomplete="off"
+        [class]="searchClasses"
+        [attr.aria-label]="searchPlaceholder()"
+        [placeholder]="searchPlaceholder()"
+        [value]="search()"
+        (input)="onSearch(searchBox.value)"
+      />
+    </div>
+  }
+  @if (columnToggle()) {
+    <ui-dropdown-menu [width]="200">
+      <ui-button menu-trigger variant="outline" size="sm">Columnas</ui-button>
+      <ng-template uiMenuContent>
+        @for (column of hideableColumns(); track column.key) {
+          <button
+            uiMenuCheckbox
+            [checked]="!hidden().includes(column.key)"
+            (checkedChange)="toggleColumn(column.key, $event)"
+          >{{ column.label }}</button>
+        }
+      </ng-template>
+    </ui-dropdown-menu>
+  }
+  <ng-content select="[table-filters]" />
+  <div class="flex items-center empty:hidden ml-auto gap-2">
+    <ng-content select="[table-actions]" />
+  </div>
+</div>
+
+@if (selectable() && selectedCount() > 0) {
+  <div class="flex flex-wrap items-center justify-between min-h-12 px-3 py-1.5 mb-3 rounded-xl gap-2 bg-surface-muted">
+    <p class="font-medium text-[13px]" role="status">
+      {{ selectedCount() === 1 ? '1 fila seleccionada' : selectedCount() + ' filas seleccionadas' }}
+    </p>
+    <div class="flex items-center gap-2">
+      <ng-content select="[table-bulk]" />
+      <ui-button variant="outline" size="xs" (click)="clearSelection()">Quitar selección</ui-button>
+    </div>
+  </div>
+}
+
+<div class="rounded-xl overflow-x-auto border border-line bg-surface">
+  <table class="w-full text-left border-collapse" [attr.aria-label]="label()" [attr.aria-busy]="loading() || null">
+    <thead>
+      <tr>
+        @if (selectable()) {
+          <th scope="col" class="w-12 px-4">
+            <ui-checkbox
+              label="Seleccionar todas las filas de la página"
+              [hideLabel]="true"
+              [checked]="allSelected()"
+              [indeterminate]="someSelected()"
+              [disabled]="loading() || !pageRows().length"
+              (checkedChange)="togglePage($event)"
+            />
+          </th>
+        }
+        @for (column of visibleColumns(); track column.key) {
+          <th
+            scope="col"
+            class="h-10 font-semibold text-[13px] text-ink whitespace-nowrap px-4"
+            [class.text-right]="column.align === 'end'"
+            [attr.aria-sort]="ariaSort(column)"
+          >
+            @if (column.sortable) {
+              <button
+                type="button"
+                class="inline-flex items-center rounded-md cursor-pointer gap-1"
+                (click)="toggleSort(column)"
+              >
+                {{ column.label }}
+                <svg class="shrink-0 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  @switch (ariaSort(column)) {
+                    @case ('ascending') {
+                      <path d="M12 19V5m-6 6 6-6 6 6" />
+                    }
+                    @case ('descending') {
+                      <path d="M12 5v14m6-6-6 6-6-6" />
+                    }
+                    @default {
+                      <path d="m7 15 5 5 5-5M7 9l5-5 5 5" />
+                    }
+                  }
+                </svg>
+              </button>
+            } @else {
+              {{ column.label }}
+            }
+          </th>
+        }
+        @if (actions().length) {
+          <th scope="col" class="w-14 px-3"><span class="sr-only">Acciones</span></th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (loading()) {
+        @for (index of skeletonRows(); track index) {
+          <tr>
+            @if (selectable()) {
+              <td class="h-13 px-4 border-t border-line-subtle"></td>
+            }
+            @for (column of visibleColumns(); track column.key) {
+              <td class="h-13 px-4 border-t border-line-subtle"><ui-skeleton /></td>
+            }
+            @if (actions().length) {
+              <td class="h-13 px-3 border-t border-line-subtle"></td>
+            }
+          </tr>
+        }
+      } @else {
+        @for (row of pageRows(); track rowId()(row)) {
+          <tr class="transition-colors hover:bg-surface-subtle" [class.bg-surface-muted]="isSelected(row)">
+            @if (selectable()) {
+              <td class="h-13 px-4 border-t border-line-subtle">
+                <ui-checkbox
+                  [label]="'Seleccionar ' + rowName(row)"
+                  [hideLabel]="true"
+                  [checked]="isSelected(row)"
+                  (checkedChange)="toggleRow(row, $event)"
+                />
+              </td>
+            }
+            @for (column of visibleColumns(); track column.key) {
+              <td
+                class="h-13 text-[13px] whitespace-nowrap px-4 py-2 border-t border-line-subtle"
+                [class.text-right]="column.align === 'end'"
+                [class.tabular-nums]="column.align === 'end'"
+                [class.font-semibold]="column.bold"
+              >
+                @if (templates().get(column.key); as template) {
+                  <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="{ $implicit: row }" />
+                } @else {
+                  {{ text(column, row) }}
+                }
+              </td>
+            }
+            @if (actions().length) {
+              <td class="h-13 text-right px-3 border-t border-line-subtle">
+                <ui-dropdown-menu align="end" [width]="180">
+                  <ui-button menu-trigger variant="ghost" size="xs" [iconOnly]="true" [label]="'Acciones de ' + rowName(row)">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <circle cx="5" cy="12" r="1.75" />
+                      <circle cx="12" cy="12" r="1.75" />
+                      <circle cx="19" cy="12" r="1.75" />
+                    </svg>
+                  </ui-button>
+                  <ng-template uiMenuContent>
+                    @for (action of actions(); track action.label) {
+                      <button
+                        uiMenuItem
+                        [uiMenuItemVariant]="action.danger ? 'danger' : 'default'"
+                        [disabled]="action.disabled?.(row) ?? false"
+                        (click)="action.run(row)"
+                      >{{ action.label }}</button>
+                    }
+                  </ng-template>
+                </ui-dropdown-menu>
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td class="h-40 font-medium text-[13px] text-ink text-center px-4 border-t border-line-subtle" [attr.colspan]="columnCount()">
+              <svg class="size-7 text-ink mx-auto mb-3" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  @if (search()) {
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                  } @else {
+                    <path d="M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z" />
+                  }
+                </svg>
+              {{ search() ? 'Sin resultados para "' + search() + '"' : emptyText() }}
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (paginated() && !loading() && totalRows() > 0) {
+  <div class="flex flex-wrap items-center justify-between text-[13px] text-muted mt-3 gap-3">
+    <p>{{ totalRows() === 1 ? '1 resultado' : totalRows() + ' resultados' }}</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <ui-dropdown-menu align="end" [width]="160">
+        <ui-button menu-trigger variant="outline" size="sm">{{ pageSize() }} por página</ui-button>
+        <ng-template uiMenuContent>
+          @for (size of pageSizes(); track size) {
+            <button uiMenuRadio [checked]="pageSize() === size" (click)="setPageSize(size)">{{ size }} filas</button>
+          }
+        </ng-template>
+      </ui-dropdown-menu>
+      <p class="tabular-nums" role="status">Página {{ currentPage() }} de {{ pageCount() }}</p>
+      <div class="flex items-center gap-1.5">
+        <ui-button variant="outline" size="sm" [disabled]="currentPage() === 1" (click)="goTo(currentPage() - 1)">Anterior</ui-button>
+        <ui-button variant="outline" size="sm" [disabled]="currentPage() === pageCount()" (click)="goTo(currentPage() + 1)">Siguiente</ui-button>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,55 @@
+<div class="flex flex-col" [class.gap-2]="variant() === 'card'" (keydown)="onKeydown($event)">
+  @for (item of items(); track item.value()) {
+    <div
+      data-item
+      class="border-line"
+      [class.border-b]="variant() === 'line'"
+      [class.border]="variant() === 'card'"
+      [class.rounded-xl]="variant() === 'card'"
+      [class.bg-surface]="variant() === 'card'"
+    >
+      <h3 class="m-0">
+        <button
+          type="button"
+          class="flex items-center justify-between w-full font-semibold text-sm text-ink text-left py-4 rounded-lg cursor-pointer gap-4 disabled:text-faint disabled:cursor-default"
+          [class.px-4]="variant() === 'card'"
+          [id]="id + '-trigger-' + item.value()"
+          [attr.data-trigger]="id"
+          [attr.aria-expanded]="isOpen(item)"
+          [attr.aria-controls]="id + '-panel-' + item.value()"
+          [disabled]="item.disabled()"
+          (click)="toggle(item)"
+        >
+          <span class="flex flex-col min-w-0 gap-0.5">
+            {{ item.label() }}
+            @if (item.description()) {
+              <span class="font-normal text-[13px] text-subtle">{{ item.description() }}</span>
+            }
+          </span>
+          <svg class="shrink-0 size-4 transition-transform duration-200 motion-reduce:transition-none" [class.rotate-180]="isOpen(item)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </h3>
+      <div
+        data-panel
+        role="region"
+        class="grid transition-[grid-template-rows,visibility] duration-200 ease-out motion-reduce:transition-none"
+        [class.grid-rows-[1fr]]="isOpen(item)"
+        [class.grid-rows-[0fr]]="!isOpen(item)"
+        [class.invisible]="!isOpen(item)"
+        [id]="id + '-panel-' + item.value()"
+        [attr.inert]="isOpen(item) ? null : ''"
+        [attr.aria-labelledby]="id + '-trigger-' + item.value()"
+      >
+        <div class="min-h-0 overflow-hidden">
+          @if (opened().has(item.value())) {
+            <div class="text-sm text-muted leading-relaxed pb-4" [class.px-4]="variant() === 'card'">
+              <ng-container [ngTemplateOutlet]="item.template" />
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

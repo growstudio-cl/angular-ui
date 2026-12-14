@@ -1,0 +1,106 @@
+@if (isMobile()) {
+  <dialog #drawer class="drawer h-dvh max-h-none w-72 max-w-[85vw] m-0 p-0" aria-label="Menú lateral" (cancel)="$event.preventDefault(); mobileOpen.set(false)" (close)="mobileOpen.set(false)" (click)="onBackdrop($event)">
+    @if (mobileOpen()) {
+      <div class="flex flex-col h-full" [class]="look().panel">
+        <ng-container [ngTemplateOutlet]="content" />
+      </div>
+    }
+  </dialog>
+} @else {
+  <aside class="flex flex-col h-full border-r" aria-label="Menú lateral" [class]="look().panel" [class.w-64]="!compact()" [class.w-16]="compact()">
+    <ng-container [ngTemplateOutlet]="content" />
+  </aside>
+}
+
+<ng-template #content>
+  <div class="shrink-0 px-5 pt-5 pb-4 empty:hidden" [class.hidden]="compact()">
+    <ng-content select="[sidebar-brand]" />
+  </div>
+  <div class="justify-center shrink-0 pt-5 pb-4 empty:hidden" [class.hidden]="!compact()" [class.flex]="compact()">
+    <ng-content select="[sidebar-mark]" />
+  </div>
+
+  <nav class="flex flex-col flex-1 min-h-0 p-3 overflow-y-auto gap-3" aria-label="Secciones">
+    @for (section of sections(); track $index; let first = $first) {
+      <div role="group" [attr.aria-label]="section.label || null">
+        @if (showLabels() && section.label && !compact()) {
+          <p class="font-medium text-xs px-2.5 mb-1" aria-hidden="true" [class]="look().muted">{{ section.label }}</p>
+        } @else if (!first) {
+          <div class="mx-2.5 mb-3 border-t" [class]="look().line"></div>
+        }
+
+        <ul class="flex flex-col gap-0.5">
+          @for (item of section.items; track item.label) {
+            <li>
+              @if (item.children && compact()) {
+                <ui-dropdown-menu class="flex justify-center">
+                  <button menu-trigger type="button" class="grid place-items-center size-10 rounded-lg transition-colors cursor-pointer" [class]="look().item" [class.bg-surface-muted]="hasActiveChild(item) && variant() === 'default'" [attr.aria-label]="item.label" [uiTooltip]="item.label" uiTooltipPosition="right">
+                    <ng-container [ngTemplateOutlet]="icon" [ngTemplateOutletContext]="{ $implicit: item.icon }" />
+                  </button>
+                  <ng-template uiMenuContent>
+                    <ui-menu-label>{{ item.label }}</ui-menu-label>
+                    @for (child of item.children; track child.link) {
+                      <a uiMenuItem [routerLink]="child.link">{{ child.label }}</a>
+                    }
+                  </ng-template>
+                </ui-dropdown-menu>
+              } @else if (item.children) {
+                <button type="button" class="flex items-center w-full h-9 font-medium text-left text-[13px] px-2.5 rounded-lg transition-colors gap-3 cursor-pointer" [class]="look().item" [class.font-semibold]="hasActiveChild(item)" [attr.aria-expanded]="isExpanded(item)" (click)="toggleItem(item)">
+                  <ng-container [ngTemplateOutlet]="icon" [ngTemplateOutletContext]="{ $implicit: item.icon }" />
+                  <span class="flex-1 truncate">{{ item.label }}</span>
+                  <svg class="shrink-0 transition-transform" [class.rotate-90]="isExpanded(item)" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+                </button>
+                @if (isExpanded(item)) {
+                  <ul class="flex flex-col ml-[19px] pl-3 mt-0.5 gap-0.5 border-l" [class]="look().line">
+                    @for (child of item.children; track child.link) {
+                      <li>
+                        <a class="block font-medium text-[13px] px-2.5 py-2 rounded-lg transition-colors truncate" [routerLink]="child.link" [class]="isActive(child.link) ? look().active : look().item" [attr.aria-current]="isActive(child.link) ? 'page' : null" (click)="mobileOpen.set(false)">{{ child.label }}</a>
+                      </li>
+                    }
+                  </ul>
+                }
+              } @else {
+                <a
+                  class="flex items-center h-9 font-medium text-[13px] rounded-lg transition-colors gap-3 relative"
+                  [class]="isActive(item.link) ? look().active : look().item"
+                  [class.px-2.5]="!compact()"
+                  [class.justify-center]="compact()"
+                  [class.w-10]="compact()"
+                  [class.mx-auto]="compact()"
+                  [routerLink]="item.link"
+                  [uiTooltip]="compact() ? item.label : ''"
+                  uiTooltipPosition="right"
+                  [attr.aria-label]="compact() ? item.label : null"
+                  [attr.aria-current]="isActive(item.link) ? 'page' : null"
+                  (click)="mobileOpen.set(false)"
+                >
+                  <ng-container [ngTemplateOutlet]="icon" [ngTemplateOutletContext]="{ $implicit: item.icon }" />
+                  @if (!compact()) {
+                    <span class="flex-1 truncate">{{ item.label }}</span>
+                  }
+                  @if (item.badge) {
+                    @if (compact()) {
+                      <span class="size-2 rounded-full bg-brand absolute right-1.5 top-1.5"></span>
+                    } @else {
+                      <span class="font-medium text-[11px] px-1.5 rounded-full border" [class]="look().line">{{ item.badge }}</span>
+                    }
+                  }
+                </a>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </nav>
+
+  <div class="shrink-0 p-3 border-t empty:hidden" [class]="look().line" [class.hidden]="compact()">
+    <ng-content select="[sidebar-footer]" />
+  </div>
+</ng-template>
+
+<ng-template #icon let-path>
+  <svg class="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path [attr.d]="path" />
+  </svg>
+</ng-template>

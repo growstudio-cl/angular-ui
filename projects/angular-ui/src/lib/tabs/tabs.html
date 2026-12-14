@@ -1,0 +1,46 @@
+<div
+  role="tablist"
+  class="flex overflow-x-auto"
+  [class.gap-4]="variant() === 'line'"
+  [class.border-b]="variant() === 'line'"
+  [class.inline-flex]="variant() === 'pill'"
+  [class.p-1]="variant() === 'pill'"
+  [class.rounded-full]="variant() === 'pill'"
+  [class.gap-1]="variant() === 'pill'"
+  [class.bg-surface-muted]="variant() === 'pill'"
+  (keydown)="onKeydown($event)"
+>
+  @for (tab of tabs(); track tab.value()) {
+    @let selected = active() === tab;
+    <button
+      type="button"
+      role="tab"
+      class="shrink-0 font-medium text-sm transition-colors cursor-pointer disabled:text-ghost disabled:cursor-default"
+      [class.pb-2]="variant() === 'line'"
+      [class.border-b-2]="variant() === 'line'"
+      [class.border-transparent]="variant() === 'line' && !selected"
+      [class.border-primary]="variant() === 'line' && selected"
+      [class.px-4]="variant() === 'pill'"
+      [class.py-1.5]="variant() === 'pill'"
+      [class.rounded-full]="variant() === 'pill'"
+      [class.shadow-xs]="variant() === 'pill' && selected"
+      [class.bg-surface]="variant() === 'pill' && selected"
+      [class.text-ink]="selected"
+      [class.text-subtle]="!selected && !tab.disabled()"
+      [id]="id + '-tab-' + tab.value()"
+      [attr.aria-selected]="selected"
+      [attr.aria-controls]="id + '-panel'"
+      [tabindex]="selected ? 0 : -1"
+      [disabled]="tab.disabled()"
+      (click)="value.set(tab.value())"
+    >
+      {{ tab.label() }}
+    </button>
+  }
+</div>
+
+@if (active(); as tab) {
+  <div role="tabpanel" [id]="id + '-panel'" [attr.aria-labelledby]="id + '-tab-' + tab.value()">
+    <ng-container [ngTemplateOutlet]="tab.template" />
+  </div>
+}

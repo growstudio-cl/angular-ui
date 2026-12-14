@@ -1,0 +1,23 @@
+@if (showLabel() || showValue()) {
+  <div class="flex items-baseline justify-between text-[13px] mb-1.5 gap-3">
+    <span class="font-medium text-ink">{{ showLabel() ? label() : '' }}</span>
+    @if (showValue() && !indeterminate()) {
+      <span class="text-muted tabular-nums">{{ percent() }}%</span>
+    }
+  </div>
+}
+<div
+  role="progressbar"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  [class]="trackClasses()"
+  [attr.aria-label]="label()"
+  [attr.aria-valuenow]="indeterminate() ? null : percent()"
+>
+  <div
+    class="bar"
+    [class]="barClasses()"
+    [class.indeterminate]="indeterminate()"
+    [style.transform]="indeterminate() ? null : 'translateX(' + (percent() - 100) + '%)'"
+  ></div>
+</div>

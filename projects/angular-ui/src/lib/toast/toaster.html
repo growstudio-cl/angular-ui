@@ -1,0 +1,70 @@
+<section class="flex flex-col items-center sm:items-end p-4 sm:p-6 pointer-events-none gap-2 fixed inset-x-0 bottom-0 z-[60]" aria-label="Notificaciones">
+  @for (toast of service.toasts(); track toast.id) {
+    @let look = style(toast);
+    <div
+      class="toast flex items-start w-full max-w-[356px] p-4 rounded-xl shadow-[0_12px_32px_-12px_rgb(0_0_0/0.25)] pointer-events-auto gap-3 border"
+      [class]="look.box"
+      [class.leaving]="toast.leaving"
+      (mouseenter)="service.pause(toast.id)"
+      (mouseleave)="service.resume(toast.id)"
+      (focusin)="service.pause(toast.id)"
+      (focusout)="service.resume(toast.id)"
+    >
+      @if (toast.tone === 'loading') {
+        <ui-spinner class="my-[6px]" size="sm" label="" [class]="look.title" />
+      } @else if (toast.icon !== false) {
+        <svg class="shrink-0 my-[5px]" [class]="look.title" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path [attr.d]="icons[toast.tone]" />
+        </svg>
+      }
+      <div class="flex-1 min-w-0">
+        <p class="font-semibold text-[13px] leading-5 py-1" [class]="look.title">{{ toast.title }}</p>
+        @if (toast.description) {
+          <p class="text-[13px] leading-snug" [class]="look.description">{{ toast.description }}</p>
+        }
+      </div>
+      @if (toast.actions?.length) {
+        <div class="flex shrink-0 self-center gap-1.5">
+          @for (action of toast.actions; track action.label; let first = $first) {
+            <ui-button size="xs" [variant]="look.actions[first ? 0 : 1]" (click)="runAction(toast, action)">
+              {{ action.label }}
+            </ui-button>
+          }
+        </div>
+      }
+      @if (toast.tone !== 'loading' && (toast.actions?.length ?? 0) < 2) {
+        <button
+          type="button"
+          class="grid shrink-0 place-items-center size-7 -mr-1 rounded-full transition-colors cursor-pointer"
+          [class]="look.close"
+          [class.self-center]="toast.actions?.length"
+          aria-label="Cerrar aviso"
+          (click)="service.dismiss(toast.id)"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      }
+    </div>
+  }
+</section>
+
+<div class="sr-only" role="status">
+  @if (service.announcement(); as message) {
+    @if (!message.urgent) {
+      @for (item of [message]; track item.key) {
+        <p>{{ item.text }}</p>
+      }
+    }
+  }
+</div>
+<div class="sr-only" role="alert">
+  @if (service.announcement(); as message) {
+    @if (message.urgent) {
+      @for (item of [message]; track item.key) {
+        <p>{{ item.text }}</p>
+      }
+    }
+  }
+</div>

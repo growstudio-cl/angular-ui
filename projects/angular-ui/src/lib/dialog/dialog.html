@@ -1,0 +1,47 @@
+<dialog
+  #dialog
+  class="w-[calc(100%-2rem)] text-ink m-auto p-0 rounded-2xl shadow-xl overflow-hidden border-0 bg-surface"
+  [class]="sizes[size()]"
+  [attr.role]="alert() ? 'alertdialog' : null"
+  [attr.aria-labelledby]="id + '-title'"
+  [attr.aria-describedby]="description() ? id + '-description' : null"
+  (cancel)="onCancel($event)"
+  (close)="onNativeClose()"
+  (pointerdown)="onPointerDown($event)"
+  (click)="onClick($event)"
+>
+  @if (rendered()) {
+    <div class="flex flex-col max-h-[calc(100dvh-2rem)] py-6 gap-4 relative">
+      <div class="flex flex-col shrink-0 pl-6 pr-14 gap-1.5">
+        <h2 class="font-semibold text-lg leading-tight" [id]="id + '-title'">{{ title() }}</h2>
+        @if (description()) {
+          <p class="text-sm text-muted" [id]="id + '-description'">{{ description() }}</p>
+        }
+      </div>
+
+      <div class="min-h-0 px-6 overflow-y-auto empty:hidden">
+        @if (lazy(); as content) {
+          <ng-container [ngTemplateOutlet]="content.template" />
+        }
+        <ng-content />
+      </div>
+
+      <div class="flex flex-col-reverse sm:flex-row sm:justify-end shrink-0 px-6 gap-2 empty:hidden">
+        <ng-content select="[dialog-footer]" />
+      </div>
+
+      @if (!alert()) {
+        <button
+          type="button"
+          class="grid place-items-center size-8 text-subtle rounded-full transition-colors cursor-pointer absolute right-3 top-3 hover:text-ink hover:bg-surface-muted"
+          aria-label="Cerrar"
+          (click)="open.set(false)"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      }
+    </div>
+  }
+</dialog>

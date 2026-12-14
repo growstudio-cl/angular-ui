@@ -1,0 +1,139 @@
+<figure class="m-0">
+  <figcaption class="sr-only">{{ label() }}</figcaption>
+
+  <div class="flex gap-2" [class.mt-8]="hasBadge()">
+    @if (yAxis()) {
+      <div class="w-10 text-[11px] text-subtle text-right tabular-nums relative" aria-hidden="true" [style.height.px]="height()">
+        @for (tick of ticks(); track tick) {
+          <span class="leading-none absolute right-0 translate-y-1/2" [style.bottom.%]="(tick / top()) * 100">{{ formatAxis(tick) }}</span>
+        }
+      </div>
+    }
+
+    <div class="flex-1 min-w-0">
+      <div
+        #plot
+        tabindex="0"
+        role="group"
+        class="relative"
+        [attr.aria-label]="label() + '. Usa las flechas para recorrer los datos.'"
+        [style.height.px]="height()"
+        (pointermove)="onPointer($event, plot)"
+        (pointerleave)="active.set(null)"
+        (keydown)="onKeydown($event)"
+        (blur)="active.set(null)"
+      >
+        @if (gridlines()) {
+          @for (tick of ticks(); track tick) {
+            <div data-grid class="border-t border-line absolute inset-x-0" aria-hidden="true" [class.border-dashed]="tick > 0" [style.bottom.%]="(tick / top()) * 100"></div>
+          }
+        }
+
+        @if (type() === 'bar') {
+          <div class="flex items-end size-full relative" aria-hidden="true">
+            @for (column of columns(); track $index; let index = $index) {
+              <div data-column class="flex justify-center flex-1 min-w-0 h-full px-1.5 gap-0.5">
+                @for (slot of column.slots; track $index) {
+                  <div class="w-full h-full" [class.max-w-14]="column.slots.length === 1" [class.max-w-9]="column.slots.length > 1" [class]="slot.classes">
+                    @for (bar of slot.bars; track bar.name) {
+                      <div data-bar [class]="bar.classes" [attr.data-highlight]="index === highlighted() || null" [style.height.%]="bar.height" [style.background]="bar.tint">
+                        <span class="rounded-[inherit] transition-opacity absolute inset-0" [class.opacity-0]="index !== highlighted()" [style.background]="bar.color"></span>
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            }
+          </div>
+          @if (badge(); as badge) {
+            <span data-badge class="font-semibold text-[11px] text-on-primary whitespace-nowrap tabular-nums mb-1.5 px-2 py-1 rounded-lg shadow-lg pointer-events-none animate-chart-fade motion-reduce:animate-none bg-primary absolute" aria-hidden="true" [style.left.%]="badge.x" [style.bottom.%]="badge.height" [style.transform]="'translateX(-' + badge.shift + '%)'">{{ format()(badge.value) }}</span>
+          }
+        } @else {
+          <svg class="size-full overflow-visible animate-chart-fade motion-reduce:animate-none absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            @for (path of paths(); track $index) {
+              @if (type() === 'area') {
+                <linearGradient x1="0" y1="0" x2="0" y2="1" [attr.id]="path.gradient">
+                  <stop offset="0%" stop-opacity="0.28" [style.stop-color]="path.color" />
+                  <stop offset="100%" stop-opacity="0" [style.stop-color]="path.color" />
+                </linearGradient>
+                <path [attr.d]="path.area" [attr.fill]="'url(#' + path.gradient + ')'" />
+              }
+              <path class="drop-shadow-[0_6px_6px_rgb(0_0_0/0.14)]" [attr.d]="path.line" [style.stroke]="path.color" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+            }
+          </svg>
+          @if (dots()) {
+            @for (column of columns(); track $index) {
+              @for (point of column.points; track point.name) {
+                <span class="size-2 rounded-full pointer-events-none ring-2 ring-surface absolute -translate-x-1/2 translate-y-1/2" aria-hidden="true" [style.left.%]="column.x" [style.bottom.%]="point.height" [style.background]="point.color"></span>
+              }
+            }
+          } @else if (lastColumn(); as column) {
+            @for (point of column.points; track point.name) {
+              <span data-end class="size-2.5 rounded-full pointer-events-none animate-chart-fade motion-reduce:animate-none absolute -translate-x-1/2 translate-y-1/2" aria-hidden="true" [style.left.%]="column.x" [style.bottom.%]="point.height" [style.background]="point.color" [style.box-shadow]="point.halo"></span>
+            }
+          }
+          @if (tooltip(); as column) {
+            <div class="border-l border-dashed border-line-hover pointer-events-none absolute inset-y-0" aria-hidden="true" [style.left.%]="column.x"></div>
+            @for (point of column.points; track point.name) {
+              <span class="size-2.5 rounded-full pointer-events-none ring-2 ring-surface absolute -translate-x-1/2 translate-y-1/2" aria-hidden="true" [style.left.%]="column.x" [style.bottom.%]="point.height" [style.background]="point.color"></span>
+            }
+          }
+        }
+
+        @if (tooltip(); as column) {
+          <div class="min-w-40 text-xs text-on-primary whitespace-nowrap px-3 py-2.5 rounded-xl shadow-xl pointer-events-none bg-primary absolute z-10" role="status" [class.top-0]="!tooltipBelow()" [class.bottom-1]="tooltipBelow()" [style.left.%]="column.x" [style.transform]="'translateX(-' + column.x + '%)'">
+            <p class="font-semibold mb-1.5">{{ column.category }}</p>
+            @for (point of column.points; track point.name) {
+              <p class="flex items-center gap-2">
+                <span class="size-2 rounded-full" [style.background]="point.color"></span>
+                <span class="text-faint">{{ point.name }}</span>
+                <span class="font-semibold tabular-nums ml-auto pl-3">{{ format()(point.value) }}</span>
+              </p>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="flex text-[11px] text-subtle text-center mt-2" aria-hidden="true">
+        @for (category of categories(); track $index) {
+          <span class="flex-1 min-w-0 whitespace-nowrap" [class.font-semibold]="type() === 'bar' && $index === highlighted()" [class.text-ink]="type() === 'bar' && $index === highlighted()">{{ $index % labelEvery() === 0 ? category : '' }}</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (visible().length > 1) {
+    <ul class="flex flex-wrap justify-center text-xs text-muted mt-4 gap-4" aria-hidden="true">
+      @for (item of visible(); track item.name) {
+        <li class="flex items-center gap-1.5">
+          <span class="size-2 rounded-full" [style.background]="item.color"></span>
+          {{ item.name }}
+        </li>
+      }
+    </ul>
+  }
+
+  <div class="sr-only">
+    <table>
+      <caption>{{ label() }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Categoría</th>
+          @for (item of visible(); track item.name) {
+            <th scope="col">{{ item.name }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (column of columns(); track $index) {
+          <tr>
+            <th scope="row">{{ column.category }}</th>
+            @for (point of column.points; track point.name) {
+              <td>{{ format()(point.value) }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</figure>

@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree/wght.css';
+@import '@fontsource-variable/dm-sans/wght.css';
+@import '../projects/angular-ui/styles/angular-ui.css';
+
+@source '../docs';

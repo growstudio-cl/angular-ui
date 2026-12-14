@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "moduleResolution": "bundler"
+  },
+  "exclude": ["../projects/**/*.spec.ts"],
+  "include": ["../projects/angular-ui/src/**/*.ts", "../docs/**/*.ts", "./preview.ts"],
+  "files": ["./typings.d.ts"]
+}

@@ -1,0 +1,42 @@
+<label class="mb-1.5" [class]="labelClasses" [for]="id">{{ label() }}</label>
+
+<button
+  #trigger
+  type="button"
+  aria-haspopup="dialog"
+  [class]="triggerClasses"
+  [id]="id"
+  [name]="name()"
+  [disabled]="disabled()"
+  [attr.aria-expanded]="isOpen()"
+  [attr.aria-invalid]="showError()"
+  [attr.aria-describedby]="describedBy()"
+  (click)="toggle()"
+>
+  <span class="truncate" [class.text-subtle]="!text()" [class.font-medium]="!text()">{{ text() || placeholder() }}</span>
+  <svg class="shrink-0 text-subtle" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
+  </svg>
+</button>
+
+@if (isOpen()) {
+  <div
+    #panel
+    popover="manual"
+    role="dialog"
+    class="m-0 p-3 rounded-xl shadow-lg border border-line bg-surface fixed inset-auto z-50"
+    [attr.aria-label]="label()"
+    [style.left.px]="position().left"
+    [style.top.px]="position().top"
+    [style.bottom.px]="position().bottom"
+    (mousedown)="keepFocus($event)"
+  >
+    <ui-calendar [selected]="start()" [rangeEnd]="end()" [minDate]="minDate()" [maxDate]="maxDate()" (picked)="onPicked($event)" />
+  </div>
+}
+
+@if (showError() && errorMessage()) {
+  <ui-field-error class="mt-1.5" [id]="id + '-error'" [message]="errorMessage()" />
+} @else if (hint()) {
+  <p class="text-[13px] text-muted mt-1.5" [id]="id + '-hint'">{{ hint() }}</p>
+}

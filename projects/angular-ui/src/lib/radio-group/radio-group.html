@@ -1,0 +1,53 @@
+<p class="mb-2" [class]="labelClasses" [id]="id + '-label'">{{ label() }}</p>
+
+<div
+  role="radiogroup"
+  class="flex gap-3"
+  [class.flex-col]="orientation() === 'vertical'"
+  [class.flex-wrap]="orientation() === 'horizontal'"
+  [attr.aria-labelledby]="id + '-label'"
+  [attr.aria-invalid]="showError()"
+  [attr.aria-describedby]="describedBy()"
+>
+  @for (option of options(); track option.value; let index = $index) {
+    @let off = disabled() || !!option.disabled;
+    @let card = variant() === 'card';
+    <label
+      class="flex items-start gap-2.5"
+      [class.p-3]="card"
+      [class.rounded-xl]="card"
+      [class.transition-colors]="card"
+      [class.border]="card"
+      [class.border-line]="card"
+      [class.bg-surface-strong]="card && value() === option.value"
+      [class.cursor-pointer]="!off"
+    >
+      <span class="flex shrink-0 size-[18px] mt-px relative">
+        <input
+          type="radio"
+          class="peer size-[18px] rounded-full transition-colors appearance-none border border-line-strong bg-surface enabled:cursor-pointer checked:border-primary checked:bg-primary aria-invalid:border-danger disabled:border-transparent disabled:bg-disabled"
+          [id]="id + '-' + index"
+          [name]="name() || id"
+          [value]="option.value"
+          [checked]="value() === option.value"
+          [disabled]="off"
+          [attr.aria-invalid]="showError() || null"
+          (change)="value.set(option.value)"
+        />
+        <span class="hidden size-2 rounded-full pointer-events-none bg-surface absolute left-[5px] top-[5px] peer-checked:block peer-disabled:bg-control-strong"></span>
+      </span>
+      <span>
+        <span class="block font-medium text-[13px] leading-5" [class.text-ink]="!off" [class.text-subtle]="off">{{ option.label }}</span>
+        @if (option.description) {
+          <span class="block text-[13px] leading-snug" [class.text-muted]="!off" [class.text-subtle]="off">{{ option.description }}</span>
+        }
+      </span>
+    </label>
+  }
+</div>
+
+@if (showError() && errorMessage()) {
+  <ui-field-error class="mt-1.5" [id]="id + '-error'" [message]="errorMessage()" />
+} @else if (hint()) {
+  <p class="text-[13px] text-muted mt-1.5" [id]="id + '-hint'">{{ hint() }}</p>
+}

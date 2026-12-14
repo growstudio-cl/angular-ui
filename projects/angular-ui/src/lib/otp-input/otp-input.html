@@ -1,0 +1,44 @@
+<label class="mb-1.5" [class]="labelClasses" [for]="id">{{ label() }}</label>
+
+<div class="flex w-fit max-w-full relative">
+  <div class="flex items-center gap-2" aria-hidden="true">
+    @for (slot of slots(); track slot.index) {
+      @if (slot.separated) {
+        <span class="w-2 h-0.5 rounded-full bg-line-strong"></span>
+      }
+      <span data-slot [class]="slot.classes">
+        @if (slot.caret) {
+          <span class="w-px h-5 animate-pulse motion-reduce:animate-none bg-primary"></span>
+        } @else {
+          {{ slot.char }}
+        }
+      </span>
+    }
+  </div>
+  <input
+    #field
+    type="text"
+    autocomplete="one-time-code"
+    autocapitalize="characters"
+    spellcheck="false"
+    class="w-full h-full text-base text-transparent outline-none caret-transparent cursor-text bg-transparent absolute inset-0 selection:bg-transparent disabled:cursor-default"
+    [id]="id"
+    [name]="name()"
+    [attr.inputmode]="mode() === 'numeric' ? 'numeric' : 'text'"
+    [value]="value()"
+    [disabled]="disabled()"
+    [attr.aria-invalid]="showError()"
+    [attr.aria-describedby]="describedBy()"
+    (input)="onInput()"
+    (focus)="onFocus()"
+    (blur)="onBlur()"
+    (click)="moveToEnd()"
+    (keydown)="onKeydown($event)"
+  />
+</div>
+
+@if (showError() && errorMessage()) {
+  <ui-field-error class="mt-1.5" [id]="id + '-error'" [message]="errorMessage()" />
+} @else if (hint()) {
+  <p class="text-[13px] text-muted mt-1.5" [id]="id + '-hint'">{{ hint() }}</p>
+}

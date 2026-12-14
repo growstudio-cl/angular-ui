@@ -1,0 +1,23 @@
+<span #anchor class="inline-flex" (click)="toggle($event)">
+  <ng-content select="[menu-trigger]" />
+</span>
+
+@if (isOpen()) {
+  <div
+    #panel
+    popover="manual"
+    role="menu"
+    tabindex="-1"
+    class="text-ink text-left m-0 p-1 rounded-xl shadow-lg overflow-y-auto outline-none border border-line bg-surface fixed inset-auto z-50"
+    [id]="id"
+    [style.left.px]="position().left"
+    [style.width.px]="position().width"
+    [style.top.px]="position().top"
+    [style.bottom.px]="position().bottom"
+    [style.max-height.px]="maxHeight()"
+    (mousedown)="$event.preventDefault()"
+    (pointermove)="onPointerMove($event)"
+  >
+    <ng-container [ngTemplateOutlet]="content().template" />
+  </div>
+}

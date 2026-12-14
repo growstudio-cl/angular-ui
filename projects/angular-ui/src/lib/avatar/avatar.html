@@ -1,0 +1,8 @@
+@if (src() && !failed()) {
+  <img class="size-full object-cover" alt="" loading="lazy" decoding="async" [class]="radius()" [src]="src()" (error)="failed.set(true)" />
+} @else {
+  <span class="flex items-center justify-center size-full" aria-hidden="true">{{ initials() }}</span>
+}
+@if (status(); as current) {
+  <span class="w-1/4 h-1/4 min-w-2 min-h-2 rounded-full border-2 border-surface absolute right-0 bottom-0" [class]="statusStyle[current].dot"></span>
+}

@@ -1,0 +1,51 @@
+<nav aria-label="Ruta de navegación">
+  <ol class="flex flex-wrap items-center text-[13px] text-subtle gap-1.5">
+    @for (crumb of crumbs(); track $index; let first = $first; let last = $last) {
+      <li class="flex items-center min-w-0">
+        @if (crumb.item; as item) {
+          @if (last) {
+            <span class="font-medium text-ink truncate" aria-current="page">{{ item.label }}</span>
+          } @else if (item.link) {
+            <a class="flex items-center rounded-md transition-colors truncate hover:text-ink" [routerLink]="item.link" [attr.aria-label]="first && homeIcon() ? item.label : null">
+              @if (first && homeIcon()) {
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 10.5 12 3l9 7.5M5 9.5V21h5v-6h4v6h5V9.5" />
+                </svg>
+              } @else {
+                {{ item.label }}
+              }
+            </a>
+          } @else {
+            <span class="truncate">{{ item.label }}</span>
+          }
+        } @else {
+          <ui-dropdown-menu>
+            <button menu-trigger type="button" class="grid place-items-center size-6 rounded-md transition-colors cursor-pointer hover:text-ink hover:bg-surface-muted" aria-label="Ver niveles ocultos">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="5" cy="12" r="1.6" />
+                <circle cx="12" cy="12" r="1.6" />
+                <circle cx="19" cy="12" r="1.6" />
+              </svg>
+            </button>
+            <ng-template uiMenuContent>
+              @for (item of crumb.hidden; track $index) {
+                <a uiMenuItem [routerLink]="item.link">{{ item.label }}</a>
+              }
+            </ng-template>
+          </ui-dropdown-menu>
+        }
+      </li>
+      @if (!last) {
+        <li class="text-ghost" aria-hidden="true">
+          @if (separator() === 'slash') {
+            /
+          } @else {
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          }
+        </li>
+      }
+    }
+  </ol>
+</nav>

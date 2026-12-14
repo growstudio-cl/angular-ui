@@ -1,0 +1,36 @@
+<div class="flex items-start gap-2.5" [class.flex-row-reverse]="labelPosition() === 'start'" [class.justify-between]="labelPosition() === 'start'">
+  <span class="flex shrink-0 relative" [class]="sizes().track">
+    <input
+      type="checkbox"
+      role="switch"
+      class="peer w-full h-full rounded-full transition-colors appearance-none enabled:cursor-pointer bg-control checked:bg-primary disabled:bg-disabled"
+      [id]="id"
+      [name]="name()"
+      [checked]="checked()"
+      [disabled]="disabled()"
+      [attr.aria-invalid]="showError()"
+      [attr.aria-describedby]="describedBy()"
+      (change)="checked.set($any($event.target).checked)"
+      (blur)="touch.emit()"
+    />
+    <span class="rounded-full transition-transform shadow-sm pointer-events-none bg-surface absolute left-0.5 top-0.5 peer-disabled:peer-checked:bg-control-strong" [class]="sizes().thumb"></span>
+  </span>
+  <div>
+    <label
+      class="block font-medium text-[13px] leading-5"
+      [class.text-ink]="!disabled()"
+      [class.cursor-pointer]="!disabled()"
+      [class.text-subtle]="disabled()"
+      [for]="id"
+    >
+      {{ label() }}
+    </label>
+    @if (description()) {
+      <p class="text-[13px] text-muted leading-snug" [id]="id + '-description'">{{ description() }}</p>
+    }
+  </div>
+</div>
+
+@if (showError() && errorMessage()) {
+  <ui-field-error class="mt-1.5" [id]="id + '-error'" [message]="errorMessage()" />
+}

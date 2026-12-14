@@ -1,0 +1,40 @@
+<div class="flex items-start gap-2.5">
+  <span class="flex shrink-0 size-[18px] mt-px relative">
+    <input
+      type="checkbox"
+      class="peer size-[18px] rounded-[5px] transition-colors appearance-none cursor-pointer border border-line-strong bg-surface checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary aria-invalid:border-danger disabled:cursor-default disabled:border-transparent disabled:bg-disabled"
+      [id]="id"
+      [name]="name()"
+      [checked]="checked()"
+      [indeterminate]="indeterminate()"
+      [disabled]="disabled()"
+      [attr.aria-invalid]="showError()"
+      [attr.aria-describedby]="describedBy()"
+      (change)="checked.set($any($event.target).checked)"
+      (blur)="touch.emit()"
+    />
+    <svg class="hidden size-3.5 text-on-primary pointer-events-none absolute left-0.5 top-0.5 peer-checked:block peer-indeterminate:block peer-disabled:text-subtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      @if (indeterminate()) {
+        <path d="M5 12h14" />
+      } @else {
+        <path d="M20 6 9 17l-5-5" />
+      }
+    </svg>
+  </span>
+  <div [class.sr-only]="hideLabel()">
+    <label
+      class="block font-medium text-[13px] leading-5"
+      [class.text-ink]="!disabled()"
+      [class.cursor-pointer]="!disabled()"
+      [class.text-subtle]="disabled()"
+      [for]="id"
+    >{{ label() }}</label>
+    @if (description()) {
+      <p class="text-[13px] text-muted leading-snug" [id]="id + '-description'">{{ description() }}</p>
+    }
+  </div>
+</div>
+
+@if (showError() && errorMessage()) {
+  <ui-field-error class="mt-1.5" [id]="id + '-error'" [message]="errorMessage()" />
+}

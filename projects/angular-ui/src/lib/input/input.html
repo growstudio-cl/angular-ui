@@ -1,0 +1,73 @@
+<div class="flex items-center justify-between mb-1.5">
+  <label [class]="labelClasses" [for]="id">{{ label() }}</label>
+  <ng-content select="[label-action]" />
+</div>
+
+<div [class]="wrapperClasses()">
+  @if (type() === 'search' && !grouped()) {
+    <svg class="text-subtle pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  }
+  @if (prefix()) {
+    <span [class]="affixClasses">{{ prefix() }}</span>
+  }
+  <input
+    #field
+    [class]="inputClasses()"
+    [id]="id"
+    [name]="name()"
+    [type]="inputType()"
+    [placeholder]="placeholder()"
+    [attr.autocomplete]="autocomplete() || null"
+    [value]="value()"
+    [disabled]="disabled()"
+    [attr.maxlength]="maxLength() ?? null"
+    [attr.aria-invalid]="showError()"
+    [attr.aria-describedby]="describedBy()"
+    (input)="value.set($any($event.target).value)"
+    (blur)="touch.emit()"
+  />
+  @if (suffix()) {
+    <span [class]="affixClasses">{{ suffix() }}</span>
+  }
+  @if (type() === 'search' && value() && !disabled()) {
+    <button
+      type="button"
+      class="flex items-center justify-center size-8 text-subtle rounded-lg transition-colors cursor-pointer absolute right-1.5 top-1/2 -translate-y-1/2 hover:text-ink"
+      aria-label="Borrar búsqueda"
+      (click)="value.set(''); field.focus()"
+    >
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+  }
+  @if (type() === 'password') {
+    <button
+      type="button"
+      class="flex items-center justify-center size-9 text-subtle rounded-lg transition-colors absolute right-1 top-1/2 -translate-y-1/2 hover:text-ink"
+      [attr.aria-label]="revealed() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+      [attr.aria-pressed]="revealed()"
+      (click)="revealed.set(!revealed())"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+        <circle cx="12" cy="12" r="3" />
+        @if (revealed()) {
+          <path d="m3 3 18 18" />
+        }
+      </svg>
+    </button>
+  }
+</div>
+
+@if (showError() && errorMessage()) {
+  <ui-field-error class="mt-1.5" [id]="id + '-error'" [message]="errorMessage()" />
+} @else if (hint()) {
+  <p class="text-[13px] text-muted mt-1.5" [id]="id + '-hint'">{{ hint() }}</p>
+}
+@if (maxLength(); as limit) {
+  <p class="text-xs text-subtle text-right mt-1">{{ value().length }}/{{ limit }}</p>
+}

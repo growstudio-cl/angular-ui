@@ -1,0 +1,25 @@
+<label class="mb-1.5" [class]="labelClasses" [for]="id">{{ label() }}</label>
+
+<textarea
+  [class]="textareaClasses"
+  [id]="id"
+  [name]="name()"
+  [rows]="rows()"
+  [placeholder]="placeholder()"
+  [value]="value()"
+  [disabled]="disabled()"
+  [attr.maxlength]="maxLength() ?? null"
+  [attr.aria-invalid]="showError()"
+  [attr.aria-describedby]="describedBy()"
+  (input)="value.set($any($event.target).value)"
+  (blur)="touch.emit()"
+></textarea>
+
+@if (showError() && errorMessage()) {
+  <ui-field-error class="mt-1.5" [id]="id + '-error'" [message]="errorMessage()" />
+} @else if (hint()) {
+  <p class="text-[13px] text-muted mt-1.5" [id]="id + '-hint'">{{ hint() }}</p>
+}
+@if (maxLength(); as limit) {
+  <p class="text-xs text-subtle text-right mt-1">{{ value().length }}/{{ limit }}</p>
+}

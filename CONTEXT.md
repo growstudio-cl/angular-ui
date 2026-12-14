@@ -40,7 +40,12 @@ El código debe explicarse con buenos nombres. Lo que necesite explicación se d
 ## 3. Idioma
 
 - Código en inglés: archivos, componentes, props, tipos y variables.
-- Textos visibles en español.
+- Los textos visibles de los componentes no se escriben en las plantillas: van en `projects/angular-ui/src/lib/i18n/messages.ts`, en español (`UI_MESSAGES_ES`) y en inglés (`UI_MESSAGES_EN`). Un texto nuevo se agrega a la interfaz `UiMessages` y a los dos diccionarios.
+- Los componentes los leen con `protected readonly t = inject(UI_MESSAGES);` y en la plantilla `{{ t.close }}`. Las fechas y los números usan `t.locale` con `Intl`.
+- El idioma lo elige la app con `provideUiLocale('en')`; si no, se toma del `lang` del `<html>`; si no, español.
+- Los `input` con texto por defecto (`placeholder`, `searchPlaceholder`, `emptyText`, `label` del spinner, `totalLabel`) quedan sin valor y la plantilla usa `placeholder() ?? t.selectOption`: así lo que pase quien usa el componente tiene prioridad.
+- `i18n` es una carpeta interna: no aparece en `list`, pero `add` la copia con cualquier componente que la use.
+- Los textos de las historias de Storybook siguen en español. La barra de Storybook tiene un selector "Idioma" (Español / English) para ver los componentes en los dos idiomas.
 
 ## 4. Componentes
 
@@ -59,7 +64,8 @@ El código debe explicarse con buenos nombres. Lo que necesite explicación se d
 ## 5. Formularios
 
 - Signal forms: `<ui-input label="Correo" type="email" [formField]="loginForm.email" />`.
-- Validaciones y mensajes en `projects/angular-ui/src/lib/validations.ts`; no repetir textos en las páginas.
+- Reglas en `projects/angular-ui/src/lib/validations.ts`. Las reglas no llevan mensaje fijo: el campo arma el texto según el tipo de error (`required`, `email`, `minLength`…) con `validationText()` de `i18n/messages.ts`, en el idioma activo. Si una regla recibe un mensaje propio, se muestra ese.
+- `validationText(error, mensajes, contexto)`: el contexto `check` (casillas) convierte `required` en "Debes aceptar…", `list` (multi-select) en "Elige al menos…" y `code` (OTP) da "El código tiene N caracteres".
 - Los campos usan las clases de `projects/angular-ui/src/lib/field-classes.ts`.
 - Listas: `<ui-select label="Plan" [options]="plans" [formField]="form.plan" />`. Cada opción es `{ value, label, group?, disabled? }`.
 - `[searchable]="true"` agrega buscador. `ui-multi-select` es igual, con casillas y un `string[]`.

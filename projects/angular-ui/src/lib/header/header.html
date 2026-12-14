@@ -1,6 +1,6 @@
 <header class="flex items-center w-full h-16 gap-3" [class]="look().bar">
   @if (menuButton()) {
-    <button type="button" class="grid shrink-0 place-items-center size-9 -ml-2 rounded-lg transition-colors cursor-pointer" aria-label="Abrir menú lateral" [class]="look().button" (click)="menu.emit()">
+    <button type="button" class="grid shrink-0 place-items-center size-9 -ml-2 rounded-lg transition-colors cursor-pointer" [attr.aria-label]="t.openSidebar" [class]="look().button" (click)="menu.emit()">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 4h18v16H3zM9 4v16" />
       </svg>
@@ -11,7 +11,7 @@
 
   @if (links().length) {
     <span class="hidden md:block shrink-0 w-px h-5 ml-1" aria-hidden="true" [class]="look().divider"></span>
-    <nav class="hidden md:block" aria-label="Principal">
+    <nav class="hidden md:block" [attr.aria-label]="t.mainNavigation">
       <ul class="flex items-center font-semibold text-[13px] tracking-[-0.01em] p-1 rounded-full gap-1" [class]="look().list">
         @for (item of links(); track item.link) {
           <li>
@@ -36,7 +36,7 @@
 
     @if (links().length) {
       <ui-dropdown-menu class="md:hidden" align="end">
-        <button menu-trigger type="button" class="grid place-items-center size-9 rounded-lg transition-colors cursor-pointer" aria-label="Abrir navegación" [class]="look().button">
+        <button menu-trigger type="button" class="grid place-items-center size-9 rounded-lg transition-colors cursor-pointer" [attr.aria-label]="t.openNavigation" [class]="look().button">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>

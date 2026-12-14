@@ -1,7 +1,8 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { UI_DROPDOWN_MENU } from '../dropdown-menu/dropdown-menu';
+import { UI_MESSAGES } from '../i18n/messages';
 
 export interface UiBreadcrumbItem {
   label: string;
@@ -22,6 +23,7 @@ interface Crumb {
   host: { class: 'block' },
 })
 export class UiBreadcrumb {
+  protected readonly t = inject(UI_MESSAGES);
   readonly items = input.required<readonly UiBreadcrumbItem[]>();
   readonly separator = input<UiBreadcrumbSeparator>('chevron');
   readonly maxItems = input(0);

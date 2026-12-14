@@ -16,7 +16,7 @@
         tabindex="0"
         role="group"
         class="relative"
-        [attr.aria-label]="label() + '. Usa las flechas para recorrer los datos.'"
+        [attr.aria-label]="t.chartHint(label())"
         [style.height.px]="height()"
         (pointermove)="onPointer($event, plot)"
         (pointerleave)="active.set(null)"
@@ -46,7 +46,7 @@
             }
           </div>
           @if (badge(); as badge) {
-            <span data-badge class="font-semibold text-[11px] text-on-primary whitespace-nowrap tabular-nums mb-1.5 px-2 py-1 rounded-lg shadow-lg pointer-events-none animate-chart-fade motion-reduce:animate-none bg-primary absolute" aria-hidden="true" [style.left.%]="badge.x" [style.bottom.%]="badge.height" [style.transform]="'translateX(-' + badge.shift + '%)'">{{ format()(badge.value) }}</span>
+            <span data-badge class="font-semibold text-[11px] text-on-primary whitespace-nowrap tabular-nums mb-1.5 px-2 py-1 rounded-lg shadow-lg pointer-events-none animate-chart-fade motion-reduce:animate-none bg-primary absolute" aria-hidden="true" [style.left.%]="badge.x" [style.bottom.%]="badge.height" [style.transform]="'translateX(-' + badge.shift + '%)'">{{ formatValue()(badge.value) }}</span>
           }
         } @else {
           <svg class="size-full overflow-visible animate-chart-fade motion-reduce:animate-none absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -87,7 +87,7 @@
               <p class="flex items-center gap-2">
                 <span class="size-2 rounded-full" [style.background]="point.color"></span>
                 <span class="text-faint">{{ point.name }}</span>
-                <span class="font-semibold tabular-nums ml-auto pl-3">{{ format()(point.value) }}</span>
+                <span class="font-semibold tabular-nums ml-auto pl-3">{{ formatValue()(point.value) }}</span>
               </p>
             }
           </div>
@@ -118,7 +118,7 @@
       <caption>{{ label() }}</caption>
       <thead>
         <tr>
-          <th scope="col">Categoría</th>
+          <th scope="col">{{ t.category }}</th>
           @for (item of visible(); track item.name) {
             <th scope="col">{{ item.name }}</th>
           }
@@ -129,7 +129,7 @@
           <tr>
             <th scope="row">{{ column.category }}</th>
             @for (point of column.points; track point.name) {
-              <td>{{ format()(point.value) }}</td>
+              <td>{{ formatValue()(point.value) }}</td>
             }
           </tr>
         }

@@ -5,6 +5,7 @@ import { UiButton } from '../button/button';
 import { UiCheckbox } from '../checkbox/checkbox';
 import { UI_DROPDOWN_MENU } from '../dropdown-menu/dropdown-menu';
 import { FIELD_CLASSES } from '../field-classes';
+import { UI_MESSAGES } from '../i18n/messages';
 import { UiSkeleton } from '../skeleton/skeleton';
 
 export interface UiDataColumn<T> {
@@ -30,7 +31,6 @@ export interface UiRowAction<T> {
   disabled?: (row: T) => boolean;
 }
 
-const collator = new Intl.Collator('es', { numeric: true, sensitivity: 'base' });
 
 function normalize(text: string): string {
   return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -51,19 +51,21 @@ export class UiCell {
   host: { class: 'block text-ink' },
 })
 export class UiDataTable<T> {
+  protected readonly t = inject(UI_MESSAGES);
+  private readonly collator = new Intl.Collator(this.t.locale, { numeric: true, sensitivity: 'base' });
   readonly label = input.required<string>();
   readonly columns = input.required<readonly UiDataColumn<T>[]>();
   readonly rows = input.required<readonly T[]>();
   readonly rowId = input<(row: T) => string>((row) => String((row as { id: unknown }).id));
   readonly actions = input<readonly UiRowAction<T>[]>([]);
   readonly searchable = input(false);
-  readonly searchPlaceholder = input('Buscar...');
+  readonly searchPlaceholder = input<string>();
   readonly selectable = input(false);
   readonly columnToggle = input(false);
   readonly paginated = input(true);
   readonly pageSizes = input<readonly number[]>([10, 20, 50]);
   readonly loading = input(false);
-  readonly emptyText = input('Todavía no hay datos');
+  readonly emptyText = input<string>();
   readonly manual = input(false);
   readonly total = input(0);
 
@@ -102,7 +104,7 @@ export class UiDataTable<T> {
       const order =
         typeof first === 'number' && typeof second === 'number'
           ? first - second
-          : collator.compare(String(first ?? ''), String(second ?? ''));
+          : this.collator.compare(String(first ?? ''), String(second ?? ''));
       return order * factor;
     });
   });

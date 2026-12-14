@@ -1,4 +1,6 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
+
+import { UI_MESSAGES } from '../i18n/messages';
 
 export type UiAlertVariant = 'default' | 'info' | 'success' | 'warning' | 'danger';
 
@@ -40,6 +42,7 @@ const VARIANTS: Record<UiAlertVariant, { box: string; text: string; icon: string
   },
 })
 export class UiAlert {
+  protected readonly t = inject(UI_MESSAGES);
   readonly title = input.required<string>();
   readonly description = input('');
   readonly variant = input<UiAlertVariant>('default');

@@ -1,4 +1,6 @@
-import { Component, computed, input, linkedSignal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal } from '@angular/core';
+
+import { UI_MESSAGES } from '../i18n/messages';
 
 export type UiAvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export type UiAvatarShape = 'circle' | 'square';
@@ -12,10 +14,10 @@ const SIZES: Record<UiAvatarSize, string> = {
   xl: 'size-20 text-2xl',
 };
 
-const STATUS: Record<UiAvatarStatus, { dot: string; label: string }> = {
-  online: { dot: 'bg-brand', label: 'En línea' },
-  busy: { dot: 'bg-warning', label: 'Ocupado' },
-  offline: { dot: 'bg-control-hover', label: 'Desconectado' },
+const STATUS: Record<UiAvatarStatus, { dot: string }> = {
+  online: { dot: 'bg-brand' },
+  busy: { dot: 'bg-warning' },
+  offline: { dot: 'bg-control-hover' },
 };
 
 @Component({
@@ -28,6 +30,7 @@ const STATUS: Record<UiAvatarStatus, { dot: string; label: string }> = {
   },
 })
 export class UiAvatar {
+  protected readonly t = inject(UI_MESSAGES);
   readonly name = input.required<string>();
   readonly src = input('');
   readonly size = input<UiAvatarSize>('md');
@@ -46,7 +49,7 @@ export class UiAvatar {
   );
   protected readonly description = computed(() => {
     const status = this.status();
-    return status ? `${this.name()}, ${STATUS[status].label}` : this.name();
+    return status ? `${this.name()}, ${this.t.status[status]}` : this.name();
   });
   protected readonly radius = computed(() => (this.shape() === 'circle' ? 'rounded-full' : 'rounded-xl'));
   protected readonly classes = computed(

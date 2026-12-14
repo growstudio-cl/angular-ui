@@ -2,6 +2,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { form } from '@angular/forms/signals';
 
+import { UI_MESSAGES_ES, validationText } from './i18n/messages';
 import { acceptedField, emailField, nameField, numberField, selectionField, urlField } from './validations';
 
 describe('validations', () => {
@@ -25,12 +26,12 @@ describe('validations', () => {
       }),
     );
     const messages = () => ({
-      email: demo.email().errors()[0]?.message,
-      name: demo.name().errors()[0]?.message,
-      site: demo.site().errors()[0]?.message,
-      terms: demo.terms().errors()[0]?.message,
-      days: demo.days().errors()[0]?.message,
-      price: demo.price().errors()[0]?.message,
+      email: validationText(demo.email().errors()[0], UI_MESSAGES_ES),
+      name: validationText(demo.name().errors()[0], UI_MESSAGES_ES),
+      site: validationText(demo.site().errors()[0], UI_MESSAGES_ES),
+      terms: validationText(demo.terms().errors()[0], UI_MESSAGES_ES, 'check'),
+      days: validationText(demo.days().errors()[0], UI_MESSAGES_ES, 'list'),
+      price: validationText(demo.price().errors()[0], UI_MESSAGES_ES),
     });
     return { model, demo, messages };
   }
@@ -39,9 +40,9 @@ describe('validations', () => {
     const { messages } = build();
 
     expect(messages()).toEqual({
-      email: 'Escribe tu correo.',
-      name: 'Escribe tu nombre.',
-      site: undefined,
+      email: 'Completa este campo.',
+      name: 'Completa este campo.',
+      site: '',
       terms: 'Debes aceptar para continuar.',
       days: 'Elige al menos una opción.',
       price: 'Completa este campo.',

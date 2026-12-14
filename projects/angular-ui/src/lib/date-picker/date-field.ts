@@ -13,6 +13,7 @@ import { ValidationError } from '@angular/forms/signals';
 
 import { UiCalendar } from '../calendar/calendar';
 import { FIELD_CLASSES, LABEL_CLASSES } from '../field-classes';
+import { UI_MESSAGES, validationText } from '../i18n/messages';
 import { AnchoredPanel, POPOVER_MODE } from '../popover/anchored-panel';
 
 const PANEL_WIDTH = 278;
@@ -28,6 +29,7 @@ let nextId = 0;
   },
 })
 export abstract class DateField {
+  protected readonly t = inject(UI_MESSAGES);
   readonly touched = input(false);
   readonly invalid = input(false);
   readonly disabled = input(false);
@@ -36,7 +38,7 @@ export abstract class DateField {
   readonly touch = output<void>();
 
   readonly label = input.required<string>();
-  readonly placeholder = input('Elige una fecha');
+  readonly placeholder = input<string>();
   readonly hint = input('');
   readonly minDate = input('');
   readonly maxDate = input('');
@@ -66,7 +68,7 @@ export abstract class DateField {
   protected readonly isOpen = this.popover.isOpen;
   protected readonly position = this.popover.position;
   protected readonly showError = computed(() => this.touched() && this.invalid());
-  protected readonly errorMessage = computed(() => this.errors()[0]?.message ?? '');
+  protected readonly errorMessage = computed(() => validationText(this.errors()[0], this.t));
   protected readonly describedBy = computed(() => {
     if (this.showError() && this.errorMessage()) return `${this.id}-error`;
     return this.hint() ? `${this.id}-hint` : null;

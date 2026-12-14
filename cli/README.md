@@ -40,6 +40,24 @@ import { UiButton } from './ui/button/button';
 
 Si un archivo ya existe y lo modificaste, `add` no lo toca. Para reemplazarlo usa `--overwrite`.
 
+## Idioma
+
+Los textos de los componentes (botones de las tablas, avisos para lectores de pantalla, mensajes de error, fechas y números) vienen en español y en inglés. El idioma se elige así:
+
+1. `provideUiLocale('en')` en la configuración de la app.
+2. Si no hay nada configurado, el atributo `lang` del `<html>`.
+3. Si no hay `lang`, español.
+
+```ts
+import { provideUiLocale } from './ui/i18n/messages';
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideUiLocale('en')],
+};
+```
+
+Para cambiar algunos textos, pásalos como segundo argumento: `provideUiLocale('es', { loading: 'Un momento...' })`. Para otro idioma, agrega un diccionario en `ui/i18n/messages.ts`, que ahora es tuyo. Los `input` de cada componente (`placeholder`, `emptyText`…) siguen teniendo prioridad.
+
 ## Colores
 
 Están en `src/app/ui/styles/theme.css` y se nombran por su uso: `bg-primary`, `text-subtle`, `border-line`. Cámbialos ahí para adaptar los componentes a tu marca.

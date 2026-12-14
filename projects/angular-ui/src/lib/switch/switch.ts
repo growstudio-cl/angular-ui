@@ -1,7 +1,8 @@
-import { Component, computed, input, model, output } from '@angular/core';
+import { Component, computed, inject, input, model, output } from '@angular/core';
 import { FormCheckboxControl, ValidationError } from '@angular/forms/signals';
 
 import { UiFieldError } from '../field-error/field-error';
+import { UI_MESSAGES, validationText } from '../i18n/messages';
 
 export type UiSwitchSize = 'sm' | 'md' | 'lg';
 export type UiSwitchLabelPosition = 'start' | 'end';
@@ -21,6 +22,7 @@ let nextId = 0;
   host: { class: 'block' },
 })
 export class UiSwitch implements FormCheckboxControl {
+  protected readonly t = inject(UI_MESSAGES);
   readonly checked = model(false);
   readonly touched = input(false);
   readonly invalid = input(false);
@@ -37,7 +39,7 @@ export class UiSwitch implements FormCheckboxControl {
   protected readonly id = `ui-switch-${nextId++}`;
   protected readonly sizes = computed(() => SIZES[this.size()]);
   protected readonly showError = computed(() => this.touched() && this.invalid());
-  protected readonly errorMessage = computed(() => this.errors()[0]?.message ?? '');
+  protected readonly errorMessage = computed(() => validationText(this.errors()[0], this.t, 'check'));
   protected readonly describedBy = computed(() => {
     if (this.showError() && this.errorMessage()) return `${this.id}-error`;
     return this.description() ? `${this.id}-description` : null;

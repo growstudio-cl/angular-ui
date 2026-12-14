@@ -27,10 +27,10 @@
   }
   @if (stepper()) {
     <div class="flex shrink-0 -mr-2 gap-1">
-      <button type="button" tabindex="-1" class="grid place-items-center size-8 text-ink rounded-lg transition-colors cursor-pointer hover:bg-surface-muted disabled:text-faint disabled:cursor-default" aria-label="Restar" [disabled]="disabled() || atMin()" (click)="move(-1)">
+      <button type="button" tabindex="-1" class="grid place-items-center size-8 text-ink rounded-lg transition-colors cursor-pointer hover:bg-surface-muted disabled:text-faint disabled:cursor-default" [attr.aria-label]="t.decrease" [disabled]="disabled() || atMin()" (click)="move(-1)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14" /></svg>
       </button>
-      <button type="button" tabindex="-1" class="grid place-items-center size-8 text-ink rounded-lg transition-colors cursor-pointer hover:bg-surface-muted disabled:text-faint disabled:cursor-default" aria-label="Sumar" [disabled]="disabled() || atMax()" (click)="move(1)">
+      <button type="button" tabindex="-1" class="grid place-items-center size-8 text-ink rounded-lg transition-colors cursor-pointer hover:bg-surface-muted disabled:text-faint disabled:cursor-default" [attr.aria-label]="t.increase" [disabled]="disabled() || atMax()" (click)="move(1)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
       </button>
     </div>

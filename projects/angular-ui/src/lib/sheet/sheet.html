@@ -47,7 +47,7 @@
       <button
         type="button"
         class="grid place-items-center size-8 text-subtle rounded-full transition-colors cursor-pointer absolute right-3 top-3 hover:text-ink hover:bg-surface-muted"
-        aria-label="Cerrar"
+        [attr.aria-label]="t.close"
         (click)="open.set(false)"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

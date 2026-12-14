@@ -10,8 +10,8 @@
         type="search"
         autocomplete="off"
         [class]="searchClasses"
-        [attr.aria-label]="searchPlaceholder()"
-        [placeholder]="searchPlaceholder()"
+        [attr.aria-label]="searchPlaceholder() ?? t.search"
+        [placeholder]="searchPlaceholder() ?? t.search"
         [value]="search()"
         (input)="onSearch(searchBox.value)"
       />
@@ -19,7 +19,7 @@
   }
   @if (columnToggle()) {
     <ui-dropdown-menu [width]="200">
-      <ui-button menu-trigger variant="outline" size="sm">Columnas</ui-button>
+      <ui-button menu-trigger variant="outline" size="sm">{{ t.table.columns }}</ui-button>
       <ng-template uiMenuContent>
         @for (column of hideableColumns(); track column.key) {
           <button
@@ -40,11 +40,11 @@
 @if (selectable() && selectedCount() > 0) {
   <div class="flex flex-wrap items-center justify-between min-h-12 px-3 py-1.5 mb-3 rounded-xl gap-2 bg-surface-muted">
     <p class="font-medium text-[13px]" role="status">
-      {{ selectedCount() === 1 ? '1 fila seleccionada' : selectedCount() + ' filas seleccionadas' }}
+      {{ t.table.selectedRows(selectedCount()) }}
     </p>
     <div class="flex items-center gap-2">
       <ng-content select="[table-bulk]" />
-      <ui-button variant="outline" size="xs" (click)="clearSelection()">Quitar selección</ui-button>
+      <ui-button variant="outline" size="xs" (click)="clearSelection()">{{ t.table.clearSelection }}</ui-button>
     </div>
   </div>
 }
@@ -56,7 +56,7 @@
         @if (selectable()) {
           <th scope="col" class="w-12 px-4">
             <ui-checkbox
-              label="Seleccionar todas las filas de la página"
+              [label]="t.table.selectAll"
               [hideLabel]="true"
               [checked]="allSelected()"
               [indeterminate]="someSelected()"
@@ -99,7 +99,7 @@
           </th>
         }
         @if (actions().length) {
-          <th scope="col" class="w-14 px-3"><span class="sr-only">Acciones</span></th>
+          <th scope="col" class="w-14 px-3"><span class="sr-only">{{ t.table.actions }}</span></th>
         }
       </tr>
     </thead>
@@ -124,7 +124,7 @@
             @if (selectable()) {
               <td class="h-13 px-4 border-t border-line-subtle">
                 <ui-checkbox
-                  [label]="'Seleccionar ' + rowName(row)"
+                  [label]="t.table.selectRow(rowName(row))"
                   [hideLabel]="true"
                   [checked]="isSelected(row)"
                   (checkedChange)="toggleRow(row, $event)"
@@ -148,7 +148,7 @@
             @if (actions().length) {
               <td class="h-13 text-right px-3 border-t border-line-subtle">
                 <ui-dropdown-menu align="end" [width]="180">
-                  <ui-button menu-trigger variant="ghost" size="xs" [iconOnly]="true" [label]="'Acciones de ' + rowName(row)">
+                  <ui-button menu-trigger variant="ghost" size="xs" [iconOnly]="true" [label]="t.table.rowActions(rowName(row))">
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <circle cx="5" cy="12" r="1.75" />
                       <circle cx="12" cy="12" r="1.75" />
@@ -180,7 +180,7 @@
                     <path d="M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z" />
                   }
                 </svg>
-              {{ search() ? 'Sin resultados para "' + search() + '"' : emptyText() }}
+              {{ search() ? t.table.noResultsFor(search()) : (emptyText() ?? t.table.empty) }}
             </td>
           </tr>
         }
@@ -194,17 +194,17 @@
     <p>{{ totalRows() === 1 ? '1 resultado' : totalRows() + ' resultados' }}</p>
     <div class="flex flex-wrap items-center gap-3">
       <ui-dropdown-menu align="end" [width]="160">
-        <ui-button menu-trigger variant="outline" size="sm">{{ pageSize() }} por página</ui-button>
+        <ui-button menu-trigger variant="outline" size="sm">{{ t.table.perPage(pageSize()) }}</ui-button>
         <ng-template uiMenuContent>
           @for (size of pageSizes(); track size) {
             <button uiMenuRadio [checked]="pageSize() === size" (click)="setPageSize(size)">{{ size }} filas</button>
           }
         </ng-template>
       </ui-dropdown-menu>
-      <p class="tabular-nums" role="status">Página {{ currentPage() }} de {{ pageCount() }}</p>
+      <p class="tabular-nums" role="status">{{ t.table.pageOf(currentPage(), pageCount()) }}</p>
       <div class="flex items-center gap-1.5">
-        <ui-button variant="outline" size="sm" [disabled]="currentPage() === 1" (click)="goTo(currentPage() - 1)">Anterior</ui-button>
-        <ui-button variant="outline" size="sm" [disabled]="currentPage() === pageCount()" (click)="goTo(currentPage() + 1)">Siguiente</ui-button>
+        <ui-button variant="outline" size="sm" [disabled]="currentPage() === 1" (click)="goTo(currentPage() - 1)">{{ t.table.previous }}</ui-button>
+        <ui-button variant="outline" size="sm" [disabled]="currentPage() === pageCount()" (click)="goTo(currentPage() + 1)">{{ t.table.next }}</ui-button>
       </div>
     </div>
   </div>

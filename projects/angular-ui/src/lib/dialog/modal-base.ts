@@ -1,7 +1,10 @@
 import { afterRenderEffect, DestroyRef, Directive, ElementRef, inject, model, signal, untracked, viewChild } from '@angular/core';
 
+import { UI_MESSAGES } from '../i18n/messages';
+
 @Directive()
 export abstract class ModalBase {
+  protected readonly t = inject(UI_MESSAGES);
   readonly open = model(false);
 
   protected abstract readonly exitMs: number;

@@ -13,6 +13,7 @@ import {
 import { ValidationError } from '@angular/forms/signals';
 
 import { FIELD_CLASSES, LABEL_CLASSES } from '../field-classes';
+import { UI_MESSAGES, UiErrorContext, validationText } from '../i18n/messages';
 import { AnchoredPanel, POPOVER_MODE } from '../popover/anchored-panel';
 
 export interface UiSelectOption {
@@ -49,6 +50,7 @@ function normalize(text: string): string {
   },
 })
 export abstract class SelectBase {
+  protected readonly t = inject(UI_MESSAGES);
   readonly touched = input(false);
   readonly invalid = input(false);
   readonly disabled = input(false);
@@ -58,8 +60,8 @@ export abstract class SelectBase {
 
   readonly label = input.required<string>();
   readonly options = input.required<readonly UiSelectOption[]>();
-  readonly placeholder = input('Selecciona una opción');
-  readonly searchPlaceholder = input('Buscar...');
+  readonly placeholder = input<string>();
+  readonly searchPlaceholder = input<string>();
   readonly searchable = input(false);
   readonly hint = input('');
   readonly size = input<UiSelectSize>('md');
@@ -115,7 +117,8 @@ export abstract class SelectBase {
 
   private readonly ordered = computed(() => this.groups().flatMap((group) => group.items.map((item) => item.option)));
   protected readonly showError = computed(() => this.touched() && this.invalid());
-  protected readonly errorMessage = computed(() => this.errors()[0]?.message ?? '');
+  protected readonly errorContext: UiErrorContext = 'field';
+  protected readonly errorMessage = computed(() => validationText(this.errors()[0], this.t, this.errorContext));
   protected readonly describedBy = computed(() => {
     if (this.showError() && this.errorMessage()) return `${this.id}-error`;
     return this.hint() ? `${this.id}-hint` : null;

@@ -1,8 +1,9 @@
-import { Component, computed, input, linkedSignal, model, output, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, model, output, signal } from '@angular/core';
 import { FormValueControl, ValidationError } from '@angular/forms/signals';
 
 import { AFFIX_CLASSES, GROUP_CLASSES, GROUP_INPUT_CLASSES, LABEL_CLASSES } from '../field-classes';
 import { UiFieldError } from '../field-error/field-error';
+import { UI_MESSAGES, validationText } from '../i18n/messages';
 
 let nextId = 0;
 
@@ -13,6 +14,7 @@ let nextId = 0;
   host: { class: 'block' },
 })
 export class UiNumberInput implements FormValueControl<number | null> {
+  protected readonly t = inject(UI_MESSAGES);
   readonly value = model<number | null>(null);
   readonly touched = input(false);
   readonly invalid = input(false);
@@ -34,7 +36,7 @@ export class UiNumberInput implements FormValueControl<number | null> {
 
   private readonly editing = signal(false);
   private readonly formatter = computed(
-    () => new Intl.NumberFormat('es-CL', { maximumFractionDigits: this.decimals(), useGrouping: true }),
+    () => new Intl.NumberFormat(this.t.locale, { maximumFractionDigits: this.decimals(), useGrouping: true }),
   );
 
   protected readonly labelClasses = LABEL_CLASSES;
@@ -48,7 +50,7 @@ export class UiNumberInput implements FormValueControl<number | null> {
       previous && this.editing() && this.parse(previous.value) === value ? previous.value : this.format(value),
   });
   protected readonly showError = computed(() => this.touched() && this.invalid());
-  protected readonly errorMessage = computed(() => this.errors()[0]?.message ?? '');
+  protected readonly errorMessage = computed(() => validationText(this.errors()[0], this.t));
   protected readonly describedBy = computed(() => {
     if (this.showError() && this.errorMessage()) return `${this.id}-error`;
     return this.hint() ? `${this.id}-hint` : null;

@@ -36,7 +36,7 @@
     <button
       type="button"
       class="flex items-center justify-center size-8 text-subtle rounded-lg transition-colors cursor-pointer absolute right-1.5 top-1/2 -translate-y-1/2 hover:text-ink"
-      aria-label="Borrar búsqueda"
+      [attr.aria-label]="t.clearSearch"
       (click)="value.set(''); field.focus()"
     >
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -48,7 +48,7 @@
     <button
       type="button"
       class="flex items-center justify-center size-9 text-subtle rounded-lg transition-colors absolute right-1 top-1/2 -translate-y-1/2 hover:text-ink"
-      [attr.aria-label]="revealed() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+      [attr.aria-label]="revealed() ? t.hidePassword : t.showPassword"
       [attr.aria-pressed]="revealed()"
       (click)="revealed.set(!revealed())"
     >

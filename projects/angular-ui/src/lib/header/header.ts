@@ -1,7 +1,8 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import { UI_DROPDOWN_MENU } from '../dropdown-menu/dropdown-menu';
+import { UI_MESSAGES } from '../i18n/messages';
 
 export interface UiHeaderLink {
   label: string;
@@ -57,6 +58,7 @@ const VARIANTS: Record<UiHeaderVariant, HeaderStyle> = {
   host: { '[class]': 'hostClasses()' },
 })
 export class UiHeader {
+  protected readonly t = inject(UI_MESSAGES);
   readonly links = input<readonly UiHeaderLink[]>([]);
   readonly variant = input<UiHeaderVariant>('default');
   readonly sticky = input(true);

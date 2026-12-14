@@ -1,6 +1,7 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 
-import { foldSeries, formatNumber, SERIES_COLORS } from './scale';
+import { UI_MESSAGES } from '../i18n/messages';
+import { foldSeries, numberFormat, SERIES_COLORS } from './scale';
 
 export interface UiDonutItem {
   label: string;
@@ -18,17 +19,20 @@ const GAP = STROKE + 2.5;
   host: { class: 'block' },
 })
 export class UiDonutChart {
+  protected readonly t = inject(UI_MESSAGES);
   readonly label = input.required<string>();
   readonly items = input.required<readonly UiDonutItem[]>();
-  readonly totalLabel = input('Total');
-  readonly format = input<(value: number) => string>(formatNumber);
+  readonly totalLabel = input<string>();
+  readonly format = input<(value: number) => string>();
+
+  protected readonly formatValue = computed(() => this.format() ?? numberFormat(this.t.locale));
 
   protected readonly radius = RADIUS;
   protected readonly stroke = STROKE;
   protected readonly active = signal<number | null>(null);
 
   private readonly folded = computed(() =>
-    foldSeries(this.items().map((item) => ({ name: item.label, values: [Math.max(0, item.value)] }))),
+    foldSeries(this.items().map((item) => ({ name: item.label, values: [Math.max(0, item.value)] })), this.t.others),
   );
   protected readonly total = computed(() => this.folded().reduce((sum, item) => sum + item.values[0], 0));
 
@@ -56,6 +60,6 @@ export class UiDonutChart {
   protected readonly center = computed(() => {
     const index = this.active();
     const segment = index === null ? undefined : this.segments()[index];
-    return segment ? { label: segment.label, value: segment.value } : { label: this.totalLabel(), value: this.total() };
+    return segment ? { label: segment.label, value: segment.value } : { label: this.totalLabel() ?? this.t.total, value: this.total() };
   });
 }

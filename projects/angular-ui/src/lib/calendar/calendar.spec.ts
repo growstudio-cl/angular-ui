@@ -56,6 +56,6 @@ describe('UiCalendar', () => {
     expect(toIso(fromIso('2026-01-01'))).toBe('2026-01-01');
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
     expect(addMonths('2028-01-31', 1)).toBe('2028-02-29');
-    expect(formatShort('')).toBe('');
+    expect(formatShort('', 'es-CL')).toBe('');
   });
 });

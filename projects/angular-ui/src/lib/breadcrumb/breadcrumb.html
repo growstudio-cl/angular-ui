@@ -1,4 +1,4 @@
-<nav aria-label="Ruta de navegación">
+<nav [attr.aria-label]="t.breadcrumb">
   <ol class="flex flex-wrap items-center text-[13px] text-subtle gap-1.5">
     @for (crumb of crumbs(); track $index; let first = $first; let last = $last) {
       <li class="flex items-center min-w-0">
@@ -20,7 +20,7 @@
           }
         } @else {
           <ui-dropdown-menu>
-            <button menu-trigger type="button" class="grid place-items-center size-6 rounded-md transition-colors cursor-pointer hover:text-ink hover:bg-surface-muted" aria-label="Ver niveles ocultos">
+            <button menu-trigger type="button" class="grid place-items-center size-6 rounded-md transition-colors cursor-pointer hover:text-ink hover:bg-surface-muted" [attr.aria-label]="t.showHiddenLevels">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <circle cx="5" cy="12" r="1.6" />
                 <circle cx="12" cy="12" r="1.6" />

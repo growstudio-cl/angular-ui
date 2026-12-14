@@ -2,6 +2,7 @@ import { Component, computed, model } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 
 import { UiFieldError } from '../field-error/field-error';
+import { UiErrorContext } from '../i18n/messages';
 import { SelectBase, UiSelectOption } from '../select/select-base';
 
 const MAX_LABELS = 2;
@@ -12,6 +13,7 @@ const MAX_LABELS = 2;
   templateUrl: '../select/select.html',
 })
 export class UiMultiSelect extends SelectBase implements FormValueControl<string[]> {
+  protected override readonly errorContext: UiErrorContext = 'list';
   readonly value = model<string[]>([]);
   readonly multiple = true;
 
@@ -20,7 +22,7 @@ export class UiMultiSelect extends SelectBase implements FormValueControl<string
       .filter((option) => this.value().includes(option.value))
       .map((option) => option.label);
 
-    return labels.length > MAX_LABELS ? `${labels.length} seleccionados` : labels.join(', ');
+    return labels.length > MAX_LABELS ? this.t.selectedCount(labels.length) : labels.join(', ');
   });
 
   protected isSelected(option: UiSelectOption): boolean {

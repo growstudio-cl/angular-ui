@@ -1,8 +1,7 @@
 import { afterNextRender, Component, computed, ElementRef, inject, Injector, input, linkedSignal, output } from '@angular/core';
 
+import { UI_MESSAGES } from '../i18n/messages';
 import { addDays, addMonths, formatLong, formatMonth, fromIso, toIso } from './dates';
-
-const WEEKDAYS = ['lu', 'ma', 'mi', 'ju', 'vi', 'sá', 'do'];
 
 @Component({
   selector: 'ui-calendar',
@@ -10,6 +9,7 @@ const WEEKDAYS = ['lu', 'ma', 'mi', 'ju', 'vi', 'sá', 'do'];
   host: { class: 'block w-[252px]' },
 })
 export class UiCalendar {
+  protected readonly t = inject(UI_MESSAGES);
   readonly selected = input('');
   readonly rangeEnd = input('');
   readonly minDate = input('');
@@ -19,10 +19,10 @@ export class UiCalendar {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
 
-  protected readonly weekdays = WEEKDAYS;
+  protected readonly weekdays = this.t.weekdays;
   protected readonly today = toIso(new Date());
   protected readonly focused = linkedSignal(() => this.clamp(this.rangeEnd() || this.selected() || toIso(new Date())));
-  protected readonly title = computed(() => formatMonth(this.focused()));
+  protected readonly title = computed(() => formatMonth(this.focused(), this.t.locale));
 
   protected readonly days = computed(() => {
     const month = this.focused().slice(0, 7);
@@ -36,7 +36,7 @@ export class UiCalendar {
       return {
         iso,
         day: Number(iso.slice(8)),
-        label: formatLong(iso),
+        label: formatLong(iso, this.t.locale),
         outside: !iso.startsWith(month),
         disabled: this.isDisabled(iso),
         selected: iso === from || iso === to,

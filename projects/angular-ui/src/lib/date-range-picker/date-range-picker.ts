@@ -24,7 +24,7 @@ export class UiDateRangePicker extends DateField implements FormValueControl<UiD
   protected readonly text = computed(() => {
     const { from, to } = this.value();
     if (!from) return '';
-    return to ? `${formatShort(from)} – ${formatShort(to)}` : `${formatShort(from)} – …`;
+    return to ? `${formatShort(from, this.t.locale)} – ${formatShort(to, this.t.locale)}` : `${formatShort(from, this.t.locale)} – …`;
   });
 
   protected pick(iso: string): boolean {

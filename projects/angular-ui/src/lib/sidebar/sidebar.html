@@ -1,5 +1,5 @@
 @if (isMobile()) {
-  <dialog #drawer class="drawer h-dvh max-h-none w-72 max-w-[85vw] m-0 p-0" aria-label="Menú lateral" (cancel)="$event.preventDefault(); mobileOpen.set(false)" (close)="mobileOpen.set(false)" (click)="onBackdrop($event)">
+  <dialog #drawer class="drawer h-dvh max-h-none w-72 max-w-[85vw] m-0 p-0" [attr.aria-label]="t.sidebar" (cancel)="$event.preventDefault(); mobileOpen.set(false)" (close)="mobileOpen.set(false)" (click)="onBackdrop($event)">
     @if (mobileOpen()) {
       <div class="flex flex-col h-full" [class]="look().panel">
         <ng-container [ngTemplateOutlet]="content" />
@@ -7,7 +7,7 @@
     }
   </dialog>
 } @else {
-  <aside class="flex flex-col h-full border-r" aria-label="Menú lateral" [class]="look().panel" [class.w-64]="!compact()" [class.w-16]="compact()">
+  <aside class="flex flex-col h-full border-r" [attr.aria-label]="t.sidebar" [class]="look().panel" [class.w-64]="!compact()" [class.w-16]="compact()">
     <ng-container [ngTemplateOutlet]="content" />
   </aside>
 }
@@ -20,7 +20,7 @@
     <ng-content select="[sidebar-mark]" />
   </div>
 
-  <nav class="flex flex-col flex-1 min-h-0 p-3 overflow-y-auto gap-3" aria-label="Secciones">
+  <nav class="flex flex-col flex-1 min-h-0 p-3 overflow-y-auto gap-3" [attr.aria-label]="t.sections">
     @for (section of sections(); track $index; let first = $first) {
       <div role="group" [attr.aria-label]="section.label || null">
         @if (showLabels() && section.label && !compact()) {

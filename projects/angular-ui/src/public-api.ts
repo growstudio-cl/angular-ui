@@ -37,4 +37,5 @@ export * from './lib/toast/toast.service';
 export * from './lib/toast/toaster';
 export * from './lib/tooltip/tooltip';
 export * from './lib/field-classes';
+export * from './lib/i18n/messages';
 export * from './lib/validations';

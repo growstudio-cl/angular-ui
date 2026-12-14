@@ -1,9 +1,10 @@
-import { Component, computed, effect, ElementRef, input, model, output, signal, viewChild } from '@angular/core';
+import { Component, computed, effect, ElementRef, inject, input, model, output, signal, viewChild } from '@angular/core';
 import { FormValueControl, ValidationError } from '@angular/forms/signals';
 
 import { UiButton } from '../button/button';
 import { LABEL_CLASSES } from '../field-classes';
 import { UiFieldError } from '../field-error/field-error';
+import { UI_MESSAGES, validationText } from '../i18n/messages';
 
 export type UiFileUploadVariant = 'dropzone' | 'avatar';
 
@@ -37,6 +38,7 @@ function formatSize(bytes: number): string {
   host: { class: 'block' },
 })
 export class UiFileUpload implements FormValueControl<File[]> {
+  protected readonly t = inject(UI_MESSAGES);
   readonly value = model<File[]>([]);
   readonly touched = input(false);
   readonly invalid = input(false);
@@ -61,7 +63,7 @@ export class UiFileUpload implements FormValueControl<File[]> {
   protected readonly rejection = signal('');
   protected readonly previews = signal<Preview[]>([]);
   protected readonly errorMessage = computed(
-    () => this.rejection() || (this.touched() && this.invalid() ? (this.errors()[0]?.message ?? '') : ''),
+    () => this.rejection() || (this.touched() && this.invalid() ? validationText(this.errors()[0], this.t) : ''),
   );
 
   constructor() {
@@ -112,7 +114,7 @@ export class UiFileUpload implements FormValueControl<File[]> {
     const valid = files.filter((file) => matches(file, this.accept()) && file.size <= limit);
 
     this.rejection.set(
-      wrongType ? `${wrongType.name}: tipo de archivo no permitido.` : tooBig ? `${tooBig.name}: supera los ${this.maxSizeMb()} MB.` : '',
+      wrongType ? this.t.file.wrongType(wrongType.name) : tooBig ? this.t.file.tooLarge(tooBig.name, this.maxSizeMb()) : '',
     );
 
     if (valid.length) {

@@ -4,7 +4,7 @@ import { dirname, join, posix, relative } from 'node:path';
 const LIB = join('projects', 'angular-ui', 'src', 'lib');
 const STYLES = join('projects', 'angular-ui', 'styles');
 const OUT = join('dist', 'cli');
-const INTERNAL = new Set(['popover', 'theme', 'field-classes']);
+const INTERNAL = new Set(['popover', 'theme', 'field-classes', 'i18n']);
 const SKIPPED = new Set(['theme']);
 
 const IMPORT = /(?:from|import)\s+'([^']+)'/g;

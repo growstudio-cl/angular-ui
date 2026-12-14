@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 
 import { UiButton, UiButtonVariant } from '../button/button';
+import { UI_MESSAGES } from '../i18n/messages';
 import { UiSpinner } from '../spinner/spinner';
 import { Toast, ToastAction, ToastResultTone, ToastService } from './toast.service';
 
@@ -41,6 +42,7 @@ const ERROR: ToastStyle = {
   styleUrl: './toaster.css',
 })
 export class UiToaster {
+  protected readonly t = inject(UI_MESSAGES);
   protected readonly service = inject(ToastService);
   protected readonly icons = ICONS;
 

@@ -23,7 +23,7 @@
       }
     </svg>
     <div class="flex flex-col items-center justify-center text-center pointer-events-none absolute inset-0">
-      <span class="font-semibold text-2xl text-ink tracking-tight">{{ format()(center().value) }}</span>
+      <span class="font-semibold text-2xl text-ink tracking-tight">{{ formatValue()(center().value) }}</span>
       <span class="text-xs text-subtle">{{ center().label }}</span>
     </div>
   </div>
@@ -41,7 +41,7 @@
         <span class="flex items-center gap-2">
           <span class="shrink-0 size-2.5 rounded-full" aria-hidden="true" [style.background]="segment.color"></span>
           <span class="flex-1 min-w-0 text-ink truncate">{{ segment.label }}</span>
-          <span class="font-semibold text-ink tabular-nums">{{ format()(segment.value) }}</span>
+          <span class="font-semibold text-ink tabular-nums">{{ formatValue()(segment.value) }}</span>
           <span class="w-10 text-subtle text-right tabular-nums">{{ segment.percent }}%</span>
         </span>
         <span class="block h-1 rounded-full overflow-hidden bg-surface-muted" aria-hidden="true">

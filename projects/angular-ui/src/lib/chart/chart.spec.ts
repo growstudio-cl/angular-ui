@@ -22,8 +22,8 @@ describe('charts and progress', () => {
   it('folds the fifth series and beyond into "Otros"', () => {
     const series = ['a', 'b', 'c', 'd', 'e'].map((name) => ({ name, values: [1, 2] }));
 
-    expect(foldSeries(series).map((item) => item.name)).toEqual(['a', 'b', 'c', 'Otros']);
-    expect(foldSeries(series)[3].values).toEqual([2, 4]);
+    expect(foldSeries(series, 'Otros').map((item) => item.name)).toEqual(['a', 'b', 'c', 'Otros']);
+    expect(foldSeries(series, 'Otros')[3].values).toEqual([2, 4]);
   });
 
   it('walks the data with the keyboard and offers it as a table', async () => {

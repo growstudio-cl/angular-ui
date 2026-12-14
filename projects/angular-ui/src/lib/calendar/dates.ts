@@ -24,10 +24,15 @@ export function addMonths(iso: string, months: number): string {
   return toIso(date);
 }
 
-const short = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
-const long = new Intl.DateTimeFormat('es-CL', { dateStyle: 'full' });
-const monthTitle = new Intl.DateTimeFormat('es-CL', { month: 'long', year: 'numeric' });
+const formatters = new Map<string, Intl.DateTimeFormat>();
 
-export const formatShort = (iso: string) => (iso ? short.format(fromIso(iso)) : '');
-export const formatLong = (iso: string) => long.format(fromIso(iso));
-export const formatMonth = (iso: string) => monthTitle.format(fromIso(iso));
+function formatter(locale: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+  const key = `${locale}|${JSON.stringify(options)}`;
+  if (!formatters.has(key)) formatters.set(key, new Intl.DateTimeFormat(locale, options));
+  return formatters.get(key)!;
+}
+
+export const formatShort = (iso: string, locale: string) =>
+  iso ? formatter(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(fromIso(iso)) : '';
+export const formatLong = (iso: string, locale: string) => formatter(locale, { dateStyle: 'full' }).format(fromIso(iso));
+export const formatMonth = (iso: string, locale: string) => formatter(locale, { month: 'long', year: 'numeric' }).format(fromIso(iso));

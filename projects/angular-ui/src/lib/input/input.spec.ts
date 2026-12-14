@@ -46,12 +46,12 @@ describe('UiInput', () => {
 
   it('shows the error only after leaving the field and links it to the input', async () => {
     const { element, email, settle } = await setup();
-    expect(element.textContent).not.toContain('Escribe tu correo.');
+    expect(element.textContent).not.toContain('Completa este campo.');
 
     email.dispatchEvent(new FocusEvent('blur'));
     await settle();
 
-    expect(element.textContent).toContain('Escribe tu correo.');
+    expect(element.textContent).toContain('Completa este campo.');
     expect(email.getAttribute('aria-describedby')).toBe(`${email.id}-error`);
   });
 

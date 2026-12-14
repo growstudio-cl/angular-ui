@@ -16,7 +16,7 @@ export class UiDatePicker extends DateField implements FormValueControl<string> 
 
   readonly start = computed(() => this.value());
   readonly end = () => '';
-  protected readonly text = computed(() => formatShort(this.value()));
+  protected readonly text = computed(() => formatShort(this.value(), this.t.locale));
 
   protected pick(iso: string): boolean {
     this.value.set(iso);

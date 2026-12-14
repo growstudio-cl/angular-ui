@@ -1,4 +1,6 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
+
+import { UI_MESSAGES } from '../i18n/messages';
 
 export type UiSpinnerSize = 'sm' | 'md' | 'lg';
 
@@ -18,13 +20,16 @@ const SIZES: Record<UiSpinnerSize, string> = {
   `,
   host: {
     class: 'inline-flex shrink-0',
-    '[attr.role]': "label() ? 'status' : null",
-    '[attr.aria-label]': 'label() || null',
+    '[attr.role]': "text() ? 'status' : null",
+    '[attr.aria-label]': 'text() || null',
   },
 })
 export class UiSpinner {
+  protected readonly t = inject(UI_MESSAGES);
   readonly size = input<UiSpinnerSize>('md');
-  readonly label = input('Cargando');
+  readonly label = input<string>();
+
+  protected readonly text = computed(() => this.label() ?? this.t.loading);
 
   protected readonly classes = computed(() => SIZES[this.size()]);
 }

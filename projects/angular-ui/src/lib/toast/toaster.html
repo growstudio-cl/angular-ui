@@ -1,4 +1,4 @@
-<section class="flex flex-col items-center sm:items-end p-4 sm:p-6 pointer-events-none gap-2 fixed inset-x-0 bottom-0 z-[60]" aria-label="Notificaciones">
+<section class="flex flex-col items-center sm:items-end p-4 sm:p-6 pointer-events-none gap-2 fixed inset-x-0 bottom-0 z-[60]" [attr.aria-label]="t.notifications">
   @for (toast of service.toasts(); track toast.id) {
     @let look = style(toast);
     <div
@@ -38,7 +38,7 @@
           class="grid shrink-0 place-items-center size-7 -mr-1 rounded-full transition-colors cursor-pointer"
           [class]="look.close"
           [class.self-center]="toast.actions?.length"
-          aria-label="Cerrar aviso"
+          [attr.aria-label]="t.closeToast"
           (click)="service.dismiss(toast.id)"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

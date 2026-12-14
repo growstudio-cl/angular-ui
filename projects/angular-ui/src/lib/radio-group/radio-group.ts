@@ -3,6 +3,7 @@ import { FormValueControl, ValidationError } from '@angular/forms/signals';
 
 import { LABEL_CLASSES } from '../field-classes';
 import { UiFieldError } from '../field-error/field-error';
+import { UI_MESSAGES, validationText } from '../i18n/messages';
 
 export interface UiRadioOption {
   value: string;
@@ -26,6 +27,7 @@ let nextId = 0;
   },
 })
 export class UiRadioGroup implements FormValueControl<string> {
+  protected readonly t = inject(UI_MESSAGES);
   readonly value = model('');
   readonly touched = input(false);
   readonly invalid = input(false);
@@ -45,7 +47,7 @@ export class UiRadioGroup implements FormValueControl<string> {
   protected readonly labelClasses = LABEL_CLASSES;
   protected readonly id = `ui-radio-${nextId++}`;
   protected readonly showError = computed(() => this.touched() && this.invalid());
-  protected readonly errorMessage = computed(() => this.errors()[0]?.message ?? '');
+  protected readonly errorMessage = computed(() => validationText(this.errors()[0], this.t));
   protected readonly describedBy = computed(() => {
     if (this.showError() && this.errorMessage()) return `${this.id}-error`;
     return this.hint() ? `${this.id}-hint` : null;

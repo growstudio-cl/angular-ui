@@ -20,7 +20,7 @@
     (keyup.space)="$event.preventDefault()"
   >
     <span class="truncate" [class.text-subtle]="!triggerText()" [class.font-medium]="!triggerText()">
-      {{ triggerText() || placeholder() }}
+      {{ triggerText() || (placeholder() ?? t.selectOption) }}
     </span>
     <svg class="shrink-0 text-subtle" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="m6 9 6 6 6-6" />
@@ -51,10 +51,10 @@
             aria-expanded="true"
             autocomplete="off"
             class="w-full h-10 text-base sm:text-[13px] text-ink outline-none"
-            [attr.aria-label]="searchPlaceholder()"
+            [attr.aria-label]="searchPlaceholder() ?? t.search"
             [attr.aria-controls]="id + '-listbox'"
             [attr.aria-activedescendant]="activeId()"
-            [placeholder]="searchPlaceholder()"
+            [placeholder]="searchPlaceholder() ?? t.search"
             [value]="query()"
             (input)="search(searchBox.value)"
             (keydown)="onKeydown($event)"
@@ -113,7 +113,7 @@
           }
         </div>
       } @empty {
-        <p class="text-[13px] text-subtle px-2.5 py-2">{{ query() ? 'Sin resultados' : 'Sin opciones' }}</p>
+        <p class="text-[13px] text-subtle px-2.5 py-2">{{ query() ? t.noResults : t.noOptions }}</p>
       }
       </div>
     </div>

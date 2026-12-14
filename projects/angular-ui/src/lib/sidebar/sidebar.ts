@@ -17,6 +17,7 @@ import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
 
 import { UI_DROPDOWN_MENU } from '../dropdown-menu/dropdown-menu';
+import { UI_MESSAGES } from '../i18n/messages';
 import { UiTooltip } from '../tooltip/tooltip';
 
 export interface UiSidebarLink {
@@ -74,6 +75,7 @@ const MOBILE_QUERY = '(max-width: 767px)';
   host: { class: 'block shrink-0' },
 })
 export class UiSidebar {
+  protected readonly t = inject(UI_MESSAGES);
   readonly sections = input.required<readonly UiSidebarSection[]>();
   readonly variant = input<UiSidebarVariant>('default');
   readonly showLabels = input(false);

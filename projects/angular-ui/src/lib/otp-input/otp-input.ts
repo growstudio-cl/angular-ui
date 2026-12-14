@@ -1,8 +1,9 @@
-import { Component, computed, ElementRef, input, model, output, signal, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, inject, input, model, output, signal, viewChild } from '@angular/core';
 import { FormValueControl, ValidationError } from '@angular/forms/signals';
 
 import { LABEL_CLASSES } from '../field-classes';
 import { UiFieldError } from '../field-error/field-error';
+import { UI_MESSAGES, validationText } from '../i18n/messages';
 
 export type UiOtpMode = 'numeric' | 'alphanumeric';
 
@@ -23,6 +24,7 @@ let nextId = 0;
   host: { class: 'block' },
 })
 export class UiOtpInput implements FormValueControl<string> {
+  protected readonly t = inject(UI_MESSAGES);
   readonly value = model('');
   readonly touched = input(false);
   readonly invalid = input(false);
@@ -44,7 +46,7 @@ export class UiOtpInput implements FormValueControl<string> {
   protected readonly id = `ui-otp-${nextId++}`;
   protected readonly focused = signal(false);
   protected readonly showError = computed(() => this.touched() && this.invalid());
-  protected readonly errorMessage = computed(() => this.errors()[0]?.message ?? '');
+  protected readonly errorMessage = computed(() => validationText(this.errors()[0], this.t, 'code'));
   protected readonly describedBy = computed(() => {
     if (this.showError() && this.errorMessage()) return `${this.id}-error`;
     return this.hint() ? `${this.id}-hint` : null;

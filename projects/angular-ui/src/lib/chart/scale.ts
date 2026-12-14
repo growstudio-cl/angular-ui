@@ -5,11 +5,18 @@ export interface UiChartSeries {
   values: readonly number[];
 }
 
-const compact = new Intl.NumberFormat('es-CL', { notation: 'compact', maximumFractionDigits: 1 });
-const plain = new Intl.NumberFormat('es-CL', { maximumFractionDigits: 2 });
+const formatters = new Map<string, Intl.NumberFormat>();
 
-export const formatAxis = (value: number) => (Math.abs(value) >= 10000 ? compact.format(value) : plain.format(value));
-export const formatNumber = (value: number) => plain.format(value);
+function formatter(locale: string, compact: boolean): Intl.NumberFormat {
+  const key = `${locale}|${compact}`;
+  if (!formatters.has(key)) {
+    formatters.set(key, new Intl.NumberFormat(locale, compact ? { notation: 'compact', maximumFractionDigits: 1 } : { maximumFractionDigits: 2 }));
+  }
+  return formatters.get(key)!;
+}
+
+export const formatAxis = (value: number, locale: string) => formatter(locale, Math.abs(value) >= 10000).format(value);
+export const numberFormat = (locale: string) => (value: number) => formatter(locale, false).format(value);
 
 export function ticksFor(max: number, count = 4): number[] {
   if (!(max > 0)) return [0, 1];
@@ -21,7 +28,7 @@ export function ticksFor(max: number, count = 4): number[] {
   return Array.from({ length: Math.ceil(max / step) + 1 }, (_, index) => Number((index * step).toPrecision(12)));
 }
 
-export function foldSeries(series: readonly UiChartSeries[]): UiChartSeries[] {
+export function foldSeries(series: readonly UiChartSeries[], othersLabel: string): UiChartSeries[] {
   if (series.length <= SERIES_COLORS.length) return [...series];
 
   const kept = series.slice(0, SERIES_COLORS.length - 1);
@@ -29,7 +36,7 @@ export function foldSeries(series: readonly UiChartSeries[]): UiChartSeries[] {
   const length = Math.max(...rest.map((item) => item.values.length));
   const values = Array.from({ length }, (_, index) => rest.reduce((sum, item) => sum + (item.values[index] ?? 0), 0));
 
-  return [...kept, { name: 'Otros', values }];
+  return [...kept, { name: othersLabel, values }];
 }
 
 export interface ChartPoint {

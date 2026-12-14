@@ -1,6 +1,7 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 
-import { foldSeries, formatAxis, formatNumber, linePath, SERIES_COLORS, ticksFor, UiChartSeries } from './scale';
+import { UI_MESSAGES } from '../i18n/messages';
+import { foldSeries, formatAxis, linePath, numberFormat, SERIES_COLORS, ticksFor, UiChartSeries } from './scale';
 
 export type { UiChartSeries } from './scale';
 export type UiChartType = 'bar' | 'line' | 'area';
@@ -27,12 +28,15 @@ let nextId = 0;
   host: { class: 'block' },
 })
 export class UiChart {
+  protected readonly t = inject(UI_MESSAGES);
   readonly label = input.required<string>();
   readonly categories = input.required<readonly string[]>();
   readonly series = input.required<readonly UiChartSeries[]>();
   readonly type = input<UiChartType>('bar');
   readonly height = input(220);
-  readonly format = input<(value: number) => string>(formatNumber);
+  readonly format = input<(value: number) => string>();
+
+  protected readonly formatValue = computed(() => this.format() ?? numberFormat(this.t.locale));
   readonly stacked = input(false);
   readonly curve = input<'smooth' | 'linear'>('smooth');
   readonly dots = input(false);
@@ -41,10 +45,10 @@ export class UiChart {
   protected readonly id = `ui-chart-${nextId++}`;
 
   protected readonly active = signal<number | null>(null);
-  protected readonly formatAxis = formatAxis;
+  protected readonly formatAxis = (value: number) => formatAxis(value, this.t.locale);
 
   protected readonly visible = computed(() =>
-    foldSeries(this.series()).map((item, index) => ({ ...item, color: SERIES_COLORS[index] })),
+    foldSeries(this.series(), this.t.others).map((item, index) => ({ ...item, color: SERIES_COLORS[index] })),
   );
   private readonly isStacked = computed(() => this.stacked() && this.type() === 'bar');
   private readonly peak = computed(() => {

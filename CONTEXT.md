@@ -1,20 +1,20 @@
-# CONTEXT: reglas del proyecto
+# CONTEXT: project rules
 
-**@growstudio/angular-ui**: componentes para **Angular 22 + Tailwind 4**, documentados en **Storybook**. Como shadcn, no se instalan como dependencia: un CLI (`npx @growstudio/angular-ui add button`) copia el código al proyecto, que pasa a ser de quien lo usa.
+**@growstudio/angular-ui**: components for **Angular 22 + Tailwind 4**, documented in **Storybook**. Like shadcn, they are not installed as a dependency: a CLI (`npx @growstudio/angular-ui add button`) copies the code into the project, which then belongs to whoever uses it.
 
-## 1. Orden de las clases de Tailwind
+## 1. Tailwind class order
 
-Escribir siempre las clases en este orden:
+Always write classes in this order:
 
 ```
 [flex] [width - height] [font weight - text size - text color] [text transform] [margin - padding] [rounded - transitions - shadow - overflow] [gap] [border - border color] [background] [relative - absolute] [z-index] [hover - focus]
 ```
 
-| Grupo | Incluye |
+| Group | Includes |
 |---|---|
 | flex | `flex`, `inline-flex`, `grid`, `grid-cols-*`, `block`, `hidden`, `flex-col`, `items-*`, `justify-*`, `self-*`, `shrink-*` |
 | width - height | `w-*`, `h-*`, `size-*`, `min-*`, `max-*` |
-| font - text | `font-*`, `text-{tamaño}`, `text-{color}`, `text-center` |
+| font - text | `font-*`, `text-{size}`, `text-{color}`, `text-center` |
 | text transform | `uppercase`, `tracking-*`, `leading-*`, `whitespace-*`, `truncate` |
 | margin - padding | `m*-*`, `p*-*` |
 | rounded … overflow | `rounded-*`, `transition-*`, `duration-*`, `shadow-*`, `overflow-*` |
@@ -25,155 +25,155 @@ Escribir siempre las clases en este orden:
 | z-index | `z-*` |
 | hover - focus | `hover:*`, `focus:*`, `aria-*`, `data-*`, `disabled:*`, `group-*` |
 
-- Las variantes responsivas (`sm:`, `md:`) van junto a su clase base.
-- No usar `prettier-plugin-tailwindcss`.
-- Ejemplo:
+- Responsive variants (`sm:`, `md:`) go next to their base class.
+- Do not use `prettier-plugin-tailwindcss`.
+- Example:
 
 ```html
 <button class="flex w-full h-11 font-semibold text-sm text-ink px-5 rounded-full transition-colors gap-2 border border-zinc-300 bg-white relative z-10 hover:bg-mist">
 ```
 
-## 2. Sin comentarios en el código
+## 2. No comments in the code
 
-El código debe explicarse con buenos nombres. Lo que necesite explicación se documenta aquí o en una historia de Storybook.
+Code should be explained through good names. Anything that needs explanation is documented here or in a Storybook story.
 
-## 3. Idioma
+## 3. Language
 
-- Código en inglés: archivos, componentes, props, tipos y variables.
-- Los textos visibles de los componentes no se escriben en las plantillas: van en `projects/angular-ui/src/lib/i18n/messages.ts`, en español (`UI_MESSAGES_ES`) y en inglés (`UI_MESSAGES_EN`). Un texto nuevo se agrega a la interfaz `UiMessages` y a los dos diccionarios.
-- Los componentes los leen con `protected readonly t = inject(UI_MESSAGES);` y en la plantilla `{{ t.close }}`. Las fechas y los números usan `t.locale` con `Intl`.
-- El idioma lo elige la app con `provideUiLocale('en')`; si no, se toma del `lang` del `<html>`; si no, español.
-- Los `input` con texto por defecto (`placeholder`, `searchPlaceholder`, `emptyText`, `label` del spinner, `totalLabel`) quedan sin valor y la plantilla usa `placeholder() ?? t.selectOption`: así lo que pase quien usa el componente tiene prioridad.
-- `i18n` es una carpeta interna: no aparece en `list`, pero `add` la copia con cualquier componente que la use.
-- Los textos de las historias de Storybook siguen en español. La barra de Storybook tiene un selector "Idioma" (Español / English) para ver los componentes en los dos idiomas.
+- Code in English: files, components, props, types and variables.
+- The visible texts of the components are not written in the templates: they go in `projects/angular-ui/src/lib/i18n/messages.ts`, in Spanish (`UI_MESSAGES_ES`) and in English (`UI_MESSAGES_EN`). A new text is added to the `UiMessages` interface and to both dictionaries.
+- Components read them with `protected readonly t = inject(UI_MESSAGES);` and in the template `{{ t.close }}`. Dates and numbers use `t.locale` with `Intl`.
+- The app chooses the language with `provideUiLocale('en')`; otherwise it is taken from the `lang` of `<html>`; otherwise Spanish.
+- Inputs with a default text (`placeholder`, `searchPlaceholder`, `emptyText`, the spinner `label`, `totalLabel`) have no value and the template uses `placeholder() ?? t.selectOption`: this way whatever the component user passes takes priority.
+- `i18n` is an internal folder: it does not appear in `list`, but `add` copies it with any component that uses it.
+- The texts in Storybook stories are still in Spanish. The Storybook toolbar has a "Language" selector (Español / English) to view the components in both languages.
 
-## 4. Componentes
+## 4. Components
 
-- Viven en `projects/angular-ui/src/lib/<nombre>/`. Cada carpeta es un componente que el CLI puede copiar.
-- Entre componentes se importan con rutas relativas (`../button/button`): así funcionan igual al copiarlos. Las dependencias se calculan solas a partir de esas importaciones.
-- Nada de alias (`@/`) ni paquetes externos aparte de Angular y rxjs.
-- Selector con prefijo `ui-` y clase `Ui<Nombre>`: `ui-input`, `ui-button`.
-- **Sin librerías de UI, íconos ni utilidades de clases.** Antes de agregar una dependencia, preguntar.
-- Íconos como SVG en línea.
-- Entradas con `input()`, `model()` y `output()`; estado con `signal()` y `computed()`; dependencias con `inject()`.
-- Variantes (`variant`, `size`, `radius`) como tipos unión y un mapa de clases por valor.
-- Cada componente tiene su `<nombre>.stories.ts` con todas sus variantes.
-- Cada componente tiene su `<nombre>.spec.ts`. Todo cambio de comportamiento agrega o actualiza pruebas, y `npm test` pasa antes de subir.
-- Antes de crear un componente, revisar si ya existe uno que sirva.
+- They live in `projects/angular-ui/src/lib/<name>/`. Each folder is a component the CLI can copy.
+- Components import each other with relative paths (`../button/button`): this way they work the same when copied. Dependencies are calculated automatically from those imports.
+- No aliases (`@/`) and no external packages apart from Angular and rxjs.
+- Selector with the `ui-` prefix and class `Ui<Name>`: `ui-input`, `ui-button`.
+- **No UI libraries, icon sets or class utilities.** Before adding a dependency, ask.
+- Icons as inline SVG.
+- Inputs with `input()`, `model()` and `output()`; state with `signal()` and `computed()`; dependencies with `inject()`.
+- Variants (`variant`, `size`, `radius`) as union types and a class map per value.
+- Each component has its `<name>.stories.ts` with all its variants.
+- Each component has its `<name>.spec.ts`. Every behavior change adds or updates tests, and `npm test` passes before pushing.
+- Before creating a component, check whether an existing one already does the job.
 
-## 5. Formularios
+## 5. Forms
 
-- Signal forms: `<ui-input label="Correo" type="email" [formField]="loginForm.email" />`.
-- Reglas en `projects/angular-ui/src/lib/validations.ts`. Las reglas no llevan mensaje fijo: el campo arma el texto según el tipo de error (`required`, `email`, `minLength`…) con `validationText()` de `i18n/messages.ts`, en el idioma activo. Si una regla recibe un mensaje propio, se muestra ese.
-- `validationText(error, mensajes, contexto)`: el contexto `check` (casillas) convierte `required` en "Debes aceptar…", `list` (multi-select) en "Elige al menos…" y `code` (OTP) da "El código tiene N caracteres".
-- Los campos usan las clases de `projects/angular-ui/src/lib/field-classes.ts`.
-- Listas: `<ui-select label="Plan" [options]="plans" [formField]="form.plan" />`. Cada opción es `{ value, label, group?, disabled? }`.
-- `[searchable]="true"` agrega buscador. `ui-multi-select` es igual, con casillas y un `string[]`.
-- `<ui-checkbox label="Acepto" [formField]="form.terms" />`. Para exigirlo: `acceptedField`; para una selección múltiple: `selectionField`.
-- Formularios con `novalidate`: los errores los muestra la app, no el navegador.
+- Signal forms: `<ui-input label="Email" type="email" [formField]="loginForm.email" />`.
+- Rules in `projects/angular-ui/src/lib/validations.ts`. Rules carry no fixed message: the field builds the text from the error type (`required`, `email`, `minLength`…) with `validationText()` from `i18n/messages.ts`, in the active language. If a rule receives its own message, that message is shown.
+- `validationText(error, messages, context)`: the `check` context (checkboxes) turns `required` into "You must accept…", `list` (multi-select) into "Choose at least…", and `code` (OTP) gives "The code has N characters".
+- Fields use the classes in `projects/angular-ui/src/lib/field-classes.ts`.
+- Lists: `<ui-select label="Plan" [options]="plans" [formField]="form.plan" />`. Each option is `{ value, label, group?, disabled? }`.
+- `[searchable]="true"` adds a search box. `ui-multi-select` is the same, with checkboxes and a `string[]`.
+- `<ui-checkbox label="I accept" [formField]="form.terms" />`. To require it: `acceptedField`; for a multiple selection: `selectionField`.
+- Forms with `novalidate`: the app shows the errors, not the browser.
 
-- `ui-input`: `type` `text`, `email`, `password`, `tel`, `url` o `search`; `prefix`, `suffix` y contador automático con `maxLength`.
-- `<ui-number-input label="Precio" prefix="$" [formField]="form.price" />`: valor `number | null`, con `decimals`, `step` y `stepper`. Validar con `numberField`.
-- `<ui-otp-input label="Código" [formField]="form.code" />` para códigos de verificación: `length` (6), `groupSize`, `mode` `numeric` o `alphanumeric` y `(completed)`. Validar con `codeField`.
-- `<ui-radio-group label="Plan" [options]="plans" [formField]="form.plan" />`, con `variant="card"` y `orientation="horizontal"`.
-- `<ui-switch label="Avisos" [formField]="form.alerts" />`, con `size` y `labelPosition="start"` para listas de ajustes.
+- `ui-input`: `type` `text`, `email`, `password`, `tel`, `url` or `search`; `prefix`, `suffix`, and an automatic counter with `maxLength`.
+- `<ui-number-input label="Price" prefix="$" [formField]="form.price" />`: value `number | null`, with `decimals`, `step` and `stepper`. Validate with `numberField`.
+- `<ui-otp-input label="Code" [formField]="form.code" />` for verification codes: `length` (6), `groupSize`, `mode` `numeric` or `alphanumeric`, and `(completed)`. Validate with `codeField`.
+- `<ui-radio-group label="Plan" [options]="plans" [formField]="form.plan" />`, with `variant="card"` and `orientation="horizontal"`.
+- `<ui-switch label="Alerts" [formField]="form.alerts" />`, with `size` and `labelPosition="start"` for settings lists.
 
-## Diálogo
+## Dialog
 
-`<ui-dialog [(open)]="abierto" title="..." size="sm|md|lg|xl">`, con los botones marcados `dialog-footer`. `[alert]="true"` para confirmaciones: sin X y sin cerrar al pulsar fuera. Envolver el contenido en `<ng-template uiDialogContent>` para crearlo solo al abrir. Un toast no se ve por encima de un diálogo abierto: cerrar primero.
+`<ui-dialog [(open)]="isOpen" title="..." size="sm|md|lg|xl">`, with the buttons marked `dialog-footer`. `[alert]="true"` for confirmations: no X and no closing when clicking outside. Wrap the content in `<ng-template uiDialogContent>` so it is created only when opened. A toast is not shown above an open dialog: close it first.
 
-## Sheet y drawer
+## Sheet and drawer
 
-`<ui-sheet [(open)]="abierto" title="..." side="right|left|top|bottom" size="sm|md|lg">`, con los botones marcados `sheet-footer` y el contenido en `<ng-template uiSheetContent>`. Con `side="bottom"` es un drawer: tiene asa y se cierra arrastrando. `size` solo aplica a los lados. Para confirmaciones usar `ui-dialog` con `[alert]="true"`.
+`<ui-sheet [(open)]="isOpen" title="..." side="right|left|top|bottom" size="sm|md|lg">`, with the buttons marked `sheet-footer` and the content in `<ng-template uiSheetContent>`. With `side="bottom"` it is a drawer: it has a handle and closes by dragging. `size` only applies to the sides. For confirmations use `ui-dialog` with `[alert]="true"`.
 
-## Acordeón
+## Accordion
 
-`<ui-accordion [(value)]="abiertos" variant="line|card" [multiple]="false">` con un `<ng-template uiAccordionItem="id" label="..." description="...">` por sección. `value` es un `string[]`; el contenido solo se crea la primera vez que se abre.
+`<ui-accordion [(value)]="openItems" variant="line|card" [multiple]="false">` with one `<ng-template uiAccordionItem="id" label="..." description="...">` per section. `value` is a `string[]`; the content is created only the first time it is opened.
 
-## Rendimiento
+## Performance
 
-- Angular 22 va en `OnPush` y sin zone.js: el estado vive en signals.
-- Los listeners de `document` y `window` se registran solo mientras hacen falta y se quitan al cerrar.
-- Animar solo `transform` y `opacity`. Excepción: el despliegue de `ui-accordion` anima la altura con `grid-template-rows`.
-- Gráficos sin librerías. En las páginas, envolverlos en `@defer (on viewport)`.
-- Colores de series en `chart/scale.ts`, validados para daltonismo: no cambiarlos a ojo.
+- Angular 22 runs in `OnPush` and without zone.js: state lives in signals.
+- Listeners on `document` and `window` are registered only while needed and removed on close.
+- Animate only `transform` and `opacity`. Exception: the expansion of `ui-accordion` animates height with `grid-template-rows`.
+- Charts without libraries. On pages, wrap them in `@defer (on viewport)`.
+- Series colors in `chart/scale.ts`, validated for color blindness: do not change them by eye.
 
-## Otros componentes
+## Other components
 
-| Componente | Uso |
+| Component | Usage |
 |---|---|
-| `ui-card` | `title`, `description`, `variant`, `size`; huecos `card-media`, `card-action` y `card-footer`. Para enviar desde el pie, el `<form>` envuelve la tarjeta |
-| `ui-date-picker` | Valor `'AAAA-MM-DD'`, con `minDate` y `maxDate` |
-| `ui-date-range-picker` | Valor `{ from, to }` |
-| `ui-file-upload` | Valor `File[]`; `variant="dropzone"` o `"avatar"`, `accept`, `maxSizeMb` |
+| `ui-card` | `title`, `description`, `variant`, `size`; slots `card-media`, `card-action` and `card-footer`. To submit from the footer, the `<form>` wraps the card |
+| `ui-date-picker` | Value `'YYYY-MM-DD'`, with `minDate` and `maxDate` |
+| `ui-date-range-picker` | Value `{ from, to }` |
+| `ui-file-upload` | Value `File[]`; `variant="dropzone"` or `"avatar"`, `accept`, `maxSizeMb` |
 | `ui-badge` | `variant`, `size`, `dot` |
-| `ui-avatar` y `ui-avatar-group` | `name` (iniciales), `src`, `size`, `shape`, `status` |
-| `ui-alert` | Aviso fijo en la página: `title`, `description`, `variant`, `dismissible`, hueco `alert-action` |
-| `ui-skeleton` | `shape`: `line`, `circle`, `block`; el contenedor lleva `aria-busy` |
-| `ui-dropdown-menu` | Disparador con `menu-trigger` y `<ng-template uiMenuContent>`; dentro `uiMenuItem`, `uiMenuCheckbox`, `uiMenuRadio`, `ui-menu-label`, `ui-menu-separator`, `uiMenuShortcut`. Se importa `UI_DROPDOWN_MENU` |
-| `ui-data-table` | `columns` `{ key, label, value?, format?, sortable?, hideable?, align?, bold? }`, `rows`, `actions` por fila; `searchable`, `selectable` con `[(selected)]`, `columnToggle`; celdas propias con `<ng-template uiCell="clave" let-row>`; huecos `table-filters`, `table-actions` y `table-bulk`. Cada fila necesita `id` o `rowId`. Con `[manual]="true"` y `total`, el servidor busca, ordena y pagina |
-| `ui-separator` | `orientation`, `variant` (`solid`, `dashed`), `label` para texto al centro. Con `[decorative]="false"` lo anuncian los lectores de pantalla |
+| `ui-avatar` and `ui-avatar-group` | `name` (initials), `src`, `size`, `shape`, `status` |
+| `ui-alert` | Fixed notice on the page: `title`, `description`, `variant`, `dismissible`, slot `alert-action` |
+| `ui-skeleton` | `shape`: `line`, `circle`, `block`; the container carries `aria-busy` |
+| `ui-dropdown-menu` | Trigger with `menu-trigger` and `<ng-template uiMenuContent>`; inside, `uiMenuItem`, `uiMenuCheckbox`, `uiMenuRadio`, `ui-menu-label`, `ui-menu-separator`, `uiMenuShortcut`. Import `UI_DROPDOWN_MENU` |
+| `ui-data-table` | `columns` `{ key, label, value?, format?, sortable?, hideable?, align?, bold? }`, `rows`, `actions` per row; `searchable`, `selectable` with `[(selected)]`, `columnToggle`; custom cells with `<ng-template uiCell="key" let-row>`; slots `table-filters`, `table-actions` and `table-bulk`. Each row needs `id` or `rowId`. With `[manual]="true"` and `total`, the server handles search, sorting and pagination |
+| `ui-separator` | `orientation`, `variant` (`solid`, `dashed`), `label` for centered text. With `[decorative]="false"` screen readers announce it |
 | `ui-progress` | `value`, `max`, `variant`, `size`, `indeterminate` |
-| `ui-chart` | `type` `bar`, `line` o `area`; `categories`, `series`, `format`, `stacked`, `curve`, `dots`, `yAxis`. Dentro de una `ui-card`. En barras resalta la última categoría (o la que se señala). Máximo 4 series, el resto va a "Otros". Valores desde 0 |
+| `ui-chart` | `type` `bar`, `line` or `area`; `categories`, `series`, `format`, `stacked`, `curve`, `dots`, `yAxis`. Inside a `ui-card`. In bars it highlights the last category (or the one indicated). Maximum 4 series, the rest go to "Others". Values start at 0 |
 | `ui-donut-chart` | `items` `{ label, value }`, `totalLabel` |
-| `uiTooltip` | Directiva: `uiTooltip="Texto"`, `uiTooltipPosition` |
+| `uiTooltip` | Directive: `uiTooltip="Text"`, `uiTooltipPosition` |
 | `ui-breadcrumb` | `items` `{ label, link? }`, `separator`, `maxItems`, `homeIcon` |
-| `ui-header` | `links`, `variant` (`default`, `floating`, `dark`), `sticky`, `menuButton` con `(menu)`; huecos `header-brand` y `header-actions` |
-| `ui-sidebar` | `sections` con `items` (`label`, `icon` como trazo SVG, `link`, `badge`, `children`), `variant`, `[(collapsed)]`; los grupos se separan con una línea y `showLabels` muestra sus títulos; `toggle()` colapsa o abre el panel en celular; huecos `sidebar-brand`, `sidebar-mark`, `sidebar-footer` |
-| `ui-tabs` | Un `<ng-template uiTab="id" label="...">` por pestaña; solo se crea la activa |
+| `ui-header` | `links`, `variant` (`default`, `floating`, `dark`), `sticky`, `menuButton` with `(menu)`; slots `header-brand` and `header-actions` |
+| `ui-sidebar` | `sections` with `items` (`label`, `icon` as SVG stroke, `link`, `badge`, `children`), `variant`, `[(collapsed)]`; groups are separated by a line and `showLabels` shows their titles; `toggle()` collapses or opens the panel on mobile; slots `sidebar-brand`, `sidebar-mark` and `sidebar-footer` |
+| `ui-tabs` | One `<ng-template uiTab="id" label="...">` per tab; only the active one is created |
 
-- En un control de signal forms no usar los nombres `min` ni `max`: están reservados para validaciones.
-- Un input llamado `title` necesita `'[attr.title]': 'null'` en el host, o el navegador muestra un globo.
+- In a signal forms control do not use the names `min` or `max`: they are reserved for validations.
+- An input named `title` needs `'[attr.title]': 'null'` on the host, or the browser shows a tooltip.
 
-## Avisos (toast)
+## Toasts
 
-La app pone `<ui-toaster />` una vez, en su componente raíz. Se usa con `ToastService`.
+The app places `<ui-toaster />` once, in its root component. It is used through `ToastService`.
 
-| Método | Uso |
+| Method | Usage |
 |---|---|
-| `success`, `info` | Resultado de una acción (blanco) |
-| `error` | Algo falló (rojo). El color lo decide el tono, no hay variantes |
-| `promise(tarea, { loading, success, error })` | Procesos: muestra el spinner y lo reemplaza por el resultado |
+| `success`, `info` | Result of an action (white) |
+| `error` | Something failed (red). The color is set by the tone; there are no variants |
+| `promise(task, { loading, success, error })` | Processes: shows the spinner and replaces it with the result |
 
-- Opciones: `actions` (botones) e `icon: false`.
-- Un toast con botones no se cierra solo; a partir de 3, los siguientes esperan en cola.
-- Borrar o cualquier acción irreversible no se confirma con un toast. Se hace y se ofrece "Deshacer", o se confirma con un diálogo.
-- Los errores de un formulario van dentro del formulario, con `ui-field-error`.
+- Options: `actions` (buttons) and `icon: false`.
+- A toast with buttons does not close on its own; from 3 onward, the next ones wait in a queue.
+- Deleting or any irreversible action is not confirmed with a toast. Do it and offer "Undo", or confirm with a dialog.
+- Form errors go inside the form, with `ui-field-error`.
 
-## 6. Diseño
+## 6. Design
 
-Sigue el estilo de la landing de Grow Studio.
+Follows the style of the Grow Studio landing page.
 
-| Elemento | Valor |
+| Element | Value |
 |---|---|
-| Texto | Figtree |
-| Títulos | DM Sans |
-| Alturas de control | 28px (`xs`, solo botones), 36px (`sm`), 44px (`md`), 48px (`lg`) |
-| Radio | `rounded-xl` en campos, `rounded-full` en botones |
-| Deshabilitado (botones y campos) | fondo `disabled` y texto `subtle`; el botón `ghost`, solo texto `ghost` |
+| Text | Figtree |
+| Titles | DM Sans |
+| Control heights | 28px (`xs`, buttons only), 36px (`sm`), 44px (`md`), 48px (`lg`) |
+| Radius | `rounded-xl` on fields, `rounded-full` on buttons |
+| Disabled (buttons and fields) | `disabled` background and `subtle` text; the `ghost` button, only `ghost` text |
 
-- El texto de los campos es de 16px en celular (menos hace que iOS haga zoom) y 13px desde `sm`.
-- Todo botón que solo tenga un ícono lleva `label`.
-- Foco del teclado: anillo verde `brand` en todo; los campos usan su propio anillo gris.
-- Los botones que envían un formulario llevan `[loading]="miForm().submitting()"`.
+- Field text is 16px on mobile (smaller makes iOS zoom) and 13px from `sm` up.
+- Every button that has only an icon has a `label`.
+- Keyboard focus: green `brand` ring everywhere; fields use their own gray ring.
+- Buttons that submit a form carry `[loading]="myForm().submitting()"`.
 
-### Colores
+### Colors
 
-Todos los colores están en `projects/angular-ui/styles/theme.css` y se nombran por su uso. En los componentes no se escriben colores de Tailwind (`zinc-200`, `white`) ni hexadecimales: `npm test` lo revisa con `scripts/check-colors.mjs`.
+All colors are in `projects/angular-ui/styles/theme.css` and are named by their use. Components never use Tailwind colors (`zinc-200`, `white`) or hex values: `npm test` checks this with `scripts/check-colors.mjs`.
 
-| Uso | Nombres |
+| Use | Names |
 |---|---|
-| Texto | `ink`, `body`, `muted`, `subtle`, `faint`, `ghost` |
-| Fondos | `surface`, `surface-subtle`, `surface-muted`, `surface-strong` |
-| Bordes | `line-subtle`, `line`, `line-strong`, `line-hover`, `line-focus` |
-| Acción principal | `primary`, `primary-hover`, `on-primary` |
-| Zonas oscuras | `inverse`, `on-inverse`, `on-inverse-muted` |
-| Controles | `fill`, `disabled`, `control`, `control-hover`, `control-strong` |
-| Marca y capas | `brand`, `focus-ring`, `overlay`, `shade`, `avatar` |
-| Estados | `danger`, `success`, `warning`, `info`, con `-ink`, `-soft` y `-line` |
-| Gráficos | `chart-1` a `chart-4`, validados para daltonismo |
+| Text | `ink`, `body`, `muted`, `subtle`, `faint`, `ghost` |
+| Backgrounds | `surface`, `surface-subtle`, `surface-muted`, `surface-strong` |
+| Borders | `line-subtle`, `line`, `line-strong`, `line-hover`, `line-focus` |
+| Primary action | `primary`, `primary-hover`, `on-primary` |
+| Dark areas | `inverse`, `on-inverse`, `on-inverse-muted` |
+| Controls | `fill`, `disabled`, `control`, `control-hover`, `control-strong` |
+| Brand and layers | `brand`, `focus-ring`, `overlay`, `shade`, `avatar` |
+| States | `danger`, `success`, `warning`, `info`, with `-ink`, `-soft` and `-line` |
+| Charts | `chart-1` to `chart-4`, validated for color blindness |
 
-Para otra marca basta con redefinir las variables, en toda la app o en un contenedor:
+For another brand, just redefine the variables, across the whole app or in a container:
 
 ```css
 :root {
@@ -183,23 +183,23 @@ Para otra marca basta con redefinir las variables, en toda la app o en un conten
 }
 ```
 
-No hay modo oscuro todavía.
+There is no dark mode yet.
 
-## 7. Comandos
+## 7. Commands
 
-| Comando | Qué hace |
+| Command | What it does |
 |---|---|
-| `npm run build` | Compila los componentes y arma el CLI con su catálogo en `dist/cli` |
-| `npm run storybook` | Storybook en el puerto 6006 |
-| `npm run build-storybook` | Storybook estático en `storybook-static` |
-| `npm test` | Revisa los colores y corre las pruebas del CLI y de los componentes |
+| `npm run build` | Builds the components and assembles the CLI with its catalog in `dist/cli` |
+| `npm run storybook` | Storybook on port 6006 |
+| `npm run build-storybook` | Static Storybook in `storybook-static` |
+| `npm test` | Checks the colors and runs the CLI and component tests |
 
-- Estructura: componentes en `projects/angular-ui/src/lib`, estilos en `projects/angular-ui/styles`, CLI en `cli/`, páginas de Storybook en `docs` y logos en `public/brand`.
-- Versiones con SemVer en `cli/package.json`. Se publica creando un release en GitHub.
-- Las pruebas de los componentes también corren en el proyecto de quien las copia con `--with-tests`: no dependen de nada del repositorio.
+- Structure: components in `projects/angular-ui/src/lib`, styles in `projects/angular-ui/styles`, CLI in `cli/`, Storybook pages in `docs` and logos in `public/brand`.
+- SemVer versions in `cli/package.json`. Publishing is done by creating a GitHub release.
+- The component tests also run in the project of whoever copies them with `--with-tests`: they do not depend on anything in the repository.
 
-## 8. Git y secretos
+## 8. Git and secrets
 
 - Conventional Commits (`feat:`, `fix:`, `docs:`…).
-- Commit y push solo cuando se pidan.
-- Nunca subir secretos ni archivos `.env`.
+- Commit and push only when asked.
+- Never commit secrets or `.env` files.

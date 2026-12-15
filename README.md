@@ -1,52 +1,52 @@
 # @growstudio/angular-ui
 
-Componentes para Angular 22 con Tailwind CSS 4 que se **copian a tu proyecto**. No es una dependencia: el código queda en tu carpeta y lo puedes cambiar como quieras.
+Components for Angular 22 with Tailwind CSS 4 that are **copied into your project**. They are not a dependency: the code stays in your folder and you can change it however you want.
 
-## Empezar
+## Getting started
 
-En un proyecto Angular con Tailwind CSS 4:
+In an Angular project with Tailwind CSS 4:
 
 ```bash
 npx @growstudio/angular-ui init
 ```
 
-Crea `angular-ui.json`, copia los colores a `src/app/ui/styles` y los importa en `src/styles.css`.
+It creates `angular-ui.json`, copies the colors to `src/app/ui/styles` and imports them in `src/styles.css`.
 
-## Agregar componentes
+## Adding components
 
 ```bash
 npx @growstudio/angular-ui add button input dialog
 ```
 
-Cada componente queda en `src/app/ui/<nombre>/`, junto con lo que necesita. Úsalo como cualquier componente tuyo:
+Each component goes to `src/app/ui/<name>/`, together with what it needs. Use it like any of your own components:
 
 ```ts
 import { UiButton } from './ui/button/button';
 
 @Component({
   imports: [UiButton],
-  template: `<ui-button>Guardar</ui-button>`,
+  template: `<ui-button>Save</ui-button>`,
 })
 ```
 
-## Comandos
+## Commands
 
-| Comando | Qué hace |
+| Command | What it does |
 |---|---|
-| `init` | Prepara el proyecto. `--dir` cambia la carpeta y `--css` la hoja de estilos |
-| `add <nombres...>` | Copia componentes. `--all` copia todos, `--with-tests` también sus pruebas |
-| `list` | Muestra los componentes y marca los que ya tienes |
-| `diff` | Muestra qué archivos cambiaste respecto del catálogo |
+| `init` | Sets up the project. `--dir` changes the folder and `--css` the stylesheet |
+| `add <names...>` | Copies components. `--all` copies all of them, `--with-tests` also copies their tests |
+| `list` | Shows the components and marks the ones you already have |
+| `diff` | Shows which files you changed compared to the catalog |
 
-Si un archivo ya existe y lo modificaste, `add` no lo toca. Para reemplazarlo usa `--overwrite`.
+If a file already exists and you modified it, `add` does not touch it. To replace it, use `--overwrite`.
 
-## Idioma
+## Language
 
-Los textos de los componentes (botones de las tablas, avisos para lectores de pantalla, mensajes de error, fechas y números) vienen en español y en inglés. El idioma se elige así:
+The component texts (table buttons, screen reader announcements, error messages, dates and numbers) come in Spanish and English. The language is chosen like this:
 
-1. `provideUiLocale('en')` en la configuración de la app.
-2. Si no hay nada configurado, el atributo `lang` del `<html>`.
-3. Si no hay `lang`, español.
+1. `provideUiLocale('en')` in the app configuration.
+2. If nothing is configured, the `lang` attribute of `<html>`.
+3. If there is no `lang`, Spanish.
 
 ```ts
 import { provideUiLocale } from './ui/i18n/messages';
@@ -56,26 +56,30 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-Para cambiar algunos textos, pásalos como segundo argumento: `provideUiLocale('es', { loading: 'Un momento...' })`. Para otro idioma, agrega un diccionario en `ui/i18n/messages.ts`, que ahora es tuyo. Los `input` de cada componente (`placeholder`, `emptyText`…) siguen teniendo prioridad.
+To change some texts, pass them as the second argument: `provideUiLocale('es', { loading: 'One moment...' })`. For another language, add a dictionary in `ui/i18n/messages.ts`, which is yours now. The `input`s of each component (`placeholder`, `emptyText`…) still take priority.
 
-## Colores
+## Colors
 
-Están en `src/app/ui/styles/theme.css` y se nombran por su uso: `bg-primary`, `text-subtle`, `border-line`. Cámbialos ahí para adaptar los componentes a tu marca.
+They live in `src/app/ui/styles/theme.css` and are named by their use: `bg-primary`, `text-subtle`, `border-line`. Change them there to adapt the components to your brand.
 
-Las fuentes son Figtree y DM Sans (`@fontsource-variable/figtree` y `@fontsource-variable/dm-sans`). Si no las instalas, se usan las del sistema.
+The fonts are Figtree and DM Sans (`@fontsource-variable/figtree` and `@fontsource-variable/dm-sans`). If you do not install them, the system fonts are used.
 
-## Desarrollo
+## Development
 
-| Comando | Qué hace |
+| Command | What it does |
 |---|---|
-| `npm run storybook` | Storybook en http://localhost:6006 |
-| `npm test` | Revisa los colores y corre las pruebas del CLI y de los componentes |
-| `npm run build` | Compila los componentes y arma el paquete del CLI en `dist/cli` |
+| `npm run storybook` | Storybook at http://localhost:6006 |
+| `npm test` | Checks the colors and runs the CLI and component tests |
+| `npm run build` | Builds the components and assembles the CLI package in `dist/cli` |
 
-- El código fuente de los componentes está en `projects/angular-ui/src/lib`; el catálogo se genera desde ahí con `scripts/build-registry.mjs`.
-- Para publicar una versión: sube `version` en `cli/package.json`, súbelo a `main` y crea un release `v<versión>` en GitHub. La acción publica en npm con trusted publishing (sin tokens) y falla si la versión no coincide con el release.
-- Las reglas del proyecto están en [CONTEXT.md](CONTEXT.md).
+- The component source code is in `projects/angular-ui/src/lib`; the catalog is generated from there with `scripts/build-registry.mjs`.
+- To publish a version: bump `version` in `cli/package.json`, push it to `main` and create a `v<version>` release on GitHub. The action publishes to npm with trusted publishing (no tokens) and fails if the version does not match the release.
+- The project rules are in [CONTEXT.md](CONTEXT.md).
 
-## Licencia
+## Contributing
+
+Issues and pull requests are welcome. Before opening a pull request, run `npm test`.
+
+## License
 
 MIT © Grow Studio SpA

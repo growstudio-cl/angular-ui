@@ -22,7 +22,7 @@ Opciones
   --dir <carpeta>      Carpeta de los componentes (init). Por defecto: ${DEFAULT_DIR}
   --css <archivo>      Hoja de estilos global (init). Por defecto: ${DEFAULT_CSS}
   --all                Agrega todos los componentes (add)
-  --overwrite          Reemplaza los archivos que ya existen (add)
+  --overwrite          Reemplaza los archivos que ya existen (add, y los estilos en init)
   --with-tests         Copia también las pruebas (add)
   -h, --help           Muestra esta ayuda
   -v, --version        Muestra la versión`;
@@ -86,14 +86,22 @@ function init(cwd, registry, options, log) {
   log(`✓ ${CONFIG_FILE}`);
 
   for (const file of STYLE_FILES) {
+    const source = readFileSync(join(registry.folder, 'styles', file));
     const target = join(cwd, config.dir, 'styles', file);
-    if (existsSync(target)) {
-      log(`· ${posix.join(config.dir, 'styles', file)} ya existe`);
-      continue;
+    const shown = posix.join(config.dir, 'styles', file);
+
+    if (!existsSync(target)) {
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, source);
+      log(`✓ ${shown}`);
+    } else if (readFileSync(target).equals(source)) {
+      log(`· ${shown} ya está al día`);
+    } else if (options.overwrite) {
+      writeFileSync(target, source);
+      log(`↻ ${shown}`);
+    } else {
+      log(`· ${shown} es distinto del catálogo, no lo toqué (usa --overwrite para reemplazarlo)`);
     }
-    mkdirSync(dirname(target), { recursive: true });
-    writeFileSync(target, readFileSync(join(registry.folder, 'styles', file)));
-    log(`✓ ${posix.join(config.dir, 'styles', file)}`);
   }
 
   const cssPath = join(cwd, config.css);

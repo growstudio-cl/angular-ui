@@ -77,6 +77,21 @@ describe('init', () => {
     assert.equal(read('styles.css').match(/angular-ui\.css/g).length, 1);
   });
 
+  it('keeps your styles unless you ask to overwrite them', () => {
+    cli('init', '--css', 'styles.css');
+    const theme = join(project, 'src/app/ui/styles/theme.css');
+    writeFileSync(theme, '/* mío */');
+
+    cli('init');
+    assert.equal(readFileSync(theme, 'utf8'), '/* mío */');
+    assert.ok(output.some((line) => line.includes('theme.css') && line.includes('--overwrite')));
+
+    cli('init', '--overwrite');
+    assert.notEqual(readFileSync(theme, 'utf8'), '/* mío */');
+    assert.ok(output.some((line) => line.startsWith('↻') && line.includes('theme.css')));
+    assert.equal(read('styles.css').match(/angular-ui\.css/g).length, 1);
+  });
+
   it('refuses a folder that is not an Angular project', () => {
     rmSync(join(project, 'angular.json'));
     assert.throws(() => cli('init'), UserError);

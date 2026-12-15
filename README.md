@@ -10,7 +10,7 @@ In an Angular project with Tailwind CSS 4:
 npx @growstudio/angular-ui init
 ```
 
-It creates `angular-ui.json`, copies the colors to `src/app/ui/styles` and imports them in `src/styles.css`.
+It creates `angular-ui.json`, copies the colors to `src/app/ui/styles` and imports them in `src/styles.css`. If you already have the styles and changed them, `init` leaves them alone; run `init --overwrite` to replace them with the latest version.
 
 ## Adding components
 
@@ -33,7 +33,7 @@ import { UiButton } from './ui/button/button';
 
 | Command | What it does |
 |---|---|
-| `init` | Sets up the project. `--dir` changes the folder and `--css` the stylesheet |
+| `init` | Sets up the project. `--dir` changes the folder, `--css` the stylesheet and `--overwrite` updates the styles |
 | `add <names...>` | Copies components. `--all` copies all of them, `--with-tests` also copies their tests |
 | `list` | Shows the components and marks the ones you already have |
 | `diff` | Shows which files you changed compared to the catalog |

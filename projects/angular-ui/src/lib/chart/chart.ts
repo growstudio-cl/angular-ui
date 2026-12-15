@@ -48,6 +48,10 @@ export class UiChart {
 
   protected readonly active = signal<number | null>(null);
   protected readonly formatAxis = (value: number) => formatAxis(value, this.t.locale);
+  /** La etiqueta con más caracteres, para que la columna del eje mida lo justo. */
+  protected readonly widestTick = computed(() =>
+    this.ticks().map(this.formatAxis).reduce((longest, label) => (label.length > longest.length ? label : longest), ''),
+  );
 
   protected readonly visible = computed(() =>
     foldSeries(this.series(), this.t.others).map((item, index) => ({ ...item, color: SERIES_COLORS[index] })),

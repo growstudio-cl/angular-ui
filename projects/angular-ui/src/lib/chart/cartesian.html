@@ -5,7 +5,7 @@
     <ui-chart-legend data-legend class="mb-4" [items]="visible()" />
   }
 
-  <div class="flex gap-2">
+  <div class="flex gap-1.5">
     @if (showYAxis()) {
       @if (horizontal()) {
         <div class="flex flex-col shrink-0 max-w-28 text-[11px] text-subtle text-right" aria-hidden="true" [style.height.px]="height()">
@@ -14,7 +14,9 @@
           }
         </div>
       } @else {
-        <div class="shrink-0 w-10 text-[11px] text-subtle text-right tabular-nums relative" aria-hidden="true" [style.height.px]="height()">
+        <div data-y-axis class="shrink-0 text-[11px] text-subtle text-right tabular-nums relative" aria-hidden="true" [style.height.px]="height()">
+          <!-- Etiqueta más ancha, invisible: le da a la columna el ancho justo. -->
+          <span class="block h-0 invisible overflow-hidden whitespace-nowrap">{{ widestTick() }}</span>
           @for (tick of ticks(); track tick) {
             <span class="leading-none absolute right-0 translate-y-1/2" [style.bottom.%]="(tick / top()) * 100">{{ formatAxis(tick) }}</span>
           }
@@ -188,7 +190,9 @@
     </div>
 
     @if (showYAxis() && hasRightAxis() && !horizontal()) {
-      <div data-right-axis class="shrink-0 w-10 text-[11px] text-subtle tabular-nums relative" aria-hidden="true" [style.height.px]="height()">
+      <div data-right-axis class="shrink-0 text-[11px] text-subtle tabular-nums relative" aria-hidden="true" [style.height.px]="height()">
+        <!-- Etiqueta más ancha, invisible: le da a la columna el ancho justo. -->
+        <span class="block h-0 invisible overflow-hidden whitespace-nowrap">{{ widestRightTick() }}</span>
         @for (tick of rightLabels(); track $index) {
           <span class="leading-none absolute left-0 translate-y-1/2" [style.bottom.%]="tick.at">{{ formatRightAxis(tick.value) }}</span>
         }

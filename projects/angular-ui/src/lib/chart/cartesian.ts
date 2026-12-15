@@ -28,6 +28,9 @@ export interface UiChartTooltipContext {
 
 const MAX_AXIS_LABELS = 12;
 
+/** La etiqueta con más caracteres, para medir la columna del eje. */
+const widest = (labels: readonly string[]) => labels.reduce((longest, label) => (label.length > longest.length ? label : longest), '');
+
 let nextId = 0;
 
 /**
@@ -127,6 +130,8 @@ export abstract class UiCartesianChart {
     const top = right[right.length - 1];
     return left.map((tick, index) => ({ at: (tick / this.top()) * 100, value: (top / (left.length - 1)) * index }));
   });
+  protected readonly widestTick = computed(() => widest(this.ticks().map(this.formatAxis)));
+  protected readonly widestRightTick = computed(() => widest(this.rightLabels().map((tick) => this.formatRightAxis(tick.value))));
   protected readonly formatRightAxis = (value: number) => (this.formatRight() ?? ((amount: number) => formatAxis(amount, this.t.locale)))(value);
 
   protected readonly labelEvery = computed(() => Math.ceil(this.categories().length / MAX_AXIS_LABELS));

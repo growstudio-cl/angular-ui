@@ -12,9 +12,11 @@
     </ul>
   }
 
-  <div class="flex gap-2" [class.mt-8]="hasBadge()">
+  <div class="flex gap-1.5" [class.mt-8]="hasBadge()">
     @if (yAxis()) {
-      <div class="w-10 text-[11px] text-subtle text-right tabular-nums relative" aria-hidden="true" [style.height.px]="height()">
+      <div class="shrink-0 text-[11px] text-subtle text-right tabular-nums relative" aria-hidden="true" [style.height.px]="height()">
+        <!-- Etiqueta más ancha, invisible: le da a la columna el ancho justo. -->
+        <span class="block h-0 invisible overflow-hidden whitespace-nowrap">{{ widestTick() }}</span>
         @for (tick of ticks(); track tick) {
           <span class="leading-none absolute right-0 translate-y-1/2" [style.bottom.%]="(tick / top()) * 100">{{ formatAxis(tick) }}</span>
         }

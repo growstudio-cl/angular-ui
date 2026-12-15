@@ -68,11 +68,11 @@
   --color-info-soft: var(--color-blue-50);
   --color-info-line: var(--color-blue-200);
 
-  /* Tonos del color primario, como en HeroUI: siguen a la marca. */
-  --color-chart-1: var(--color-primary);
-  --color-chart-2: color-mix(in oklab, var(--color-primary) 72%, var(--color-page));
-  --color-chart-3: color-mix(in oklab, var(--color-primary) 48%, var(--color-page));
-  --color-chart-4: color-mix(in oklab, var(--color-primary) 28%, var(--color-page));
+  /* Azules y celeste, como los gráficos de HeroUI. */
+  --color-chart-1: #0485f7;
+  --color-chart-2: #45aeff;
+  --color-chart-3: #0060d1;
+  --color-chart-4: #003fa3;
 
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -200,9 +200,9 @@
     --color-info-soft: color-mix(in oklab, var(--color-blue-500) 12%, transparent);
     --color-info-line: color-mix(in oklab, var(--color-blue-500) 30%, transparent);
 
-    --color-chart-1: var(--color-primary);
-    --color-chart-2: color-mix(in oklab, var(--color-primary) 72%, var(--color-page));
-    --color-chart-3: color-mix(in oklab, var(--color-primary) 48%, var(--color-page));
-    --color-chart-4: color-mix(in oklab, var(--color-primary) 28%, var(--color-page));
+    --color-chart-1: #3a9dff;
+    --color-chart-2: #8ccbff;
+    --color-chart-3: #1f74e0;
+    --color-chart-4: #2f5fc4;
   }
 }

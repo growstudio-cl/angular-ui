@@ -97,7 +97,7 @@ Code should be explained through good names. Anything that needs explanation is 
 - Listeners on `document` and `window` are registered only while needed and removed on close.
 - Animate only `transform` and `opacity`. Exception: the expansion of `ui-accordion` animates height with `grid-template-rows`.
 - Charts without libraries. On pages, wrap them in `@defer (on viewport)`.
-- Charts follow HeroUI Pro's chart designs. Series colors (`chart-1` to `chart-4`) are four shades of `primary`, like HeroUI: they follow the brand. Series are told apart by lightness.
+- Charts follow HeroUI Pro's chart designs. Series colors (`chart-1` to `chart-4`) are HeroUI's blues: blue, light blue, dark blue and navy (lighter versions in dark mode). They do not follow `primary`; change them in `theme.css`.
 
 ## Other components
 
@@ -181,7 +181,7 @@ All colors are in `projects/angular-ui/styles/theme.css` and are named by their 
 | Controls | `fill`, `disabled`, `control`, `control-hover`, `control-strong` |
 | Brand and layers | `brand`, `focus-ring`, `overlay`, `shade`, `avatar` |
 | States | `danger`, `success`, `warning`, `info`, with `-ink`, `-soft` and `-line` |
-| Charts | `chart-1` to `chart-4`, shades of `primary` |
+| Charts | `chart-1` to `chart-4`: blue, light blue, dark blue, navy |
 
 For another brand, just redefine the variables, across the whole app or in a container:
 

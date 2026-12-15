@@ -126,7 +126,7 @@ export class UiCommand {
       aria-autocomplete="list"
       autocomplete="off"
       spellcheck="false"
-      class="w-full h-11 text-base sm:text-[13px] text-ink outline-none bg-transparent placeholder:text-subtle"
+      class="w-full h-11 text-base sm:text-sm text-ink outline-none bg-transparent placeholder:text-subtle"
       [attr.aria-label]="placeholder() ?? t.search"
       [attr.aria-controls]="command.id + '-list'"
       [attr.aria-activedescendant]="command.active()?.id ?? null"
@@ -163,7 +163,7 @@ export class UiCommandList {
   selector: 'ui-command-empty',
   template: `<ng-content />`,
   host: {
-    class: 'block text-[13px] text-subtle text-center py-8',
+    class: 'block text-sm text-subtle text-center py-8',
     '[attr.hidden]': "command.visible().length ? '' : null",
   },
 })
@@ -177,7 +177,7 @@ export class UiCommandEmpty {
   host: {
     role: 'option',
     class:
-      'flex items-center w-full font-medium text-left text-[13px] text-ink px-2.5 py-2 rounded-lg outline-none cursor-pointer select-none gap-2.5 aria-disabled:text-faint aria-disabled:cursor-default data-active:bg-surface-muted [&>svg]:shrink-0 [&>svg]:size-4 [&>svg]:text-subtle',
+      'flex items-center w-full font-medium text-left text-sm text-ink px-2.5 py-2 rounded-lg outline-none cursor-pointer select-none gap-2.5 aria-disabled:text-faint aria-disabled:cursor-default data-active:bg-surface-muted [&>svg]:shrink-0 [&>svg]:size-4 [&>svg]:text-subtle',
     '[id]': 'id',
     '[attr.hidden]': "visible() ? null : ''",
     '[attr.aria-selected]': 'isActive()',

@@ -8,19 +8,24 @@ import { UI_COMMAND } from './command';
   template: `
     <ui-command>
       <ui-command-input placeholder="Busca un comando" />
+      <ui-command-filters [options]="['Sugerencias', { value: 'ajustes', label: 'Ajustes' }]" />
       <ui-command-list>
         <ui-command-empty>Sin resultados.</ui-command-empty>
         <ui-command-group heading="Sugerencias">
-          <ui-command-item (selected)="chosen.set($event)">Calendario</ui-command-item>
-          <ui-command-item [disabled]="true">Calculadora</ui-command-item>
-          <ui-command-item [keywords]="['cara', 'emoji']" (selected)="chosen.set($event)">Buscar emoji</ui-command-item>
+          <ui-command-item category="Sugerencias" description="Tus próximos eventos" (selected)="chosen.set($event)">
+            <svg command-icon></svg>
+            Calendario
+          </ui-command-item>
+          <ui-command-item category="Sugerencias" [disabled]="true">Calculadora</ui-command-item>
+          <ui-command-item category="Sugerencias" [keywords]="['cara', 'emoji']" (selected)="chosen.set($event)">Buscar emoji</ui-command-item>
         </ui-command-group>
         <ui-command-separator />
         <ui-command-group heading="Ajustes">
-          <ui-command-item value="perfil" (selected)="chosen.set($event)">Perfil <span uiCommandShortcut>⌘P</span></ui-command-item>
-          <ui-command-item (selected)="chosen.set($event)">Facturación</ui-command-item>
+          <ui-command-item category="ajustes" value="perfil" (selected)="chosen.set($event)">Perfil <span uiCommandShortcut>⌘P</span></ui-command-item>
+          <ui-command-item category="ajustes" (selected)="chosen.set($event)">Facturación</ui-command-item>
         </ui-command-group>
       </ui-command-list>
+      <ui-command-footer><span command-footer-end>v1.0</span></ui-command-footer>
     </ui-command>
   `,
 })
@@ -50,7 +55,8 @@ async function setup() {
   await fixture.whenStable();
   const element = fixture.nativeElement as HTMLElement;
   const input = element.querySelector('input')!;
-  const visible = () => [...element.querySelectorAll<HTMLElement>('ui-command-item:not([hidden])')].map((item) => item.textContent?.trim());
+  const visible = () =>
+    [...element.querySelectorAll<HTMLElement>('ui-command-item:not([hidden])')].map((item) => item.querySelector('.truncate')?.textContent?.trim());
   const type = async (text: string) => {
     input.value = text;
     input.dispatchEvent(new Event('input'));
@@ -92,7 +98,7 @@ describe('UiCommand', () => {
 
   it('moves through enabled items with the keyboard and chooses with Enter', async () => {
     const { fixture, element, input, press } = await setup();
-    const active = () => element.querySelector('[data-active]')?.textContent?.trim();
+    const active = () => element.querySelector('[data-active] .truncate')?.textContent?.trim();
     expect(active()).toBe('Calendario');
     expect(input.getAttribute('aria-activedescendant')).toBe(element.querySelector('[data-active]')!.id);
 
@@ -129,6 +135,48 @@ describe('UiCommand', () => {
     expect(fixture.componentInstance.open()).toBe(true);
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
+    await fixture.whenStable();
+    expect(fixture.componentInstance.open()).toBe(false);
+  });
+
+  it('filters by category with the pills', async () => {
+    const { fixture, element, visible } = await setup();
+    const pills = element.querySelectorAll<HTMLButtonElement>('ui-command-filters button');
+    expect([...pills].map((pill) => pill.textContent?.trim())).toEqual(['Todo', 'Sugerencias', 'Ajustes']);
+
+    pills[2].click();
+    await fixture.whenStable();
+    expect(visible()).toEqual(['Perfil', 'Facturación']);
+    expect(pills[2].getAttribute('aria-pressed')).toBe('true');
+    expect(element.querySelector('ui-command-separator')!.hasAttribute('hidden')).toBe(true);
+
+    pills[0].click();
+    await fixture.whenStable();
+    expect(visible().length).toBe(5);
+  });
+
+  it('searches the description and shows the icon, Enter hint and footer', async () => {
+    const { element, visible, type } = await setup();
+    const [calendar, , , profile] = element.querySelectorAll<HTMLElement>('ui-command-item');
+
+    expect(calendar.querySelector('svg[command-icon]')).not.toBeNull();
+    expect(calendar.querySelector('kbd')?.textContent?.trim()).toBe('↵');
+    expect(profile.querySelector('kbd')).toBeNull();
+    expect(element.querySelector('ui-command-footer')?.textContent).toContain('Navegar');
+    expect(element.querySelector('[command-footer-end]')?.textContent).toBe('v1.0');
+
+    await type('proximos eventos');
+    expect(visible()).toEqual(['Calendario']);
+  });
+
+  it('closes the dialog with its esc button', async () => {
+    const fixture = TestBed.createComponent(DialogPalette);
+    fixture.componentInstance.open.set(true);
+    await fixture.whenStable();
+    const esc = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('ui-command-input button')!;
+    expect(esc.textContent?.trim()).toBe('esc');
+
+    esc.click();
     await fixture.whenStable();
     expect(fixture.componentInstance.open()).toBe(false);
   });

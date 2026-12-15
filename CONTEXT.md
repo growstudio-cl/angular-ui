@@ -45,7 +45,8 @@ Code should be explained through good names. Anything that needs explanation is 
 - The app chooses the language with `provideUiLocale('en')`; otherwise it is taken from the `lang` of `<html>`; otherwise Spanish.
 - Inputs with a default text (`placeholder`, `searchPlaceholder`, `emptyText`, the spinner `label`, `totalLabel`) have no value and the template uses `placeholder() ?? t.selectOption`: this way whatever the component user passes takes priority.
 - `i18n` is an internal folder: it does not appear in `list`, but `add` copies it with any component that uses it.
-- The texts in Storybook stories are still in Spanish. The Storybook toolbar has a "Language" selector (Español / English) to view the components in both languages.
+- Everything in Storybook is in English: titles, story names, labels, sample data and docs pages. Only the components' own texts follow the "Language" selector in the toolbar (English by default, or Español).
+- Storybook order follows shadcn: Introduction, Foundations (Colors, Themes) and then every component under Components, A to Z. The order comes from the `stories` list in `.storybook/main.ts`; component names use spaces (`Data Table`, `Radio Group`).
 
 ## 4. Components
 
@@ -194,7 +195,7 @@ For another brand, just redefine the variables, across the whole app or in a con
 - The dark palette follows shadcn's: `neutral` grays, `page` at `#0a0a0a` with `surface` (cards, menus, dialogs) one step lighter, translucent white borders, a light gray `primary` and translucent tints for `-soft` and `-line`.
 - `page` is the page background (`body`); `surface` is for anything that sits on it. They are the same in light mode.
 - `thumb` is the switch knob: light when off and `on-primary` when on.
-- In Storybook, the "Tema" selector in the toolbar switches between light and dark, and "Color" applies example themes (blue, green, rose, orange, violet) defined in `.storybook/themes.css`. They only change `primary`, `primary-hover`, `on-primary` and `brand`.
+- In Storybook, the "Theme" selector in the toolbar switches between light and dark, and "Color" applies example themes (blue, green, rose, orange, violet) defined in `.storybook/themes.css`. They only change `primary`, `primary-hover`, `on-primary` and `brand`.
 - The dark chart colors (`chart-1` to `chart-4`) still need to be validated for color blindness.
 
 ## 7. Commands

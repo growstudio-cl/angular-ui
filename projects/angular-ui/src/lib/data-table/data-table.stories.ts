@@ -14,25 +14,25 @@ interface Order {
   date: string;
 }
 
-const CUSTOMERS = ['Camila Fuentes', 'Matías Soto', 'Antonia Pérez', 'Benjamín Rojas', 'Isidora Muñoz', 'Vicente Díaz', 'Florencia Vera', 'Tomás Araya'];
-const money = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP' });
+const CUSTOMERS = ['Emma Johnson', 'Liam Smith', 'Olivia Brown', 'Noah Davis', 'Ava Wilson', 'Lucas Miller', 'Mia Taylor', 'Ethan Moore'];
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
 const ORDERS: Order[] = Array.from({ length: 37 }, (_, index) => {
   const customer = CUSTOMERS[index % CUSTOMERS.length];
   return {
     id: `#${1000 + index}`,
     customer,
-    email: `${customer.split(' ')[0].normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()}@correo.cl`,
-    total: 8990 + ((index * 7919) % 90000),
+    email: `${customer.split(' ')[0].normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()}@email.com`,
+    total: 19.9 + ((index * 7919) % 90000) / 100,
     date: `2026-${String((index % 12) + 1).padStart(2, '0')}-${String((index % 27) + 1).padStart(2, '0')}`,
   };
 });
 
 const COLUMNS: UiDataColumn<Order>[] = [
-  { key: 'id', label: 'Pedido', sortable: true, hideable: false, bold: true },
-  { key: 'customer', label: 'Cliente', sortable: true },
-  { key: 'email', label: 'Correo' },
-  { key: 'date', label: 'Fecha', sortable: true, format: (order) => order.date.split('-').reverse().join('-') },
+  { key: 'id', label: 'Order', sortable: true, hideable: false, bold: true },
+  { key: 'customer', label: 'Customer', sortable: true },
+  { key: 'email', label: 'Email' },
+  { key: 'date', label: 'Date', sortable: true },
   { key: 'total', label: 'Total', sortable: true, align: 'end', bold: true, format: (order) => money.format(order.total) },
 ];
 
@@ -41,8 +41,8 @@ const COLUMNS: UiDataColumn<Order>[] = [
   imports: [UiDataTable, UiButton, UiToaster],
   template: `
     <ui-data-table
-      label="Pedidos"
-      searchPlaceholder="Buscar pedido o cliente..."
+      label="Orders"
+      searchPlaceholder="Search orders or customers..."
       [columns]="columns"
       [rows]="orders()"
       [actions]="actions"
@@ -51,7 +51,7 @@ const COLUMNS: UiDataColumn<Order>[] = [
       [columnToggle]="true"
       [(selected)]="selected"
     >
-      <ui-button table-bulk variant="outline" size="xs" (click)="remove(selected())">Eliminar</ui-button>
+      <ui-button table-bulk variant="outline" size="xs" (click)="remove(selected())">Delete</ui-button>
     </ui-data-table>
     <ui-toaster />
   `,
@@ -63,16 +63,16 @@ class FullDemo {
   readonly orders = signal(ORDERS);
   readonly selected = signal<readonly string[]>([]);
   readonly actions: UiRowAction<Order>[] = [
-    { label: 'Ver detalle', run: (order) => this.toast.info(`Pedido ${order.id} de ${order.customer}`) },
-    { label: 'Eliminar', danger: true, run: (order) => this.remove([order.id]) },
+    { label: 'View details', run: (order) => this.toast.info(`Order ${order.id} from ${order.customer}`) },
+    { label: 'Delete', danger: true, run: (order) => this.remove([order.id]) },
   ];
 
   remove(ids: readonly string[]): void {
     const previous = this.orders();
     this.orders.set(previous.filter((order) => !ids.includes(order.id)));
     this.selected.set([]);
-    this.toast.success(ids.length === 1 ? 'Pedido eliminado' : `${ids.length} pedidos eliminados`, undefined, {
-      actions: [{ label: 'Deshacer', run: () => this.orders.set(previous) }],
+    this.toast.success(ids.length === 1 ? 'Order deleted' : `${ids.length} orders deleted`, undefined, {
+      actions: [{ label: 'Undo', run: () => this.orders.set(previous) }],
     });
   }
 }
@@ -82,7 +82,7 @@ class FullDemo {
   imports: [UiDataTable],
   template: `
     <ui-data-table
-      label="Pedidos"
+      label="Orders"
       [columns]="columns"
       [rows]="rows()"
       [total]="total"
@@ -116,37 +116,37 @@ class ServerDemo {
 }
 
 const meta: Meta = {
-  title: 'Datos/DataTable',
+  title: 'Components/Data Table',
   decorators: [moduleMetadata({ imports: [UiDataTable, FullDemo, ServerDemo] })],
   parameters: { layout: 'padded' },
 };
 export default meta;
 
-export const Completa: StoryObj = {
+export const Full: StoryObj = {
   render: () => ({ template: `<app-data-table-demo />` }),
 };
 
-export const Basica: StoryObj = {
+export const Basic: StoryObj = {
   render: () => ({
     props: { columns: COLUMNS, rows: ORDERS.slice(0, 5) },
-    template: `<ui-data-table label="Últimos pedidos" [columns]="columns" [rows]="rows" [paginated]="false" />`,
+    template: `<ui-data-table label="Latest orders" [columns]="columns" [rows]="rows" [paginated]="false" />`,
   }),
 };
 
-export const Cargando: StoryObj = {
+export const Loading: StoryObj = {
   render: () => ({
     props: { columns: COLUMNS },
-    template: `<ui-data-table label="Pedidos" [columns]="columns" [rows]="[]" [loading]="true" [searchable]="true" />`,
+    template: `<ui-data-table label="Orders" [columns]="columns" [rows]="[]" [loading]="true" [searchable]="true" />`,
   }),
 };
 
-export const Vacia: StoryObj = {
+export const Empty: StoryObj = {
   render: () => ({
     props: { columns: COLUMNS },
-    template: `<ui-data-table label="Pedidos" emptyText="Todavía no tienes pedidos" [columns]="columns" [rows]="[]" />`,
+    template: `<ui-data-table label="Orders" emptyText="You have no orders yet" [columns]="columns" [rows]="[]" />`,
   }),
 };
 
-export const DesdeServidor: StoryObj = {
+export const ServerSide: StoryObj = {
   render: () => ({ template: `<app-data-table-server-demo />` }),
 };

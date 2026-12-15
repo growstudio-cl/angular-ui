@@ -1,42 +1,42 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
 
-<Meta title="Introducción" />
+<Meta title="Introduction" />
 
 <Unstyled>
   <div className="flex flex-col w-full max-w-3xl text-ink mx-auto py-12 gap-12">
     <header className="flex flex-col items-start gap-5">
       <img className="h-10 w-auto dark:hidden" src="brand/angular-ui-logo.svg" alt="Angular UI" />
       <img className="hidden h-10 w-auto dark:block" src="brand/angular-ui-logo-white.svg" alt="Angular UI" />
-      <h1 className="font-semibold text-[28px] tracking-tight leading-tight mt-4">Sistema de diseño</h1>
+      <h1 className="font-semibold text-[28px] tracking-tight leading-tight mt-4">Design system</h1>
       <p className="text-base text-muted leading-relaxed">
-        Componentes para Angular y Tailwind que se copian a tu proyecto: el código es tuyo, accesibles y sin librerías de
-        interfaz. Código abierto con licencia MIT.
+        Components for Angular and Tailwind that are copied into your project: the code is yours, accessible and free of UI
+        libraries. Open source under the MIT license.
       </p>
       <a
         className="flex items-center h-11 font-semibold text-sm text-on-primary px-5 rounded-full bg-primary"
-        href="?path=/story/formularios-button--variantes"
+        href="?path=/story/components-button--variants"
         target="_top"
       >
-        Ver componentes
+        Browse components
       </a>
     </header>
 
     <section className="flex flex-col gap-4">
-      <h2 className="font-semibold text-lg">Empezar</h2>
-      <p className="text-sm text-muted">Los componentes se copian a tu proyecto: el código es tuyo y lo puedes cambiar.</p>
+      <h2 className="font-semibold text-lg">Get started</h2>
+      <p className="text-sm text-muted">Components are copied into your project: the code is yours and you can change it.</p>
       <pre className="text-[13px] text-on-inverse leading-relaxed m-0 p-5 rounded-2xl overflow-x-auto bg-inverse">
         <code>{`npx @growstudio/angular-ui init\nnpx @growstudio/angular-ui add button input dialog`}</code>
       </pre>
     </section>
 
     <section className="flex flex-col gap-4">
-      <h2 className="font-semibold text-lg">Qué hay</h2>
+      <h2 className="font-semibold text-lg">What's inside</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {[
-          ['Formularios', 'Campos, botones, listas, fechas, archivos y códigos de verificación.'],
-          ['Layout', 'Encabezado, barra lateral, tarjetas, pestañas y separadores.'],
-          ['Datos', 'Tabla, gráficos, acordeón, avatares y menús.'],
-          ['Alertas', 'Avisos, diálogos y paneles laterales.'],
+          ['Forms', 'Inputs, buttons, selects, dates, file uploads and verification codes.'],
+          ['Layout', 'Header, sidebar, cards, tabs and separators.'],
+          ['Data', 'Data table, charts, accordion, avatars, menus, chat bubbles and a command menu.'],
+          ['Feedback', 'Alerts, toasts, dialogs and sheets.'],
         ].map(([name, description]) => (
           <div key={name} className="flex flex-col p-5 rounded-2xl gap-1 border border-line bg-surface">
             <h3 className="font-semibold text-sm">{name}</h3>
@@ -47,21 +47,21 @@ import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
     </section>
 
     <section className="flex flex-col gap-4">
-      <h2 className="font-semibold text-lg">Colores</h2>
+      <h2 className="font-semibold text-lg">Colors</h2>
       <div className="flex flex-wrap text-[13px] text-muted gap-1">
-        <span>Cada color se nombra por su uso y se define en projects/angular-ui/styles/theme.css.</span>
-        <a className="font-medium text-ink underline underline-offset-4" href="?path=/docs/fundamentos-colores--docs" target="_top">Ver todos</a>
+        <span>Each color is named by its use and defined in projects/angular-ui/styles/theme.css.</span>
+        <a className="font-medium text-ink underline underline-offset-4" href="?path=/docs/foundations-colors--docs" target="_top">See all</a>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          ['ink', 'Texto'],
-          ['surface-muted', 'Fondos suaves'],
-          ['primary', 'Acción principal'],
-          ['brand', 'Marca y foco'],
-          ['line', 'Bordes'],
-          ['danger', 'Errores'],
-          ['success', 'Éxito'],
-          ['warning', 'Avisos'],
+          ['ink', 'Text'],
+          ['surface-muted', 'Soft backgrounds'],
+          ['primary', 'Primary action'],
+          ['brand', 'Brand and focus'],
+          ['line', 'Borders'],
+          ['danger', 'Errors'],
+          ['success', 'Success'],
+          ['warning', 'Warnings'],
         ].map(([name, use]) => (
           <div key={name} className="flex flex-col gap-2">
             <span className="block h-16 rounded-xl border border-line" style={{ background: `var(--color-${name})` }} />
@@ -73,12 +73,12 @@ import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
     </section>
 
     <section className="flex flex-col gap-4">
-      <h2 className="font-semibold text-lg">Tipografía</h2>
-      <p className="text-2xl" style={{ fontFamily: "'DM Sans Variable', sans-serif" }}>DM Sans para los títulos</p>
-      <p className="text-base" style={{ fontFamily: "'Figtree Variable', sans-serif" }}>Figtree para el texto y los controles.</p>
+      <h2 className="font-semibold text-lg">Typography</h2>
+      <p className="text-2xl" style={{ fontFamily: "'DM Sans Variable', sans-serif" }}>DM Sans for headings</p>
+      <p className="text-base" style={{ fontFamily: "'Figtree Variable', sans-serif" }}>Figtree for text and controls.</p>
     </section>
 
-    <footer className="text-[13px] text-subtle pt-6 border-t border-line">Angular UI · Código abierto (MIT)</footer>
+    <footer className="text-[13px] text-subtle pt-6 border-t border-line">Angular UI · Open source (MIT)</footer>
 
   </div>
 </Unstyled>

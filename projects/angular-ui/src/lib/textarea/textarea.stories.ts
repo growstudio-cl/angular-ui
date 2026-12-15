@@ -9,7 +9,7 @@ import { UiTextarea } from './textarea';
   imports: [UiTextarea, FormField],
   template: `
     <div class="flex flex-col w-80 gap-4">
-      <ui-textarea label="Mensaje" placeholder="Cuéntanos qué necesitas" [formField]="demoForm.message" />
+      <ui-textarea label="Message" placeholder="Tell us what you need" [formField]="demoForm.message" />
     </div>
   `,
 })
@@ -18,7 +18,7 @@ class Demo {
   readonly demoForm = form(this.model);
 }
 
-const meta: Meta<Demo> = { title: 'Formularios/Textarea', component: Demo };
+const meta: Meta<Demo> = { title: 'Components/Textarea', component: Demo };
 export default meta;
 
-export const Basico: StoryObj<Demo> = {};
+export const Basic: StoryObj<Demo> = {};

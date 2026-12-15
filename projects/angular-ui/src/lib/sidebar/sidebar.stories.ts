@@ -14,27 +14,27 @@ const GEAR = 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM12 2v3M12 19v3M4.9 4.9 7 7M17 
 
 const sections: UiSidebarSection[] = [
   {
-    label: 'Tienda',
+    label: 'Store',
     items: [
-      { label: 'Inicio', icon: HOME, link: '/' },
+      { label: 'Home', icon: HOME, link: '/' },
       {
-        label: 'Productos',
+        label: 'Products',
         icon: BOX,
         children: [
-          { label: 'Catálogo', link: '/productos' },
-          { label: 'Categorías', link: '/categorias' },
-          { label: 'Inventario', link: '/inventario' },
+          { label: 'Catalog', link: '/products' },
+          { label: 'Categories', link: '/categories' },
+          { label: 'Inventory', link: '/inventory' },
         ],
       },
-      { label: 'Pedidos', icon: CART, link: '/pedidos', badge: 12 },
-      { label: 'Clientes', icon: USERS, link: '/clientes' },
+      { label: 'Orders', icon: CART, link: '/orders', badge: 12 },
+      { label: 'Customers', icon: USERS, link: '/customers' },
     ],
   },
   {
-    label: 'Administración',
+    label: 'Admin',
     items: [
-      { label: 'Reportes', icon: CHART, link: '/reportes' },
-      { label: 'Configuración', icon: GEAR, link: '/configuracion' },
+      { label: 'Reports', icon: CHART, link: '/reports' },
+      { label: 'Settings', icon: GEAR, link: '/settings' },
     ],
   },
 ];
@@ -54,12 +54,12 @@ class EmptyRoute {}
           <ui-avatar size="sm" name="Sergio Rojas" />
           <div class="min-w-0">
             <p class="font-semibold text-[13px] truncate">Sergio Rojas</p>
-            <p class="text-xs opacity-60 truncate">sergio&#64;tienda.cl</p>
+            <p class="text-xs opacity-60 truncate">sergio&#64;store.com</p>
           </div>
         </div>
       </ui-sidebar>
       <div class="p-4">
-        <button type="button" class="grid place-items-center size-9 text-ink rounded-lg transition-colors cursor-pointer hover:bg-surface-muted" aria-label="Alternar menú" (click)="sidebar.toggle()">
+        <button type="button" class="grid place-items-center size-9 text-ink rounded-lg transition-colors cursor-pointer hover:bg-surface-muted" aria-label="Toggle menu" (click)="sidebar.toggle()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 4h18v16H3zM9 4v16" />
           </svg>
@@ -76,7 +76,7 @@ class Demo {
 }
 
 const meta: Meta = {
-  title: 'Layout/Sidebar',
+  title: 'Components/Sidebar',
   parameters: { layout: 'fullscreen' },
   decorators: [
     applicationConfig({ providers: [provideRouter([{ path: '**', component: EmptyRoute }])] }),
@@ -87,11 +87,11 @@ export default meta;
 
 const demo = (template: string): StoryObj['render'] => (_args, { globals }) => ({ props: { darkMode: globals['theme'] === 'dark' }, template });
 
-export const Basico: StoryObj = { render: demo(`<app-sidebar-demo [darkMode]="darkMode" />`) };
-export const Oscuro: StoryObj = { render: demo(`<app-sidebar-demo variant="dark" />`) };
-export const Colapsado: StoryObj = {
+export const Basic: StoryObj = { render: demo(`<app-sidebar-demo [darkMode]="darkMode" />`) };
+export const Dark: StoryObj = { render: demo(`<app-sidebar-demo variant="dark" />`) };
+export const Collapsed: StoryObj = {
   render: demo(`<app-sidebar-demo [darkMode]="darkMode" />`),
   play: async ({ canvasElement }) => {
-    canvasElement.querySelector<HTMLButtonElement>('[aria-label="Alternar menú"]')?.click();
+    canvasElement.querySelector<HTMLButtonElement>('[aria-label="Toggle menu"]')?.click();
   },
 };

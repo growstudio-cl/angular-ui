@@ -19,18 +19,18 @@ const EXIT = icon('M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9
   template: `
     <div class="flex items-center gap-3">
       <ui-dropdown-menu>
-        <ui-button menu-trigger variant="outline">Columnas</ui-button>
+        <ui-button menu-trigger variant="outline">Columns</ui-button>
         <ng-template uiMenuContent>
-          <ui-menu-label>Mostrar</ui-menu-label>
-          <button uiMenuCheckbox [(checked)]="email">Correo</button>
-          <button uiMenuCheckbox [(checked)]="phone">Teléfono</button>
+          <ui-menu-label>Show</ui-menu-label>
+          <button uiMenuCheckbox [(checked)]="email">Email</button>
+          <button uiMenuCheckbox [(checked)]="phone">Phone</button>
         </ng-template>
       </ui-dropdown-menu>
 
       <ui-dropdown-menu>
-        <ui-button menu-trigger variant="outline">Ordenar</ui-button>
+        <ui-button menu-trigger variant="outline">Sort</ui-button>
         <ng-template uiMenuContent>
-          <ui-menu-label>Ordenar por</ui-menu-label>
+          <ui-menu-label>Sort by</ui-menu-label>
           @for (option of options; track option) {
             <button uiMenuRadio [checked]="order() === option" (click)="order.set(option)">{{ option }}</button>
           }
@@ -42,12 +42,12 @@ const EXIT = icon('M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9
 class ChoicesDemo {
   readonly email = signal(true);
   readonly phone = signal(false);
-  readonly options = ['Más recientes', 'Nombre', 'Total'];
-  readonly order = signal('Más recientes');
+  readonly options = ['Newest', 'Name', 'Total'];
+  readonly order = signal('Newest');
 }
 
 const meta: Meta = {
-  title: 'Datos/DropdownMenu',
+  title: 'Components/Dropdown Menu',
   decorators: [moduleMetadata({ imports: [UI_DROPDOWN_MENU, UiButton, UiAvatar, ChoicesDemo] })],
 };
 export default meta;
@@ -56,18 +56,18 @@ const open: StoryObj['play'] = async ({ canvasElement }) => {
   canvasElement.querySelector<HTMLButtonElement>('button')?.click();
 };
 
-export const Basico: StoryObj = {
+export const Basic: StoryObj = {
   render: () => ({
     template: `
       <ui-dropdown-menu>
-        <ui-button menu-trigger variant="outline">Mi cuenta</ui-button>
+        <ui-button menu-trigger variant="outline">My account</ui-button>
         <ng-template uiMenuContent>
           <ui-menu-label>Sergio Rojas</ui-menu-label>
-          <button uiMenuItem>${USER} Perfil <span uiMenuShortcut>⇧⌘P</span></button>
-          <button uiMenuItem>${CARD} Facturación <span uiMenuShortcut>⌘B</span></button>
-          <button uiMenuItem disabled>${TEAM} Equipo</button>
+          <button uiMenuItem>${USER} Profile <span uiMenuShortcut>⇧⌘P</span></button>
+          <button uiMenuItem>${CARD} Billing <span uiMenuShortcut>⌘B</span></button>
+          <button uiMenuItem disabled>${TEAM} Team</button>
           <ui-menu-separator />
-          <button uiMenuItem uiMenuItemVariant="danger">${EXIT} Cerrar sesión</button>
+          <button uiMenuItem uiMenuItemVariant="danger">${EXIT} Log out</button>
         </ng-template>
       </ui-dropdown-menu>
     `,
@@ -75,23 +75,23 @@ export const Basico: StoryObj = {
   play: open,
 };
 
-export const CasillasYRadio: StoryObj = {
+export const CheckboxesAndRadios: StoryObj = {
   render: () => ({ template: `<app-menu-choices-demo />` }),
   play: open,
 };
 
-export const Usuario: StoryObj = {
+export const UserMenu: StoryObj = {
   render: () => ({
     template: `
       <ui-dropdown-menu align="end">
-        <button menu-trigger type="button" class="flex rounded-full cursor-pointer" aria-label="Abrir menú de usuario">
+        <button menu-trigger type="button" class="flex rounded-full cursor-pointer" aria-label="Open user menu">
           <ui-avatar size="sm" name="Sergio Rojas" src="https://i.pravatar.cc/150?img=12" />
         </button>
         <ng-template uiMenuContent>
-          <ui-menu-label>sergio&#64;tienda.cl</ui-menu-label>
+          <ui-menu-label>sergio&#64;store.com</ui-menu-label>
           <ui-menu-separator />
-          <button uiMenuItem>${USER} Perfil</button>
-          <button uiMenuItem>${EXIT} Salir</button>
+          <button uiMenuItem>${USER} Profile</button>
+          <button uiMenuItem>${EXIT} Sign out</button>
         </ng-template>
       </ui-dropdown-menu>
     `,

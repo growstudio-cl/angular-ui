@@ -4,12 +4,12 @@ import { UiCard } from '../card/card';
 import { UiSkeleton } from './skeleton';
 
 const meta: Meta = {
-  title: 'Datos/Skeleton',
+  title: 'Components/Skeleton',
   decorators: [moduleMetadata({ imports: [UiSkeleton, UiCard] })],
 };
 export default meta;
 
-export const Formas: StoryObj = {
+export const Shapes: StoryObj = {
   render: () => ({
     template: `
       <div class="flex flex-col w-72 gap-4">
@@ -21,7 +21,7 @@ export const Formas: StoryObj = {
   }),
 };
 
-export const Lista: StoryObj = {
+export const List: StoryObj = {
   render: () => ({
     template: `
       <div class="flex flex-col w-80 gap-4" aria-busy="true">
@@ -39,7 +39,7 @@ export const Lista: StoryObj = {
   }),
 };
 
-export const Tarjeta: StoryObj = {
+export const Card: StoryObj = {
   render: () => ({
     template: `
       <ui-card class="w-80">

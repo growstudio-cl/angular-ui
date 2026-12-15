@@ -10,12 +10,12 @@ import { UiToaster } from './toaster';
   imports: [UiButton, UiToaster],
   template: `
     <div class="flex flex-wrap items-center justify-center gap-3">
-      <ui-button (click)="tones()">Tonos</ui-button>
-      <ui-button variant="outline" (click)="actions()">Con botones</ui-button>
-      <ui-button variant="outline" (click)="titleOnly()">Solo título</ui-button>
-      <ui-button variant="outline" (click)="withoutIcon()">Sin icono</ui-button>
-      <ui-button variant="outline" (click)="createEvent()">Crear evento</ui-button>
-      <ui-button variant="outline" (click)="failedEvent()">Evento con error</ui-button>
+      <ui-button (click)="tones()">Tones</ui-button>
+      <ui-button variant="outline" (click)="actions()">With buttons</ui-button>
+      <ui-button variant="outline" (click)="titleOnly()">Title only</ui-button>
+      <ui-button variant="outline" (click)="withoutIcon()">No icon</ui-button>
+      <ui-button variant="outline" (click)="createEvent()">Create event</ui-button>
+      <ui-button variant="outline" (click)="failedEvent()">Failing event</ui-button>
     </div>
     <ui-toaster />
   `,
@@ -24,45 +24,45 @@ class Demo {
   private readonly toast = inject(ToastService);
 
   tones(): void {
-    this.toast.success('Perfil actualizado', 'Tus cambios ya están guardados.');
-    this.toast.error('No pudimos procesar el pago', 'Revisa los datos de tu tarjeta.');
-    this.toast.info('Nueva versión disponible', 'Recarga la página para actualizar.');
+    this.toast.success('Profile updated', 'Your changes are saved.');
+    this.toast.error('We could not process the payment', 'Check your card details.');
+    this.toast.info('New version available', 'Reload the page to update.');
   }
 
   actions(): void {
-    this.toast.info('Camila te invitó', 'Al equipo de Diseño.', {
-      actions: [{ label: 'Aceptar' }, { label: 'Rechazar' }],
+    this.toast.info('Emma invited you', 'To the Design team.', {
+      actions: [{ label: 'Accept' }, { label: 'Decline' }],
     });
-    this.toast.success('Foto borrada', undefined, { actions: [{ label: 'Deshacer' }] });
-    this.toast.error('No se subió la foto', 'Revisa tu conexión.', {
-      actions: [{ label: 'Reintentar' }, { label: 'Cancelar' }],
+    this.toast.success('Photo deleted', undefined, { actions: [{ label: 'Undo' }] });
+    this.toast.error('The photo was not uploaded', 'Check your connection.', {
+      actions: [{ label: 'Retry' }, { label: 'Cancel' }],
     });
   }
 
   titleOnly(): void {
-    this.toast.success('Cambios guardados');
-    this.toast.success('Agregado al carrito', undefined, { actions: [{ label: 'Ver' }] });
+    this.toast.success('Changes saved');
+    this.toast.success('Added to cart', undefined, { actions: [{ label: 'View' }] });
   }
 
   withoutIcon(): void {
-    this.toast.info('Enlace copiado', undefined, { icon: false });
-    this.toast.info('Reunión agendada', 'Jueves a las 10:00.', { icon: false });
-    this.toast.info('Factura disponible', 'Noviembre, N.º 1024.', { icon: false, actions: [{ label: 'Descargar' }] });
+    this.toast.info('Link copied', undefined, { icon: false });
+    this.toast.info('Meeting scheduled', 'Thursday at 10:00 AM.', { icon: false });
+    this.toast.info('Invoice available', 'November, No. 1024.', { icon: false, actions: [{ label: 'Download' }] });
   }
 
   createEvent(): void {
     this.toast.promise(this.wait(3000), {
-      loading: 'Creando evento...',
-      success: 'Evento creado',
-      error: 'No se pudo crear el evento',
+      loading: 'Creating event...',
+      success: 'Event created',
+      error: 'The event could not be created',
     });
   }
 
   failedEvent(): void {
     this.toast.promise(this.wait(3000, true), {
-      loading: 'Creando evento...',
-      success: 'Evento creado',
-      error: 'No se pudo crear el evento',
+      loading: 'Creating event...',
+      success: 'Event created',
+      error: 'The event could not be created',
     });
   }
 
@@ -71,7 +71,7 @@ class Demo {
   }
 }
 
-const meta: Meta<Demo> = { title: 'Alertas/Toast', component: Demo };
+const meta: Meta<Demo> = { title: 'Components/Toast', component: Demo };
 export default meta;
 
 const open = (label: string): StoryObj<Demo> => ({
@@ -81,10 +81,10 @@ const open = (label: string): StoryObj<Demo> => ({
   },
 });
 
-export const Botones: StoryObj<Demo> = {};
-export const Tonos = open('Tonos');
-export const ConBotones = open('Con botones');
-export const SoloTitulo = open('Solo título');
-export const SinIcono = open('Sin icono');
-export const Cargando = open('Crear evento');
-export const CargaFallida = open('Evento con error');
+export const Buttons: StoryObj<Demo> = {};
+export const Tones = open('Tones');
+export const WithButtons = open('With buttons');
+export const TitleOnly = open('Title only');
+export const NoIcon = open('No icon');
+export const Loading = open('Create event');
+export const FailedLoading = open('Failing event');

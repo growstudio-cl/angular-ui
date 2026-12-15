@@ -8,7 +8,7 @@ import { UiNumberInput } from './number-input';
 @Component({
   selector: 'app-number-invalid-demo',
   imports: [UiNumberInput, FormField],
-  template: `<ui-number-input class="w-72" label="Cupos" [formField]="demoForm.seats" />`,
+  template: `<ui-number-input class="w-72" label="Seats" [formField]="demoForm.seats" />`,
 })
 class InvalidDemo {
   readonly model = signal<{ seats: number | null }>({ seats: 50 });
@@ -16,36 +16,36 @@ class InvalidDemo {
 }
 
 const meta: Meta = {
-  title: 'Formularios/NumberInput',
+  title: 'Components/Number Input',
   decorators: [moduleMetadata({ imports: [UiNumberInput, InvalidDemo] })],
 };
 export default meta;
 
-export const Cantidad: StoryObj = {
-  render: () => ({ template: `<ui-number-input class="w-72" label="Unidades" [value]="3" [stepper]="true" />` }),
+export const Quantity: StoryObj = {
+  render: () => ({ template: `<ui-number-input class="w-72" label="Units" [value]="3" [stepper]="true" />` }),
 };
 
-export const Dinero: StoryObj = {
+export const Money: StoryObj = {
   render: () => ({
-    template: `<ui-number-input class="w-72" label="Precio" prefix="$" suffix="CLP" [value]="129990" hint="Con IVA incluido." />`,
+    template: `<ui-number-input class="w-72" label="Price" prefix="$" suffix="USD" [value]="129.99" [decimals]="2" hint="Tax included." />`,
   }),
 };
 
-export const Decimales: StoryObj = {
+export const Decimals: StoryObj = {
   render: () => ({
-    template: `<ui-number-input class="w-72" label="Peso" suffix="kg" [decimals]="2" [step]="0.5" [value]="1.5" [stepper]="true" />`,
+    template: `<ui-number-input class="w-72" label="Weight" suffix="kg" [decimals]="2" [step]="0.5" [value]="1.5" [stepper]="true" />`,
   }),
 };
 
-export const Invalido: StoryObj = {
+export const Invalid: StoryObj = {
   render: () => ({ template: `<app-number-invalid-demo />` }),
   play: async ({ canvasElement }) => {
     canvasElement.querySelector('input')?.dispatchEvent(new FocusEvent('blur'));
   },
 };
 
-export const Deshabilitado: StoryObj = {
+export const Disabled: StoryObj = {
   render: () => ({
-    template: `<ui-number-input class="w-72" label="Precio" prefix="$" [value]="9990" [stepper]="true" [disabled]="true" />`,
+    template: `<ui-number-input class="w-72" label="Price" prefix="$" [value]="99" [stepper]="true" [disabled]="true" />`,
   }),
 };

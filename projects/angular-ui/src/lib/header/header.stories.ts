@@ -9,9 +9,9 @@ import { UiHeader } from './header';
 class EmptyRoute {}
 
 const links = [
-  { label: 'Inicio', link: '/' },
-  { label: 'Productos', link: '/productos' },
-  { label: 'Pedidos', link: '/pedidos' },
+  { label: 'Home', link: '/' },
+  { label: 'Products', link: '/products' },
+  { label: 'Orders', link: '/orders' },
 ];
 
 const logo = '<img header-brand [src]="logo" alt="Angular UI" class="h-5" />';
@@ -19,7 +19,7 @@ const lightLogo = '<img header-brand src="brand/angular-ui-logo-white.svg" alt="
 const avatar = '<ui-avatar header-actions size="sm" name="Sergio Rojas" />';
 
 const meta: Meta = {
-  title: 'Layout/Header',
+  title: 'Components/Header',
   parameters: { layout: 'fullscreen' },
   decorators: [
     applicationConfig({ providers: [provideRouter([{ path: '**', component: EmptyRoute }])] }),
@@ -35,13 +35,13 @@ const story = (template: string): StoryObj => ({
   }),
 });
 
-export const Basico = story(`<ui-header>${logo}${avatar}</ui-header>`);
-export const ConNavegacion = story(`<ui-header [links]="links">${logo}${avatar}</ui-header>`);
-export const ConBotonLateral = story(`
+export const Basic = story(`<ui-header>${logo}${avatar}</ui-header>`);
+export const WithNavigation = story(`<ui-header [links]="links">${logo}${avatar}</ui-header>`);
+export const WithMenuButton = story(`
   <ui-header [links]="links" [menuButton]="true">
     ${logo}
     ${avatar}
   </ui-header>
 `);
-export const Flotante = story(`<ui-header variant="floating" [links]="links">${logo}${avatar}</ui-header>`);
-export const Oscuro = story(`<ui-header variant="dark" [links]="links">${lightLogo}${avatar}</ui-header>`);
+export const Floating = story(`<ui-header variant="floating" [links]="links">${logo}${avatar}</ui-header>`);
+export const Dark = story(`<ui-header variant="dark" [links]="links">${lightLogo}${avatar}</ui-header>`);

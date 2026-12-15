@@ -13,8 +13,8 @@ import { UiOtpInput } from './otp-input';
   imports: [UiOtpInput, UiButton, UiToaster, FormField],
   template: `
     <form class="flex flex-col w-80 gap-4" novalidate (submit)="verify($event)">
-      <ui-otp-input label="Código de verificación" hint="Te lo enviamos a sergio&#64;tienda.cl" [formField]="codeForm.code" />
-      <ui-button type="submit">Verificar</ui-button>
+      <ui-otp-input label="Verification code" hint="We sent it to sergio&#64;store.com" [formField]="codeForm.code" />
+      <ui-button type="submit">Verify</ui-button>
     </form>
     <ui-toaster />
   `,
@@ -27,33 +27,33 @@ class FormDemo {
   verify(event: Event): void {
     event.preventDefault();
     submit(this.codeForm, async () => {
-      this.toast.success('Código verificado');
+      this.toast.success('Code verified');
     });
   }
 }
 
 const meta: Meta = {
-  title: 'Formularios/OtpInput',
+  title: 'Components/OTP Input',
   decorators: [moduleMetadata({ imports: [UiOtpInput, FormDemo] })],
 };
 export default meta;
 
-export const Basico: StoryObj = {
-  render: () => ({ template: `<ui-otp-input label="Código" />` }),
+export const Basic: StoryObj = {
+  render: () => ({ template: `<ui-otp-input label="Code" />` }),
 };
 
-export const EnFormulario: StoryObj = {
+export const InForm: StoryObj = {
   render: () => ({ template: `<app-otp-demo />` }),
 };
 
-export const Agrupado: StoryObj = {
-  render: () => ({ template: `<ui-otp-input label="Código" [groupSize]="3" value="482" />` }),
+export const Grouped: StoryObj = {
+  render: () => ({ template: `<ui-otp-input label="Code" [groupSize]="3" value="482" />` }),
 };
 
-export const Alfanumerico: StoryObj = {
-  render: () => ({ template: `<ui-otp-input label="Código de invitación" mode="alphanumeric" [length]="4" />` }),
+export const Alphanumeric: StoryObj = {
+  render: () => ({ template: `<ui-otp-input label="Invite code" mode="alphanumeric" [length]="4" />` }),
 };
 
-export const Deshabilitado: StoryObj = {
-  render: () => ({ template: `<ui-otp-input label="Código" [disabled]="true" value="12" />` }),
+export const Disabled: StoryObj = {
+  render: () => ({ template: `<ui-otp-input label="Code" [disabled]="true" value="12" />` }),
 };

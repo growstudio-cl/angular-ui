@@ -3,39 +3,39 @@ import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vit
 import { UiBadge } from './badge';
 
 const meta: Meta = {
-  title: 'Datos/Badge',
+  title: 'Components/Badge',
   decorators: [moduleMetadata({ imports: [UiBadge] })],
 };
 export default meta;
 
-export const Variantes: StoryObj = {
+export const Variants: StoryObj = {
   render: () => ({
     template: `
       <div class="flex items-center gap-2">
-        <ui-badge>Nuevo</ui-badge>
-        <ui-badge variant="secondary">Borrador</ui-badge>
-        <ui-badge variant="outline">Archivado</ui-badge>
-        <ui-badge variant="success">Pagado</ui-badge>
-        <ui-badge variant="warning">Pendiente</ui-badge>
-        <ui-badge variant="danger">Rechazado</ui-badge>
+        <ui-badge>New</ui-badge>
+        <ui-badge variant="secondary">Draft</ui-badge>
+        <ui-badge variant="outline">Archived</ui-badge>
+        <ui-badge variant="success">Paid</ui-badge>
+        <ui-badge variant="warning">Pending</ui-badge>
+        <ui-badge variant="danger">Rejected</ui-badge>
       </div>
     `,
   }),
 };
 
-export const ConPunto: StoryObj = {
+export const WithDot: StoryObj = {
   render: () => ({
     template: `
       <div class="flex items-center gap-2">
-        <ui-badge variant="success" [dot]="true">Publicada</ui-badge>
-        <ui-badge variant="warning" [dot]="true">En revisión</ui-badge>
-        <ui-badge variant="secondary" [dot]="true">Pausada</ui-badge>
+        <ui-badge variant="success" [dot]="true">Published</ui-badge>
+        <ui-badge variant="warning" [dot]="true">In review</ui-badge>
+        <ui-badge variant="secondary" [dot]="true">Paused</ui-badge>
       </div>
     `,
   }),
 };
 
-export const Tamanos: StoryObj = {
+export const Sizes: StoryObj = {
   render: () => ({
     template: `
       <div class="flex items-center gap-2">

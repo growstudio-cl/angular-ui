@@ -3,26 +3,26 @@ import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vit
 import { UiProgress } from './progress';
 
 const meta: Meta = {
-  title: 'Datos/Progress',
+  title: 'Components/Progress',
   decorators: [moduleMetadata({ imports: [UiProgress] })],
 };
 export default meta;
 
-export const Variantes: StoryObj = {
+export const Variants: StoryObj = {
   render: () => ({
     template: `
       <div class="flex flex-col w-96 gap-5">
-        <ui-progress label="Perfil completado" [value]="65" [showLabel]="true" [showValue]="true" />
-        <ui-progress variant="brand" label="Importando productos" [value]="40" [showLabel]="true" [showValue]="true" />
-        <ui-progress variant="success" label="Meta del mes" [value]="88" [showLabel]="true" [showValue]="true" />
-        <ui-progress variant="warning" label="Almacenamiento" [value]="78" [showLabel]="true" [showValue]="true" />
-        <ui-progress variant="danger" label="Cuota de envíos" [value]="96" [showLabel]="true" [showValue]="true" />
+        <ui-progress label="Profile completed" [value]="65" [showLabel]="true" [showValue]="true" />
+        <ui-progress variant="brand" label="Importing products" [value]="40" [showLabel]="true" [showValue]="true" />
+        <ui-progress variant="success" label="Monthly goal" [value]="88" [showLabel]="true" [showValue]="true" />
+        <ui-progress variant="warning" label="Storage" [value]="78" [showLabel]="true" [showValue]="true" />
+        <ui-progress variant="danger" label="Shipping quota" [value]="96" [showLabel]="true" [showValue]="true" />
       </div>
     `,
   }),
 };
 
-export const Tamanos: StoryObj = {
+export const Sizes: StoryObj = {
   render: () => ({
     template: `
       <div class="flex flex-col w-96 gap-5">
@@ -34,8 +34,8 @@ export const Tamanos: StoryObj = {
   }),
 };
 
-export const Indeterminada: StoryObj = {
+export const Indeterminate: StoryObj = {
   render: () => ({
-    template: `<ui-progress class="w-96" label="Sincronizando pedidos" [indeterminate]="true" [showLabel]="true" />`,
+    template: `<ui-progress class="w-96" label="Syncing orders" [indeterminate]="true" [showLabel]="true" />`,
   }),
 };

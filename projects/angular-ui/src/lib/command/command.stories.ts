@@ -4,7 +4,7 @@ import { UiButton } from '../button/button';
 import { UI_COMMAND } from './command';
 
 const meta: Meta = {
-  title: 'Datos/Command',
+  title: 'Components/Command',
   decorators: [moduleMetadata({ imports: [UI_COMMAND, UiButton] })],
 };
 export default meta;
@@ -23,46 +23,46 @@ const GEAR = icon(
 
 const list = (onSelect: string) => `
   <ui-command-list>
-    <ui-command-empty>Sin resultados.</ui-command-empty>
-    <ui-command-group heading="Sugerencias">
-      <ui-command-item (selected)="${onSelect}">${CALENDAR} Calendario</ui-command-item>
-      <ui-command-item [keywords]="['cara', 'sonrisa']" (selected)="${onSelect}">${SMILE} Buscar emoji</ui-command-item>
-      <ui-command-item [disabled]="true">${CALCULATOR} Calculadora</ui-command-item>
+    <ui-command-empty>No results found.</ui-command-empty>
+    <ui-command-group heading="Suggestions">
+      <ui-command-item (selected)="${onSelect}">${CALENDAR} Calendar</ui-command-item>
+      <ui-command-item [keywords]="['face', 'smile']" (selected)="${onSelect}">${SMILE} Search emoji</ui-command-item>
+      <ui-command-item [disabled]="true">${CALCULATOR} Calculator</ui-command-item>
     </ui-command-group>
     <ui-command-separator />
-    <ui-command-group heading="Ajustes">
-      <ui-command-item (selected)="${onSelect}">${USER} Perfil <span uiCommandShortcut>⌘P</span></ui-command-item>
-      <ui-command-item (selected)="${onSelect}">${CARD} Facturación <span uiCommandShortcut>⌘B</span></ui-command-item>
-      <ui-command-item (selected)="${onSelect}">${GEAR} Ajustes <span uiCommandShortcut>⌘S</span></ui-command-item>
+    <ui-command-group heading="Settings">
+      <ui-command-item (selected)="${onSelect}">${USER} Profile <span uiCommandShortcut>⌘P</span></ui-command-item>
+      <ui-command-item (selected)="${onSelect}">${CARD} Billing <span uiCommandShortcut>⌘B</span></ui-command-item>
+      <ui-command-item (selected)="${onSelect}">${GEAR} Settings <span uiCommandShortcut>⌘S</span></ui-command-item>
     </ui-command-group>
   </ui-command-list>
 `;
 
-export const Basico: StoryObj = {
+export const Basic: StoryObj = {
   render: () => ({
     props: { chosen: '' },
     template: `
       <div class="flex flex-col w-96 gap-3">
         <ui-command>
-          <ui-command-input placeholder="Escribe un comando o busca..." />
+          <ui-command-input placeholder="Type a command or search..." />
           ${list('chosen = $event')}
         </ui-command>
-        <p class="text-[13px] text-subtle">Elegiste: {{ chosen || '—' }}</p>
+        <p class="text-[13px] text-subtle">You chose: {{ chosen || '—' }}</p>
       </div>
     `,
   }),
 };
 
-export const Dialogo: StoryObj = {
+export const Dialog: StoryObj = {
   render: () => ({
     props: { open: false, chosen: '' },
     template: `
       <div class="flex flex-col items-center gap-3">
-        <ui-button variant="outline" (click)="open = true">Abrir menú de comandos</ui-button>
-        <p class="text-[13px] text-subtle">También con <kbd class="font-sans text-xs text-ink px-1.5 py-0.5 rounded-md border border-line bg-surface-muted">⌘K</kbd> o <kbd class="font-sans text-xs text-ink px-1.5 py-0.5 rounded-md border border-line bg-surface-muted">Ctrl K</kbd>. Elegiste: {{ chosen || '—' }}</p>
+        <ui-button variant="outline" (click)="open = true">Open command menu</ui-button>
+        <p class="text-[13px] text-subtle">Also with <kbd class="font-sans text-xs text-ink px-1.5 py-0.5 rounded-md border border-line bg-surface-muted">⌘K</kbd> or <kbd class="font-sans text-xs text-ink px-1.5 py-0.5 rounded-md border border-line bg-surface-muted">Ctrl K</kbd>. You chose: {{ chosen || '—' }}</p>
         <ui-command-dialog [(open)]="open" shortcut="k">
           <ui-command>
-            <ui-command-input placeholder="Escribe un comando o busca..." />
+            <ui-command-input placeholder="Type a command or search..." />
             ${list('chosen = $event; open = false')}
           </ui-command>
         </ui-command-dialog>

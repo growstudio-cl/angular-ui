@@ -5,26 +5,26 @@ import { UiInput } from '../input/input';
 import { UiCard } from './card';
 
 const meta: Meta = {
-  title: 'Layout/Card',
+  title: 'Components/Card',
   decorators: [moduleMetadata({ imports: [UiCard, UiButton, UiInput] })],
 };
 export default meta;
 
-export const Basica: StoryObj = {
+export const Basic: StoryObj = {
   render: () => ({
     template: `
-      <ui-card class="w-96" title="Inicia sesión" description="Usa el correo de tu cuenta.">
+      <ui-card class="w-96" title="Sign in" description="Use the email of your account.">
         <div class="flex flex-col gap-4">
-          <ui-input label="Correo electrónico" type="email" placeholder="tu@correo.com" />
-          <ui-input label="Contraseña" type="password">
-            <a label-action href="#" class="text-[13px] text-ink underline underline-offset-4">¿La olvidaste?</a>
+          <ui-input label="Email" type="email" placeholder="you@email.com" />
+          <ui-input label="Password" type="password">
+            <a label-action href="#" class="text-[13px] text-ink underline underline-offset-4">Forgot it?</a>
           </ui-input>
         </div>
         <div card-footer class="flex flex-col w-full gap-2">
-          <ui-button>Iniciar sesión</ui-button>
+          <ui-button>Sign in</ui-button>
           <ui-button variant="outline">
             <img src="google.svg" alt="" class="w-4 h-4" />
-            Continuar con Google
+            Continue with Google
           </ui-button>
         </div>
       </ui-card>
@@ -32,25 +32,25 @@ export const Basica: StoryObj = {
   }),
 };
 
-export const ConImagen: StoryObj = {
+export const WithImage: StoryObj = {
   render: () => ({
     template: `
-      <ui-card class="w-80" title="Taller de tiendas online" description="Jueves 18 de diciembre, 10:00.">
+      <ui-card class="w-80" title="Online store workshop" description="Thursday, December 18, 10:00 AM.">
         <div card-media class="h-36 bg-chart-4"></div>
-        <ui-button card-footer size="sm">Reservar cupo</ui-button>
+        <ui-button card-footer size="sm">Save a spot</ui-button>
       </ui-card>
     `,
   }),
 };
 
-export const Variantes: StoryObj = {
+export const Variants: StoryObj = {
   render: () => ({
     props: { variants: ['default', 'elevated', 'muted', 'danger'] },
     template: `
       <div class="grid grid-cols-2 p-4 gap-4">
         @for (variant of variants; track variant) {
-          <ui-card class="w-72" size="sm" [variant]="variant" [title]="'variant ' + variant" description="Ejemplo de tarjeta.">
-            <ui-button card-footer size="xs" variant="outline">Ver más</ui-button>
+          <ui-card class="w-72" size="sm" [variant]="variant" [title]="'variant ' + variant" description="Example card.">
+            <ui-button card-footer size="xs" variant="outline">See more</ui-button>
           </ui-card>
         }
       </div>
@@ -58,14 +58,14 @@ export const Variantes: StoryObj = {
   }),
 };
 
-export const Tamanos: StoryObj = {
+export const Sizes: StoryObj = {
   render: () => ({
     props: { sizes: ['sm', 'md', 'lg'] },
     template: `
       <div class="flex items-start p-4 gap-4">
         @for (size of sizes; track size) {
-          <ui-card class="w-64" [size]="size" [title]="'size ' + size" description="Ejemplo de tarjeta.">
-            <p class="text-[13px] text-muted">Contenido.</p>
+          <ui-card class="w-64" [size]="size" [title]="'size ' + size" description="Example card.">
+            <p class="text-[13px] text-muted">Content.</p>
           </ui-card>
         }
       </div>

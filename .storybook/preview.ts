@@ -7,7 +7,7 @@ import { provideUiLocale } from '../projects/angular-ui/src/lib/i18n/messages';
 
 const withLocale: Decorator = (storyFn, context) => {
   const story = storyFn();
-  const locale = (context.globals['locale'] as string | undefined) ?? 'es';
+  const locale = (context.globals['locale'] as string | undefined) ?? 'en';
   return {
     ...story,
     moduleMetadata: {
@@ -18,12 +18,12 @@ const withLocale: Decorator = (storyFn, context) => {
 };
 
 const COLOR_THEMES = [
-  { value: 'neutral', title: 'Neutro' },
-  { value: 'blue', title: 'Azul' },
-  { value: 'green', title: 'Verde' },
-  { value: 'rose', title: 'Rosa' },
-  { value: 'orange', title: 'Naranja' },
-  { value: 'violet', title: 'Violeta' },
+  { value: 'neutral', title: 'Neutral' },
+  { value: 'blue', title: 'Blue' },
+  { value: 'green', title: 'Green' },
+  { value: 'rose', title: 'Rose' },
+  { value: 'orange', title: 'Orange' },
+  { value: 'violet', title: 'Violet' },
 ];
 
 function applyTheme(globals: Record<string, unknown>) {
@@ -46,19 +46,19 @@ export default definePreview({
   decorators: [withLocale, withTheme],
   globalTypes: {
     theme: {
-      description: 'Modo claro u oscuro de los componentes',
+      description: 'Light or dark mode for the components',
       toolbar: {
-        title: 'Tema',
+        title: 'Theme',
         icon: 'mirror',
         dynamicTitle: true,
         items: [
-          { value: 'light', title: 'Claro', icon: 'sun' },
-          { value: 'dark', title: 'Oscuro', icon: 'moon' },
+          { value: 'light', title: 'Light', icon: 'sun' },
+          { value: 'dark', title: 'Dark', icon: 'moon' },
         ],
       },
     },
     color: {
-      description: 'Color principal de ejemplo',
+      description: 'Example primary color',
       toolbar: {
         title: 'Color',
         icon: 'paintbrush',
@@ -67,19 +67,19 @@ export default definePreview({
       },
     },
     locale: {
-      description: 'Idioma de los textos de los componentes',
+      description: 'Language of the component texts',
       toolbar: {
-        title: 'Idioma',
+        title: 'Language',
         icon: 'globe',
         dynamicTitle: true,
         items: [
-          { value: 'es', title: 'Español' },
           { value: 'en', title: 'English' },
+          { value: 'es', title: 'Español' },
         ],
       },
     },
   },
-  initialGlobals: { locale: 'es', theme: 'light', color: 'neutral' },
+  initialGlobals: { locale: 'en', theme: 'light', color: 'neutral' },
   parameters: {
     layout: 'centered',
     controls: {

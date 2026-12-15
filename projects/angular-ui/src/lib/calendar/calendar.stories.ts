@@ -6,22 +6,22 @@ import { addDays, toIso } from './dates';
 const today = toIso(new Date());
 
 const meta: Meta = {
-  title: 'Formularios/Calendar',
+  title: 'Components/Calendar',
   decorators: [moduleMetadata({ imports: [UiCalendar] })],
 };
 export default meta;
 
-export const Basico: StoryObj = {
+export const Basic: StoryObj = {
   render: () => ({ props: { today }, template: `<ui-calendar [selected]="today" />` }),
 };
 
-export const Rango: StoryObj = {
+export const Range: StoryObj = {
   render: () => ({
     props: { from: addDays(today, -3), to: addDays(today, 4) },
     template: `<ui-calendar [selected]="from" [rangeEnd]="to" />`,
   }),
 };
 
-export const ConLimites: StoryObj = {
+export const WithLimits: StoryObj = {
   render: () => ({ props: { today, last: addDays(today, 10) }, template: `<ui-calendar [minDate]="today" [maxDate]="last" />` }),
 };

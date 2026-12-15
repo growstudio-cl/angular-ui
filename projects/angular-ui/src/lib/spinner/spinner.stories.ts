@@ -2,12 +2,12 @@ import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vit
 import { UiSpinner } from './spinner';
 
 const meta: Meta = {
-  title: 'Alertas/Spinner',
+  title: 'Components/Spinner',
   decorators: [moduleMetadata({ imports: [UiSpinner] })],
 };
 export default meta;
 
-export const Tamanos: StoryObj = {
+export const Sizes: StoryObj = {
   render: () => ({
     template: `
       <div class="flex items-center text-ink gap-6">

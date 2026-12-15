@@ -6,63 +6,63 @@ import { requiredField } from '../validations';
 import { UiRadioGroup, UiRadioOption } from './radio-group';
 
 const SHIPPING: UiRadioOption[] = [
-  { value: 'standard', label: 'Envío normal' },
-  { value: 'express', label: 'Envío rápido' },
-  { value: 'pickup', label: 'Retiro en tienda' },
+  { value: 'standard', label: 'Standard shipping' },
+  { value: 'express', label: 'Express shipping' },
+  { value: 'pickup', label: 'Store pickup' },
 ];
 
 const PLANS: UiRadioOption[] = [
-  { value: 'free', label: 'Gratis', description: 'Para probar, con un usuario.' },
-  { value: 'pro', label: 'Profesional', description: 'Hasta 10 usuarios y reportes.' },
-  { value: 'business', label: 'Empresa', description: 'No disponible en tu país.', disabled: true },
+  { value: 'free', label: 'Free', description: 'To try it out, with one user.' },
+  { value: 'pro', label: 'Pro', description: 'Up to 10 users and reports.' },
+  { value: 'business', label: 'Business', description: 'Not available in your country.', disabled: true },
 ];
 
 @Component({
   selector: 'app-radio-invalid-demo',
   imports: [UiRadioGroup, FormField],
-  template: `<ui-radio-group label="Tipo de envío" [options]="options" [formField]="demoForm.shipping" />`,
+  template: `<ui-radio-group label="Shipping method" [options]="options" [formField]="demoForm.shipping" />`,
 })
 class InvalidDemo {
   readonly options = SHIPPING;
   readonly model = signal({ shipping: '' });
-  readonly demoForm = form(this.model, (path) => requiredField(path.shipping, 'Elige un tipo de envío.'));
+  readonly demoForm = form(this.model, (path) => requiredField(path.shipping, 'Pick a shipping method.'));
 }
 
 const meta: Meta = {
-  title: 'Formularios/RadioGroup',
+  title: 'Components/Radio Group',
   decorators: [moduleMetadata({ imports: [UiRadioGroup, InvalidDemo] })],
 };
 export default meta;
 
-export const Basico: StoryObj = {
+export const Basic: StoryObj = {
   render: () => ({
     props: { options: SHIPPING },
-    template: `<ui-radio-group class="w-72" label="Tipo de envío" value="standard" [options]="options" />`,
+    template: `<ui-radio-group class="w-72" label="Shipping method" value="standard" [options]="options" />`,
   }),
 };
 
 export const Horizontal: StoryObj = {
   render: () => ({
     props: { options: SHIPPING },
-    template: `<ui-radio-group label="Tipo de envío" orientation="horizontal" value="express" [options]="options" />`,
+    template: `<ui-radio-group label="Shipping method" orientation="horizontal" value="express" [options]="options" />`,
   }),
 };
 
-export const Tarjetas: StoryObj = {
+export const Cards: StoryObj = {
   render: () => ({
     props: { options: PLANS },
     template: `<ui-radio-group class="w-80" label="Plan" variant="card" value="pro" [options]="options" />`,
   }),
 };
 
-export const Deshabilitado: StoryObj = {
+export const Disabled: StoryObj = {
   render: () => ({
     props: { options: SHIPPING },
-    template: `<ui-radio-group class="w-72" label="Tipo de envío" value="standard" [disabled]="true" [options]="options" />`,
+    template: `<ui-radio-group class="w-72" label="Shipping method" value="standard" [disabled]="true" [options]="options" />`,
   }),
 };
 
-export const Invalido: StoryObj = {
+export const Invalid: StoryObj = {
   render: () => ({ template: `<app-radio-invalid-demo />` }),
   play: async ({ canvasElement }) => {
     canvasElement.querySelector('input')?.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));

@@ -12,15 +12,15 @@ const today = toIso(new Date());
 @Component({
   selector: 'app-date-invalid-demo',
   imports: [UiDatePicker, FormField],
-  template: `<ui-date-picker class="w-72" label="Fecha de reserva" [formField]="demoForm.date" />`,
+  template: `<ui-date-picker class="w-72" label="Booking date" [formField]="demoForm.date" />`,
 })
 class InvalidDemo {
   readonly model = signal({ date: '' });
-  readonly demoForm = form(this.model, (path) => requiredField(path.date, 'Elige una fecha.'));
+  readonly demoForm = form(this.model, (path) => requiredField(path.date, 'Pick a date.'));
 }
 
 const meta: Meta = {
-  title: 'Formularios/DatePicker',
+  title: 'Components/Date Picker',
   decorators: [moduleMetadata({ imports: [UiDatePicker, UiDateRangePicker, InvalidDemo] })],
 };
 export default meta;
@@ -29,27 +29,27 @@ const open: StoryObj['play'] = async ({ canvasElement }) => {
   canvasElement.querySelector<HTMLButtonElement>('button')?.click();
 };
 
-export const Basico: StoryObj = {
-  render: () => ({ template: `<ui-date-picker class="w-72" label="Fecha de reserva" />` }),
+export const Basic: StoryObj = {
+  render: () => ({ template: `<ui-date-picker class="w-72" label="Booking date" />` }),
   play: open,
 };
 
-export const DesdeHoy: StoryObj = {
+export const FromToday: StoryObj = {
   render: () => ({
     props: { today },
-    template: `<ui-date-picker class="w-72" label="Fecha de entrega" hint="No se puede elegir un día pasado." [minDate]="today" />`,
+    template: `<ui-date-picker class="w-72" label="Delivery date" hint="Past days cannot be picked." [minDate]="today" />`,
   }),
   play: open,
 };
 
-export const Rango: StoryObj = {
+export const Range: StoryObj = {
   render: () => ({
-    template: `<ui-date-range-picker class="w-72" label="Período del reporte" placeholder="Elige desde y hasta" />`,
+    template: `<ui-date-range-picker class="w-72" label="Report period" placeholder="Pick a start and end" />`,
   }),
   play: open,
 };
 
-export const Invalido: StoryObj = {
+export const Invalid: StoryObj = {
   render: () => ({ template: `<app-date-invalid-demo />` }),
   play: async ({ canvasElement }) => {
     canvasElement.querySelector('button')?.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));

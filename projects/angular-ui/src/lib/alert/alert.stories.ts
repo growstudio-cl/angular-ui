@@ -4,33 +4,33 @@ import { UiButton } from '../button/button';
 import { UiAlert } from './alert';
 
 const meta: Meta = {
-  title: 'Alertas/Alert',
+  title: 'Components/Alert',
   decorators: [moduleMetadata({ imports: [UiAlert, UiButton] })],
 };
 export default meta;
 
-export const Variantes: StoryObj = {
+export const Variants: StoryObj = {
   render: () => ({
     template: `
       <div class="flex flex-col w-[28rem] gap-3">
-        <ui-alert title="Tu tienda está en modo de prueba" description="Los pagos todavía no son reales." />
-        <ui-alert variant="info" title="Hay una versión nueva" description="Recarga la página para actualizar." />
-        <ui-alert variant="success" title="Dominio conectado" />
-        <ui-alert variant="warning" title="Tu plan vence pronto" description="Quedan 3 días." />
-        <ui-alert variant="danger" title="No pudimos cobrar la suscripción" description="Revisa tu medio de pago." />
+        <ui-alert title="Your store is in test mode" description="Payments are not real yet." />
+        <ui-alert variant="info" title="A new version is available" description="Reload the page to update." />
+        <ui-alert variant="success" title="Domain connected" />
+        <ui-alert variant="warning" title="Your plan expires soon" description="3 days left." />
+        <ui-alert variant="danger" title="We could not charge your subscription" description="Check your payment method." />
       </div>
     `,
   }),
 };
 
-export const ConAccionYCierre: StoryObj = {
+export const WithActionAndDismiss: StoryObj = {
   render: () => ({
     template: `
       <div class="flex flex-col w-[28rem] gap-3">
-        <ui-alert variant="warning" title="Verifica tu correo" description="Te enviamos un enlace." [dismissible]="true">
-          <ui-button alert-action size="xs">Reenviar</ui-button>
+        <ui-alert variant="warning" title="Verify your email" description="We sent you a link." [dismissible]="true">
+          <ui-button alert-action size="xs">Resend</ui-button>
         </ui-alert>
-        <ui-alert title="Sin icono" description="Solo texto." [icon]="false" />
+        <ui-alert title="No icon" description="Text only." [icon]="false" />
       </div>
     `,
   }),

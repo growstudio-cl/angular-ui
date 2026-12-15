@@ -14,8 +14,8 @@ export const Horizontal: StoryObj = {
     template: `
       <div class="flex flex-col w-80 text-ink gap-4">
         <div>
-          <h3 class="font-semibold text-sm">Grow Studio</h3>
-          <p class="text-[13px] text-subtle">Tiendas online y aplicaciones.</p>
+          <h3 class="font-semibold text-sm">Angular UI</h3>
+          <p class="text-[13px] text-subtle">Componentes para Angular y Tailwind.</p>
         </div>
         <ui-separator />
         <p class="text-[13px] text-muted">Santiago de Chile</p>

@@ -4,8 +4,8 @@ import { create } from 'storybook/theming';
 addons.setConfig({
   theme: create({
     base: 'dark',
-    brandTitle: 'Grow Studio',
-    brandImage: 'brand/grow-logo-white.svg',
+    brandTitle: 'Angular UI',
+    brandImage: 'brand/angular-ui-logo-white.svg',
     brandTarget: '_self',
     colorPrimary: '#52525b',
     colorSecondary: '#52525b',

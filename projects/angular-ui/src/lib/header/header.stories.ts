@@ -14,8 +14,8 @@ const links = [
   { label: 'Pedidos', link: '/pedidos' },
 ];
 
-const logo = '<img header-brand src="brand/grow-logo.svg" alt="Grow" class="h-5" />';
-const lightLogo = '<img header-brand src="brand/grow-logo-white.svg" alt="Grow" class="h-5" />';
+const logo = '<img header-brand [src]="logo" alt="Angular UI" class="h-5" />';
+const lightLogo = '<img header-brand src="brand/angular-ui-logo-white.svg" alt="Angular UI" class="h-5" />';
 const avatar = '<ui-avatar header-actions size="sm" name="Sergio Rojas" />';
 
 const meta: Meta = {
@@ -29,7 +29,10 @@ const meta: Meta = {
 export default meta;
 
 const story = (template: string): StoryObj => ({
-  render: () => ({ props: { links }, template: `<div class="h-56 bg-surface-subtle">${template}</div>` }),
+  render: (_args, { globals }) => ({
+    props: { links, logo: globals['theme'] === 'dark' ? 'brand/angular-ui-logo-white.svg' : 'brand/angular-ui-logo.svg' },
+    template: `<div class="h-56 bg-surface-subtle">${template}</div>`,
+  }),
 });
 
 export const Basico = story(`<ui-header>${logo}${avatar}</ui-header>`);

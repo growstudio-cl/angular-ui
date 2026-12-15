@@ -2,13 +2,15 @@
 
 @source '..';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   * {
     @apply border-line;
   }
 
   body {
-    @apply font-sans text-ink bg-surface antialiased;
+    @apply font-sans text-ink bg-page antialiased;
   }
 
   h1,

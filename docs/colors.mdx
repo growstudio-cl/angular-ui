@@ -5,6 +5,7 @@ import { COLOR_GROUPS, readColors } from '../projects/angular-ui/src/lib/theme/p
 <Meta title="Fundamentos/Colores" />
 
 export const values = Object.fromEntries(readColors(theme).map((color) => [color.name, color.value]));
+export const darkValues = Object.fromEntries(readColors(theme, 'dark').map((color) => [color.name, color.value]));
 
 <Unstyled>
   <div className="flex flex-col w-full max-w-4xl text-ink mx-auto py-10 gap-10">
@@ -12,7 +13,8 @@ export const values = Object.fromEntries(readColors(theme).map((color) => [color
       <h1 className="font-semibold text-[28px] tracking-tight leading-tight">Colores</h1>
       <p className="text-sm text-muted leading-relaxed">
         Se nombran por su uso y se definen en projects/angular-ui/styles/theme.css. En los componentes se escriben con el prefijo de Tailwind, por
-        ejemplo text-subtle, bg-primary o border-line.
+        ejemplo text-subtle, bg-primary o border-line. Con la clase dark en el html (o en un contenedor) toman sus valores oscuros; cambia el
+        Tema en la barra para verlos.
       </p>
     </header>
 
@@ -29,6 +31,7 @@ export const values = Object.fromEntries(readColors(theme).map((color) => [color
               <span className="flex flex-col p-3 gap-0.5">
                 <span className="font-semibold text-[13px]">{name}</span>
                 <span className="text-xs text-subtle">{values[name]}</span>
+                <span className="text-xs text-subtle">Oscuro: {darkValues[name]}</span>
               </span>
             </div>
           ))}

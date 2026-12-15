@@ -11,11 +11,12 @@ export interface ColorGroup {
 
 export const COLOR_GROUPS: readonly ColorGroup[] = [
   { title: 'Texto', use: 'text-', names: ['ink', 'body', 'muted', 'subtle', 'faint', 'ghost'] },
-  { title: 'Fondos', use: 'bg-', names: ['surface', 'surface-subtle', 'surface-muted', 'surface-strong'] },
+  { title: 'Fondos', use: 'bg-', names: ['page', 'surface', 'surface-subtle', 'surface-muted', 'surface-strong'] },
   { title: 'Bordes', use: 'border-', names: ['line-subtle', 'line', 'line-strong', 'line-hover', 'line-focus'] },
   { title: 'Acción principal', use: 'bg- / text-', names: ['primary', 'primary-hover', 'on-primary'] },
+  { title: 'Mensajes', use: 'bg- / text-', names: ['bubble', 'on-bubble'] },
   { title: 'Zonas oscuras', use: 'bg- / text-', names: ['inverse', 'on-inverse', 'on-inverse-muted'] },
-  { title: 'Controles', use: 'bg-', names: ['fill', 'disabled', 'control', 'control-hover', 'control-strong'] },
+  { title: 'Controles', use: 'bg-', names: ['fill', 'disabled', 'control', 'control-hover', 'control-strong', 'thumb'] },
   { title: 'Marca y capas', use: 'bg- / ring- / outline-', names: ['brand', 'focus-ring', 'overlay', 'shade', 'avatar'] },
   {
     title: 'Errores',
@@ -28,8 +29,12 @@ export const COLOR_GROUPS: readonly ColorGroup[] = [
   { title: 'Gráficos', use: 'bg-', names: ['chart-1', 'chart-2', 'chart-3', 'chart-4'] },
 ];
 
-export function readColors(css: string): ColorToken[] {
-  return [...css.matchAll(/--color-([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => ({
+export type ColorScheme = 'light' | 'dark';
+
+export function readColors(css: string, scheme: ColorScheme = 'light'): ColorToken[] {
+  const [light, dark = ''] = css.split(/\.dark\s*\{/);
+  const block = scheme === 'light' ? light : dark;
+  return [...block.matchAll(/--color-([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => ({
     name,
     value: value.trim().replace(/^var\(--color-(.+)\)$/, '$1'),
   }));

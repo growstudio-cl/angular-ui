@@ -62,6 +62,16 @@ To change some texts, pass them as the second argument: `provideUiLocale('es', {
 
 They live in `src/app/ui/styles/theme.css` and are named by their use: `bg-primary`, `text-subtle`, `border-line`. Change them there to adapt the components to your brand.
 
+### Dark mode
+
+Add the `dark` class to `<html>` (or to any container) and every component switches to its dark colors. Your app decides when: a toggle button, the system preference, or both.
+
+```ts
+document.documentElement.classList.toggle('dark', window.matchMedia('(prefers-color-scheme: dark)').matches);
+```
+
+The dark values are in the `.dark` block of `theme.css`. Your own Tailwind classes can use `dark:` too.
+
 The fonts are Figtree and DM Sans (`@fontsource-variable/figtree` and `@fontsource-variable/dm-sans`). If you do not install them, the system fonts are used.
 
 ## Development

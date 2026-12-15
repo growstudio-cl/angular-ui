@@ -1,0 +1,79 @@
+.theme-blue {
+  --color-primary: var(--color-blue-600);
+  --color-primary-hover: var(--color-blue-700);
+  --color-on-primary: var(--color-white);
+  --color-brand: var(--color-blue-600);
+}
+
+.dark.theme-blue,
+.dark .theme-blue,
+.theme-blue .dark {
+  --color-primary: var(--color-blue-600);
+  --color-primary-hover: var(--color-blue-500);
+  --color-on-primary: var(--color-white);
+  --color-brand: var(--color-blue-500);
+}
+
+.theme-green {
+  --color-primary: var(--color-green-600);
+  --color-primary-hover: var(--color-green-700);
+  --color-on-primary: var(--color-white);
+  --color-brand: var(--color-green-600);
+}
+
+.dark.theme-green,
+.dark .theme-green,
+.theme-green .dark {
+  --color-primary: var(--color-green-500);
+  --color-primary-hover: var(--color-green-400);
+  --color-on-primary: var(--color-green-950);
+  --color-brand: var(--color-green-500);
+}
+
+.theme-rose {
+  --color-primary: var(--color-rose-600);
+  --color-primary-hover: var(--color-rose-700);
+  --color-on-primary: var(--color-white);
+  --color-brand: var(--color-rose-600);
+}
+
+.dark.theme-rose,
+.dark .theme-rose,
+.theme-rose .dark {
+  --color-primary: var(--color-rose-600);
+  --color-primary-hover: var(--color-rose-500);
+  --color-on-primary: var(--color-white);
+  --color-brand: var(--color-rose-500);
+}
+
+.theme-orange {
+  --color-primary: var(--color-orange-600);
+  --color-primary-hover: var(--color-orange-700);
+  --color-on-primary: var(--color-white);
+  --color-brand: var(--color-orange-600);
+}
+
+.dark.theme-orange,
+.dark .theme-orange,
+.theme-orange .dark {
+  --color-primary: var(--color-orange-500);
+  --color-primary-hover: var(--color-orange-400);
+  --color-on-primary: var(--color-orange-950);
+  --color-brand: var(--color-orange-500);
+}
+
+.theme-violet {
+  --color-primary: var(--color-violet-600);
+  --color-primary-hover: var(--color-violet-700);
+  --color-on-primary: var(--color-white);
+  --color-brand: var(--color-violet-600);
+}
+
+.dark.theme-violet,
+.dark .theme-violet,
+.theme-violet .dark {
+  --color-primary: var(--color-violet-500);
+  --color-primary-hover: var(--color-violet-400);
+  --color-on-primary: var(--color-white);
+  --color-brand: var(--color-violet-500);
+}

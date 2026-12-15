@@ -109,6 +109,7 @@ Code should be explained through good names. Anything that needs explanation is 
 | `ui-badge` | `variant`, `size`, `dot` |
 | `ui-avatar` and `ui-avatar-group` | `name` (initials), `src`, `size`, `shape`, `status` |
 | `ui-alert` | Fixed notice on the page: `title`, `description`, `variant`, `dismissible`, slot `alert-action` |
+| `ui-bubble` | Chat bubble, based on shadcn's Bubble. `variant` (`default`, `secondary`, `muted`, `tinted`, `outline`, `ghost`, `destructive`), `align` (`start`, `end`). Up to 80% of the row; `ghost` takes the full row without a frame. The `default` bubble uses its own `bubble` / `on-bubble` colors (blue), not `primary`. `<button uiBubble>` or `<a uiBubble>` for clickable bubbles. `ui-bubble-group` stacks consecutive bubbles from the same sender and squares their inner corners. `ui-bubble-reactions` hangs from the edge, overlapping it by 6px (inside the padding, never over the text). It is 24px tall at most and each emoji or counter goes in its own `<span>`: `side`, `align`, and `label` to announce them as one image. Import `UI_BUBBLE`. Avatars, names and times go outside the bubble |
 | `ui-skeleton` | `shape`: `line`, `circle`, `block`; the container carries `aria-busy` |
 | `ui-dropdown-menu` | Trigger with `menu-trigger` and `<ng-template uiMenuContent>`; inside, `uiMenuItem`, `uiMenuCheckbox`, `uiMenuRadio`, `ui-menu-label`, `ui-menu-separator`, `uiMenuShortcut`. Import `UI_DROPDOWN_MENU` |
 | `ui-data-table` | `columns` `{ key, label, value?, format?, sortable?, hideable?, align?, bold? }`, `rows`, `actions` per row; `searchable`, `selectable` with `[(selected)]`, `columnToggle`; custom cells with `<ng-template uiCell="key" let-row>`; slots `table-filters`, `table-actions` and `table-bulk`. Each row needs `id` or `rowId`. With `[manual]="true"` and `total`, the server handles search, sorting and pagination |
@@ -142,7 +143,7 @@ The app places `<ui-toaster />` once, in its root component. It is used through 
 
 ## 6. Design
 
-Follows the style of the Grow Studio landing page.
+Follows the style of the Angular UI landing page.
 
 | Element | Value |
 |---|---|
@@ -183,7 +184,17 @@ For another brand, just redefine the variables, across the whole app or in a con
 }
 ```
 
-There is no dark mode yet.
+### Dark mode
+
+- The `.dark` class, on `<html>` or on any container, switches every color to its dark value. The dark values live in the `.dark` block of `theme.css`, with the same names as the light ones.
+- The `.dark` block redefines every color, not only the base ones: a color that points to another (`primary` → `ink`) is resolved where it is declared, so a container with `.dark` would keep the light value.
+- Components do not use `dark:`: if something looks wrong in dark mode, fix the color in `theme.css` or use a better-suited name. `dark:` stays available for apps (`@custom-variant dark` in `angular-ui.css`).
+- The app decides when to turn it on (a button, `prefers-color-scheme`, a saved preference).
+- The dark palette follows shadcn's: `neutral` grays, `page` at `#0a0a0a` with `surface` (cards, menus, dialogs) one step lighter, translucent white borders, a light gray `primary` and translucent tints for `-soft` and `-line`.
+- `page` is the page background (`body`); `surface` is for anything that sits on it. They are the same in light mode.
+- `thumb` is the switch knob: light when off and `on-primary` when on.
+- In Storybook, the "Tema" selector in the toolbar switches between light and dark, and "Color" applies example themes (blue, green, rose, orange, violet) defined in `.storybook/themes.css`. They only change `primary`, `primary-hover`, `on-primary` and `brand`.
+- The dark chart colors (`chart-1` to `chart-4`) still need to be validated for color blindness.
 
 ## 7. Commands
 

@@ -2,5 +2,15 @@
 @import '@fontsource-variable/figtree/wght.css';
 @import '@fontsource-variable/dm-sans/wght.css';
 @import '../projects/angular-ui/styles/angular-ui.css';
+@import './themes.css';
 
 @source '../docs';
+
+.dark .docs-story {
+  background: var(--color-page);
+}
+
+.dark .sbdocs-wrapper {
+  color: var(--color-ink);
+  background: var(--color-page);
+}

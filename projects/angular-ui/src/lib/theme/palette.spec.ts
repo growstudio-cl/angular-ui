@@ -14,6 +14,18 @@ describe('color palette page', () => {
     ]);
   });
 
+  it('reads the light and dark values separately', () => {
+    const css = `@theme static {
+      --color-ink: black;
+    }
+    .dark {
+      --color-ink: white;
+    }`;
+
+    expect(readColors(css)).toEqual([{ name: 'ink', value: 'black' }]);
+    expect(readColors(css, 'dark')).toEqual([{ name: 'ink', value: 'white' }]);
+  });
+
   it('lists every color only once', () => {
     const names = COLOR_GROUPS.flatMap((group) => group.names);
 

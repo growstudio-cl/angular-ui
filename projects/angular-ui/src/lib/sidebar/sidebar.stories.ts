@@ -48,8 +48,8 @@ class EmptyRoute {}
   template: `
     <div class="flex h-dvh bg-surface-subtle">
       <ui-sidebar #sidebar [sections]="sections" [variant]="variantInput()" [collapsed]="collapsed()" (collapsedChange)="collapsed.set($event)">
-        <img sidebar-brand [src]="variantInput() === 'dark' ? 'brand/grow-logo-white.svg' : 'brand/grow-logo.svg'" alt="Grow" class="h-5" />
-        <img sidebar-mark [src]="variantInput() === 'dark' ? 'brand/grow-symbol-white.svg' : 'brand/grow-symbol.svg'" alt="Grow" class="size-5" />
+        <img sidebar-brand [src]="variantInput() === 'dark' || darkMode() ? 'brand/angular-ui-logo-white.svg' : 'brand/angular-ui-logo.svg'" alt="Angular UI" class="h-5" />
+        <img sidebar-mark src="brand/angular-ui-isotype.svg" alt="Angular UI" class="w-7 h-auto" />
         <div sidebar-footer class="flex items-center gap-3">
           <ui-avatar size="sm" name="Sergio Rojas" />
           <div class="min-w-0">
@@ -70,6 +70,7 @@ class EmptyRoute {}
 })
 class Demo {
   readonly variantInput = input<'default' | 'dark'>('default', { alias: 'variant' });
+  readonly darkMode = input(false);
   readonly sections = sections;
   readonly collapsed = signal(false);
 }
@@ -84,10 +85,12 @@ const meta: Meta = {
 };
 export default meta;
 
-export const Basico: StoryObj = { render: () => ({ template: `<app-sidebar-demo />` }) };
-export const Oscuro: StoryObj = { render: () => ({ template: `<app-sidebar-demo variant="dark" />` }) };
+const demo = (template: string): StoryObj['render'] => (_args, { globals }) => ({ props: { darkMode: globals['theme'] === 'dark' }, template });
+
+export const Basico: StoryObj = { render: demo(`<app-sidebar-demo [darkMode]="darkMode" />`) };
+export const Oscuro: StoryObj = { render: demo(`<app-sidebar-demo variant="dark" />`) };
 export const Colapsado: StoryObj = {
-  render: () => ({ template: `<app-sidebar-demo />` }),
+  render: demo(`<app-sidebar-demo [darkMode]="darkMode" />`),
   play: async ({ canvasElement }) => {
     canvasElement.querySelector<HTMLButtonElement>('[aria-label="Alternar menú"]')?.click();
   },

@@ -13,7 +13,7 @@
       (change)="checked.set($any($event.target).checked)"
       (blur)="touch.emit()"
     />
-    <span class="rounded-full transition-transform shadow-sm pointer-events-none bg-surface absolute left-0.5 top-0.5 peer-disabled:peer-checked:bg-control-strong" [class]="sizes().thumb"></span>
+    <span class="rounded-full transition-transform shadow-sm pointer-events-none bg-thumb absolute left-0.5 top-0.5 peer-checked:bg-on-primary peer-disabled:peer-checked:bg-control-strong" [class]="sizes().thumb"></span>
   </span>
   <div>
     <label

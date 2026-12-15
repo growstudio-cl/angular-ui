@@ -1,7 +1,7 @@
 {
   "name": "@growstudio/angular-ui",
-  "version": "0.5.0",
-  "description": "Componentes Angular con Tailwind CSS que se copian a tu proyecto, para que el c\u00f3digo sea tuyo.",
+  "version": "0.6.0",
+  "description": "Angular components with Tailwind CSS that are copied into your project, so the code is yours.",
   "keywords": [
     "angular",
     "tailwind",

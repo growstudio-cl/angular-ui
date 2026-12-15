@@ -9,7 +9,8 @@ dialog {
 }
 
 dialog::backdrop {
-  background: color-mix(in srgb, var(--color-overlay) 60%, transparent);
+  background: color-mix(in srgb, var(--color-overlay) 40%, transparent);
+  backdrop-filter: blur(4px);
   opacity: 0;
   transition:
     opacity 150ms ease-out,

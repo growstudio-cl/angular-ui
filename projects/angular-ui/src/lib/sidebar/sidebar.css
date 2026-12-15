@@ -11,7 +11,8 @@
 }
 
 .drawer::backdrop {
-  background: color-mix(in srgb, var(--color-overlay) 60%, transparent);
+  background: color-mix(in srgb, var(--color-overlay) 40%, transparent);
+  backdrop-filter: blur(4px);
 }
 
 @starting-style {

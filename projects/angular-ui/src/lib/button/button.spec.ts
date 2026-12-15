@@ -14,4 +14,14 @@ describe('UiButton', () => {
     expect(button.querySelector('ui-spinner')).not.toBeNull();
     expect(button.className).not.toContain('disabled:bg-disabled');
   });
+
+  it('paints the secondary variant gray', () => {
+    const fixture = TestBed.createComponent(UiButton);
+    fixture.componentRef.setInput('variant', 'secondary');
+    fixture.detectChanges();
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button')!;
+
+    expect(button.className).toContain('bg-surface-strong');
+    expect(button.className).toContain('text-ink');
+  });
 });

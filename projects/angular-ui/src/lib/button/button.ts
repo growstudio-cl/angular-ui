@@ -2,7 +2,7 @@ import { Component, computed, input } from '@angular/core';
 
 import { UiSpinner } from '../spinner/spinner';
 
-export type UiButtonVariant = 'primary' | 'outline' | 'ghost' | 'danger' | 'destructive';
+export type UiButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'destructive';
 export type UiButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 export type UiButtonRadius = 'none' | 'md' | 'xl' | 'full';
 
@@ -11,6 +11,7 @@ const BASE =
 
 const VARIANTS: Record<UiButtonVariant, string> = {
   primary: 'text-on-primary border-transparent bg-primary hover:bg-primary-hover',
+  secondary: 'text-ink border-transparent bg-surface-strong hover:bg-surface-strong/80',
   outline: 'text-ink border-line-strong bg-surface hover:bg-surface-muted',
   ghost: 'text-ink border-transparent hover:bg-surface-muted',
   danger: 'text-danger-ink border-transparent bg-danger-soft hover:bg-danger-soft-hover',
@@ -21,6 +22,7 @@ const DISABLED_FILLED = 'disabled:text-subtle disabled:border-transparent disabl
 
 const DISABLED: Record<UiButtonVariant, string> = {
   primary: DISABLED_FILLED,
+  secondary: DISABLED_FILLED,
   outline: DISABLED_FILLED,
   ghost: 'disabled:text-ghost',
   danger: DISABLED_FILLED,

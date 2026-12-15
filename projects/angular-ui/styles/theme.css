@@ -68,10 +68,11 @@
   --color-info-soft: var(--color-blue-50);
   --color-info-line: var(--color-blue-200);
 
-  --color-chart-1: #0a9d6e;
-  --color-chart-2: #7c4ddb;
-  --color-chart-3: #e0661f;
-  --color-chart-4: #2563c9;
+  /* Tonos del color primario, como en HeroUI: siguen a la marca. */
+  --color-chart-1: var(--color-primary);
+  --color-chart-2: color-mix(in oklab, var(--color-primary) 72%, var(--color-page));
+  --color-chart-3: color-mix(in oklab, var(--color-primary) 48%, var(--color-page));
+  --color-chart-4: color-mix(in oklab, var(--color-primary) 28%, var(--color-page));
 
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -79,11 +80,45 @@
   --radius-xl: 14px;
 
   --animate-chart-grow: chart-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-chart-grow-x: chart-grow-x 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-chart-fade: chart-fade 0.6s ease-out both;
+  --animate-chart-reveal: chart-reveal 1s cubic-bezier(0.45, 0, 0.2, 1) backwards;
+  --animate-chart-pop: chart-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-chart-draw: chart-draw 1s cubic-bezier(0.45, 0, 0.2, 1) both;
+
+  /* Las líneas y áreas se descubren de izquierda a derecha. */
+  @keyframes chart-reveal {
+    from {
+      clip-path: inset(-8px 100% -8px -8px);
+    }
+    to {
+      clip-path: inset(-8px -8px -8px -8px);
+    }
+  }
+
+  @keyframes chart-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  /* Necesita pathLength="1" y stroke-dasharray: 1 en el trazo. */
+  @keyframes chart-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
 
   @keyframes chart-grow {
     from {
       transform: scaleY(0);
+    }
+  }
+
+  @keyframes chart-grow-x {
+    from {
+      transform: scaleX(0);
     }
   }
 
@@ -165,9 +200,9 @@
     --color-info-soft: color-mix(in oklab, var(--color-blue-500) 12%, transparent);
     --color-info-line: color-mix(in oklab, var(--color-blue-500) 30%, transparent);
 
-    --color-chart-1: var(--color-emerald-500);
-    --color-chart-2: var(--color-purple-500);
-    --color-chart-3: var(--color-amber-500);
-    --color-chart-4: var(--color-blue-500);
+    --color-chart-1: var(--color-primary);
+    --color-chart-2: color-mix(in oklab, var(--color-primary) 72%, var(--color-page));
+    --color-chart-3: color-mix(in oklab, var(--color-primary) 48%, var(--color-page));
+    --color-chart-4: color-mix(in oklab, var(--color-primary) 28%, var(--color-page));
   }
 }

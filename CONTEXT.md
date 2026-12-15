@@ -46,7 +46,7 @@ Code should be explained through good names. Anything that needs explanation is 
 - Inputs with a default text (`placeholder`, `searchPlaceholder`, `emptyText`, the spinner `label`, `totalLabel`) have no value and the template uses `placeholder() ?? t.selectOption`: this way whatever the component user passes takes priority.
 - `i18n` is an internal folder: it does not appear in `list`, but `add` copies it with any component that uses it.
 - Everything in Storybook is in English: titles, story names, labels, sample data and docs pages. Only the components' own texts follow the "Language" selector in the toolbar (English by default, or Español).
-- Storybook order follows shadcn: Introduction, Foundations (Colors, Themes) and then every component under Components, A to Z. The order comes from the `stories` list in `.storybook/main.ts`; component names use spaces (`Data Table`, `Radio Group`).
+- Storybook order follows shadcn: Introduction, Foundations (Colors, Themes) and then every component under Components, A to Z, and the charts under Charts. The order comes from the `stories` list in `.storybook/main.ts`; component names use spaces (`Data Table`, `Radio Group`).
 
 ## 4. Components
 
@@ -97,7 +97,7 @@ Code should be explained through good names. Anything that needs explanation is 
 - Listeners on `document` and `window` are registered only while needed and removed on close.
 - Animate only `transform` and `opacity`. Exception: the expansion of `ui-accordion` animates height with `grid-template-rows`.
 - Charts without libraries. On pages, wrap them in `@defer (on viewport)`.
-- Series colors in `chart/scale.ts`, validated for color blindness: do not change them by eye.
+- Charts follow HeroUI Pro's chart designs. Series colors (`chart-1` to `chart-4`) are four shades of `primary`, like HeroUI: they follow the brand. Series are told apart by lightness.
 
 ## Other components
 
@@ -119,6 +119,13 @@ Code should be explained through good names. Anything that needs explanation is 
 | `ui-progress` | `value`, `max`, `variant`, `size`, `indeterminate` |
 | `ui-chart` | `type` `bar`, `line` or `area`; `categories`, `series`, `format`, `stacked`, `curve`, `dots`, `yAxis`. Inside a `ui-card`. In bars it highlights the last category (or the one indicated). Maximum 4 series, the rest go to "Others". Values start at 0 |
 | `ui-donut-chart` | `items` `{ label, value }`, `totalLabel` |
+| `ui-bar-chart`, `ui-line-chart`, `ui-area-chart`, `ui-composed-chart` | Share the engine in `chart/cartesian.ts` and its template. `label`, `categories`, `series` `{ name, values, color?, dashed?, type? }` (`type` `bar`, `line` or `area` only in the composed chart, bars by default), `height`, `format`, `stacked` (series of the same type), `curve` (`smooth`, `linear`, `step`), `dots`, `grid`, `xAxis`, `yAxis`, `legend` (on by default with more than one series, top right with round dots; in a card, put `ui-chart-legend` in `card-action`), `sparkline` (no axes, grid or legend), `tooltip`, `indicator`, `tooltipTemplate` (context `{ title, index, items }`), `tooltipLabel` and `tooltipFormat` (functions for the tooltip title and values). Areas are drawn behind the bars and lines in front. Lines and areas draw from left to right (`animate-chart-reveal`) and again when the data changes; bars grow one after another and morph when the data changes. Series can use `axis: 'right'` for a second scale, formatted with `formatRight`. Lines and areas run edge to edge; bars have fixed widths like HeroUI (a 16 px pill for one series, 10 px grouped, 32 px stacked). `ui-bar-chart` adds `orientation` (`vertical`, `horizontal`, without grid). Arrows, Home, End and Escape walk the categories |
+| `ui-pie-chart` | `items` `{ label, value, color? }`, `innerRadius` (0 is a pie, 0.6 a donut), `padAngle`, `size`, `innerItems` (a second ring inside: nested donut), `legend` (`legend` and `values` centered below, `breakdown` as a side list with value and share, `none`). The donut is a thin ring (`innerRadius` 0.86) with round ends that starts at 3 o'clock and runs counterclockwise, `totalLabel`, `showTotal`, `tooltipTemplate`. Content with `chart-center` replaces the total |
+| `ui-radar-chart` | `categories` (one axis each), `series`, `levels`, `grid` (`polygon`, `circle`), `fill`, `dots`, `radiusAxis`, `size`, `tooltipTemplate`, `tooltipLabel`, `tooltipFormat`. Legend top right |
+| `ui-radial-chart` | `items` `{ label, value, max?, color? }`, `max`, `variant` (`ring`, `gauge` of 240°), `thickness`, `gap`, `size`, `legend` (a list with values below). The first item is the inner ring. The rings fill with `animate-chart-draw`. The center shows the active ring or content with `chart-center` |
+| `ui-chart-legend` | Cartesian and radar legends sit top right, in the card header next to the title; pie and radial legends go below, as in HeroUI. `align` (`end`, `center`). Round color dots for `items` (series with `name` or slices with `label`, optional `color`); it assigns the same colors as the charts. Put it in the card header with `card-action` and set `[legend]="false"` on the chart |
+| `ui-chart-filter` | Segmented buttons for the card header (`card-action`): `options` as strings or `{ value, label }`, `[(value)]`, `label` for screen readers. Arrows move the selection |
+| `ui-chart-tooltip` | The card every chart uses: `title`, `items` `{ label, value, color? }` with the value already formatted, `indicator` (`dot`, `line`, `none`), `hideHeader`, projected content below. Use it inside a `tooltipTemplate` |
 | `uiTooltip` | Directive: `uiTooltip="Text"`, `uiTooltipPosition` |
 | `ui-breadcrumb` | `items` `{ label, link? }`, `separator`, `maxItems`, `homeIcon` |
 | `ui-header` | `links`, `variant` (`default`, `floating`, `dark`), `sticky`, `menuButton` with `(menu)`; slots `header-brand` and `header-actions` |
@@ -174,7 +181,7 @@ All colors are in `projects/angular-ui/styles/theme.css` and are named by their 
 | Controls | `fill`, `disabled`, `control`, `control-hover`, `control-strong` |
 | Brand and layers | `brand`, `focus-ring`, `overlay`, `shade`, `avatar` |
 | States | `danger`, `success`, `warning`, `info`, with `-ink`, `-soft` and `-line` |
-| Charts | `chart-1` to `chart-4`, validated for color blindness |
+| Charts | `chart-1` to `chart-4`, shades of `primary` |
 
 For another brand, just redefine the variables, across the whole app or in a container:
 
@@ -196,7 +203,6 @@ For another brand, just redefine the variables, across the whole app or in a con
 - `page` is the page background (`body`); `surface` is for anything that sits on it. They are the same in light mode.
 - `thumb` is the switch knob: light when off and `on-primary` when on.
 - In Storybook, the "Theme" selector in the toolbar switches between light and dark, and "Color" applies example themes (blue, green, rose, orange, violet) defined in `.storybook/themes.css`. They only change `primary`, `primary-hover`, `on-primary` and `brand`.
-- The dark chart colors (`chart-1` to `chart-4`) still need to be validated for color blindness.
 
 ## 7. Commands
 

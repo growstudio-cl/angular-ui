@@ -41,6 +41,8 @@ export class UiChart {
   readonly curve = input<'smooth' | 'linear'>('smooth');
   readonly dots = input(false);
   readonly yAxis = input(false);
+  /** Por defecto se muestra con más de una serie. En una tarjeta, usa `ui-chart-legend` en `card-action`. */
+  readonly legend = input<boolean>();
 
   protected readonly id = `ui-chart-${nextId++}`;
 

@@ -1,0 +1,222 @@
+<figure class="m-0">
+  <figcaption class="sr-only">{{ label() }}</figcaption>
+
+  @if (showLegend()) {
+    <ui-chart-legend data-legend class="mb-4" [items]="visible()" />
+  }
+
+  <div class="flex gap-2">
+    @if (showYAxis()) {
+      @if (horizontal()) {
+        <div class="flex flex-col shrink-0 max-w-28 text-[11px] text-subtle text-right" aria-hidden="true" [style.height.px]="height()">
+          @for (category of categories(); track $index) {
+            <span class="flex items-center justify-end flex-1 min-h-0 truncate" [class.text-ink]="$index === active()">{{ category }}</span>
+          }
+        </div>
+      } @else {
+        <div class="shrink-0 w-10 text-[11px] text-subtle text-right tabular-nums relative" aria-hidden="true" [style.height.px]="height()">
+          @for (tick of ticks(); track tick) {
+            <span class="leading-none absolute right-0 translate-y-1/2" [style.bottom.%]="(tick / top()) * 100">{{ formatAxis(tick) }}</span>
+          }
+        </div>
+      }
+    }
+
+    <div class="flex-1 min-w-0">
+      <div
+        #plot
+        tabindex="0"
+        role="group"
+        class="relative"
+        [attr.aria-label]="t.chartHint(label())"
+        [style.height.px]="height()"
+        (pointermove)="onPointer($event, plot)"
+        (pointerleave)="active.set(null)"
+        (keydown)="onKeydown($event)"
+        (blur)="active.set(null)"
+      >
+        @if (showGrid()) {
+          @for (tick of ticks(); track tick) {
+            @if (horizontal()) {
+              <div data-grid class="border-l border-line absolute inset-y-0" aria-hidden="true" [style.left.%]="(tick / top()) * 100"></div>
+            } @else {
+              <div data-grid class="border-t border-line absolute inset-x-0" aria-hidden="true" [style.bottom.%]="(tick / top()) * 100"></div>
+            }
+          }
+        }
+
+        @if (active() !== null) {
+          @if (hasBars()) {
+            <div
+              data-cursor
+              class="rounded-lg bg-surface-muted absolute"
+              aria-hidden="true"
+              [class]="horizontal() ? 'inset-x-0' : 'inset-y-0'"
+              [style.left.%]="horizontal() ? null : (active()! / categories().length) * 100"
+              [style.width.%]="horizontal() ? null : 100 / categories().length"
+              [style.top.%]="horizontal() ? (active()! / categories().length) * 100 : null"
+              [style.height.%]="horizontal() ? 100 / categories().length : null"
+            ></div>
+          } @else {
+            <div data-cursor class="border-l border-dashed border-line-hover absolute inset-y-0" aria-hidden="true" [style.left.%]="columns()[active()!].position"></div>
+          }
+        }
+
+        @if (hasAreas() && !horizontal()) {
+          <!-- Se vuelve a crear cuando cambian los datos, para repetir la animación. -->
+          @for (key of [drawKey()]; track key) {
+            <svg class="size-full overflow-visible animate-chart-reveal motion-reduce:animate-none absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                @for (path of paths(); track path.series) {
+                  @if (path.area) {
+                    <linearGradient x1="0" y1="0" x2="0" y2="1" [attr.id]="path.gradient">
+                      <stop offset="0%" stop-opacity="0.22" [style.stop-color]="path.color" />
+                      <stop offset="100%" stop-opacity="0" [style.stop-color]="path.color" />
+                    </linearGradient>
+                  }
+                }
+              </defs>
+              @for (path of paths(); track path.series) {
+                @if (path.area) {
+                  <path data-area [attr.d]="path.area" [attr.fill]="'url(#' + path.gradient + ')'" />
+                }
+              }
+            </svg>
+          }
+        }
+
+        @if (hasBars()) {
+          <div class="flex size-full absolute inset-0" aria-hidden="true" [class.flex-col]="horizontal()">
+            @for (column of columns(); track $index; let position = $index) {
+              <div data-column class="flex flex-1 min-w-0 min-h-0 justify-center gap-1" [class]="horizontal() ? 'flex-col' : 'items-stretch'">
+                @for (slot of column.slots; track $index) {
+                  <div class="shrink-0 relative" [class]="barShape().slot">
+                    @for (bar of slot; track bar.name; let index = $index) {
+                      <div
+                        data-bar
+                        class="transition-[height,bottom,width,left] duration-500 ease-out motion-reduce:animate-none motion-reduce:transition-none absolute"
+                        [class]="(horizontal() ? 'inset-y-0 animate-chart-grow-x origin-left ' : 'inset-x-0 animate-chart-grow origin-bottom ') + barRadius(slot, index)"
+                        [style.background]="bar.color"
+                        [style.animation-delay.ms]="position * 40"
+                        [style.bottom.%]="horizontal() ? null : bar.start"
+                        [style.height.%]="horizontal() ? null : bar.end - bar.start"
+                        [style.left.%]="horizontal() ? bar.start : null"
+                        [style.width.%]="horizontal() ? bar.end - bar.start : null"
+                      ></div>
+                    }
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+
+        @if (paths().length && !horizontal()) {
+          @for (key of [drawKey()]; track key) {
+            <svg class="size-full overflow-visible animate-chart-reveal motion-reduce:animate-none absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              @for (path of paths(); track path.series) {
+                <path
+                  data-line
+                  [attr.d]="path.line"
+                  [style.stroke]="path.color"
+                  [attr.stroke-dasharray]="path.dashed ? '5 5' : null"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  vector-effect="non-scaling-stroke"
+                />
+              }
+            </svg>
+          }
+
+          @for (column of columns(); track $index; let index = $index) {
+            @for (point of column.points; track point.name) {
+              @if (point.type !== 'bar' && (dots() || index === active())) {
+                <span
+                  data-dot
+                  class="rounded-full pointer-events-none absolute -translate-x-1/2 translate-y-1/2"
+                  aria-hidden="true"
+                  [class]="index === active() ? 'size-2.5 ring-2 ring-surface' : 'size-1.5 animate-chart-fade motion-reduce:animate-none'"
+                  [style.animation-delay.ms]="index === active() ? null : column.position * 9"
+                  [style.left.%]="column.position"
+                  [style.bottom.%]="point.end"
+                  [style.background]="point.color"
+                ></span>
+              }
+            }
+          }
+        }
+
+        @if (tooltip() ? tooltipData() : null; as data) {
+          <div
+            class="whitespace-nowrap pointer-events-none absolute z-10"
+            role="status"
+            [class]="horizontal() ? 'right-0' : 'top-0'"
+            [style.left.%]="horizontal() ? null : columns()[data.index].position"
+            [style.top.%]="horizontal() ? columns()[data.index].position : null"
+            [style.transform]="
+              horizontal()
+                ? tooltipFlip() ? 'translateY(calc(-100% - 12px))' : 'translateY(12px)'
+                : tooltipFlip() ? 'translateX(calc(-100% - 12px))' : 'translateX(12px)'
+            "
+          >
+            @if (tooltipTemplate(); as template) {
+              <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="{ $implicit: data }" />
+            } @else {
+              <ui-chart-tooltip [title]="data.title" [items]="data.items" [indicator]="indicator()" />
+            }
+          </div>
+        }
+      </div>
+
+      @if (showXAxis()) {
+        <div class="h-3 text-[11px] text-subtle tabular-nums mt-2 relative" aria-hidden="true">
+          @if (horizontal()) {
+            @for (tick of ticks(); track tick) {
+              <span class="leading-none absolute top-0 -translate-x-1/2" [style.left.%]="(tick / top()) * 100">{{ formatAxis(tick) }}</span>
+            }
+          } @else {
+            @for (column of columns(); track $index) {
+              @if ($index % labelEvery() === 0) {
+                <span class="leading-none whitespace-nowrap absolute top-0 -translate-x-1/2" [class.text-ink]="$index === active()" [style.left.%]="column.position">{{ column.category }}</span>
+              }
+            }
+          }
+        </div>
+      }
+    </div>
+
+    @if (showYAxis() && hasRightAxis() && !horizontal()) {
+      <div data-right-axis class="shrink-0 w-10 text-[11px] text-subtle tabular-nums relative" aria-hidden="true" [style.height.px]="height()">
+        @for (tick of rightLabels(); track $index) {
+          <span class="leading-none absolute left-0 translate-y-1/2" [style.bottom.%]="tick.at">{{ formatRightAxis(tick.value) }}</span>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="sr-only">
+    <table>
+      <caption>{{ label() }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ t.category }}</th>
+          @for (item of visible(); track item.name) {
+            <th scope="col">{{ item.name }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (column of columns(); track $index) {
+          <tr>
+            <th scope="row">{{ column.category }}</th>
+            @for (point of column.points; track point.name) {
+              <td>{{ formatValue()(point.value) }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</figure>

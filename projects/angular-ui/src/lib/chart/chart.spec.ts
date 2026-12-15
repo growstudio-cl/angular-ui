@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { UiProgress } from '../progress/progress';
 import { UiChart } from './chart';
 import { UiDonutChart } from './donut-chart';
-import { foldSeries, linePath, ticksFor } from './scale';
+import { arcPath, curvePath, foldSeries, linePath, polar, ticksFor } from './scale';
 
 describe('charts and progress', () => {
   it('builds clean axis ticks', () => {
@@ -17,6 +17,13 @@ describe('charts and progress', () => {
 
     expect(linePath(points, false)).toBe('M0 50L10 20L20 20');
     expect(linePath(points, true)).toContain('13.333333333333334 20 16.666666666666668 20 20 20');
+  });
+
+  it('measures angles from the top, clockwise', () => {
+    expect(polar(50, 50, 10, 0)).toEqual([50, 40]);
+    expect(polar(50, 50, 10, 90)).toEqual([60, 50]);
+    expect(arcPath(50, 50, 40, 0, 0, 90)).toBe('M50 10A40 40 0 0 1 90 50L50 50Z');
+    expect(curvePath([{ x: 0, y: 10 }, { x: 10, y: 20 }], 'step')).toBe('M0 10H5V20H10');
   });
 
   it('folds the fifth series and beyond into "Otros"', () => {

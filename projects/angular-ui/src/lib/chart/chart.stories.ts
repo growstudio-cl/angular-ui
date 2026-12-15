@@ -1,6 +1,7 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
 
 import { UiCard } from '../card/card';
+import { UiChartLegend } from '../chart-legend/chart-legend';
 import { UiChart } from './chart';
 import { UiDonutChart } from './donut-chart';
 
@@ -21,8 +22,8 @@ const origins = [
 ];
 
 const meta: Meta = {
-  title: 'Components/Chart',
-  decorators: [moduleMetadata({ imports: [UiCard, UiChart, UiDonutChart] })],
+  title: 'Charts/Chart',
+  decorators: [moduleMetadata({ imports: [UiCard, UiChart, UiChartLegend, UiDonutChart] })],
 };
 export default meta;
 
@@ -31,7 +32,8 @@ const chart = (title: string, attributes: string, series: unknown): StoryObj => 
     props: { months, series, format },
     template: `
       <ui-card class="w-[560px]" title="${title}" description="July to December 2026">
-        <ui-chart ${attributes} label="${title}" [categories]="months" [series]="series" [format]="format" />
+        ${Array.isArray(series) && series.length > 1 ? '<ui-chart-legend card-action [items]="series" />' : ''}
+        <ui-chart ${attributes} label="${title}" [legend]="false" [categories]="months" [series]="series" [format]="format" />
         <div card-footer class="flex flex-col w-full text-[13px] gap-1">
           <p class="flex items-center font-semibold gap-1.5">Up 26% this month <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17M16 7h6v6" /></svg></p>
           <p class="text-subtle">Compared to November.</p>

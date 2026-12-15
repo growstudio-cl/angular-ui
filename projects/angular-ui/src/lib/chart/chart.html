@@ -1,6 +1,17 @@
 <figure class="m-0">
   <figcaption class="sr-only">{{ label() }}</figcaption>
 
+  @if (legend() ?? visible().length > 1) {
+    <ul class="flex flex-wrap justify-end text-xs text-muted mb-4 gap-x-4 gap-y-1.5" aria-hidden="true">
+      @for (item of visible(); track item.name) {
+        <li class="flex items-center whitespace-nowrap gap-1.5">
+          <span class="shrink-0 size-2.5 rounded-full" [style.background]="item.color"></span>
+          {{ item.name }}
+        </li>
+      }
+    </ul>
+  }
+
   <div class="flex gap-2" [class.mt-8]="hasBadge()">
     @if (yAxis()) {
       <div class="w-10 text-[11px] text-subtle text-right tabular-nums relative" aria-hidden="true" [style.height.px]="height()">
@@ -101,17 +112,6 @@
       </div>
     </div>
   </div>
-
-  @if (visible().length > 1) {
-    <ul class="flex flex-wrap justify-center text-xs text-muted mt-4 gap-4" aria-hidden="true">
-      @for (item of visible(); track item.name) {
-        <li class="flex items-center gap-1.5">
-          <span class="size-2 rounded-full" [style.background]="item.color"></span>
-          {{ item.name }}
-        </li>
-      }
-    </ul>
-  }
 
   <div class="sr-only">
     <table>

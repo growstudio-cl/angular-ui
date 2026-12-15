@@ -11,6 +11,7 @@ export * from './lib/card/card';
 export * from './lib/chart/chart';
 export * from './lib/chart/donut-chart';
 export * from './lib/checkbox/checkbox';
+export * from './lib/command/command';
 export * from './lib/data-table/data-table';
 export * from './lib/date-picker/date-picker';
 export * from './lib/date-range-picker/date-range-picker';

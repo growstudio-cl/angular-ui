@@ -33,6 +33,7 @@ export interface UiMessages {
   selectOption: string;
   search: string;
   noResults: string;
+  commandMenu: string;
   noOptions: string;
   selectedCount: (count: number) => string;
   breadcrumb: string;
@@ -91,6 +92,7 @@ export const UI_MESSAGES_ES: UiMessages = {
   selectOption: 'Selecciona una opción',
   search: 'Buscar...',
   noResults: 'Sin resultados',
+  commandMenu: 'Menú de comandos',
   noOptions: 'Sin opciones',
   selectedCount: (count) => `${count} seleccionados`,
   breadcrumb: 'Ruta de navegación',
@@ -162,6 +164,7 @@ export const UI_MESSAGES_EN: UiMessages = {
   selectOption: 'Select an option',
   search: 'Search...',
   noResults: 'No results',
+  commandMenu: 'Command menu',
   noOptions: 'No options',
   selectedCount: (count) => `${count} selected`,
   breadcrumb: 'Breadcrumb',

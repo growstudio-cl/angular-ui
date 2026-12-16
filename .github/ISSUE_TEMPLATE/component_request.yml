@@ -1,0 +1,23 @@
+name: Component request
+description: Suggest a new component or an option for an existing one.
+labels: [enhancement]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Component
+      placeholder: e.g. combobox, or a new option for dialog
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What do you need it for?
+      description: Describe the problem it solves in your app.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: References
+      description: Links to similar components (shadcn/ui, Radix, other libraries) or a screenshot.

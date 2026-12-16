@@ -1,0 +1,37 @@
+name: Bug report
+description: Something in a component or the CLI does not work as expected.
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component or command
+      placeholder: e.g. date-picker, npx @growstudio/angular-ui add
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `npx @growstudio/angular-ui add select`
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: angular-ui 0.8.1, Angular 22, Tailwind CSS 4, Node 22
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, logs or a link to a repository help a lot.

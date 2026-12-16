@@ -107,7 +107,7 @@ The fonts are Figtree and DM Sans (`@fontsource-variable/figtree` and `@fontsour
 
 ## Contributing
 
-Issues and pull requests are welcome. Before opening a pull request, run `npm test`.
+Issues and pull requests are welcome. Read the [contributing guide](CONTRIBUTING.md) to set up the project, and run `npm test` before opening a pull request.
 
 ## License
 

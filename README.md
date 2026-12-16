@@ -1,6 +1,25 @@
-# @growstudio/angular-ui
+<p align="center">
+  <img src="public/brand/banner.png" alt="Angular UI: Angular components with Tailwind CSS 4" width="100%">
+</p>
 
-Components for Angular 22 with Tailwind CSS 4 that are **copied into your project**. They are not a dependency: the code stays in your folder and you can change it however you want.
+<h1 align="center">@growstudio/angular-ui</h1>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@growstudio/angular-ui"><img alt="npm" src="https://img.shields.io/npm/v/@growstudio/angular-ui?color=00bc7d"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-fafafa?labelColor=0a0a0a"></a>
+  <a href="https://angularui.dev"><img alt="Documentation" src="https://img.shields.io/badge/docs-angularui.dev-fafafa?labelColor=0a0a0a"></a>
+</p>
+
+<p align="center"><strong>Signal-based Angular components with Tailwind CSS 4.</strong> Copy them into your project and make them yours.</p>
+
+<p align="center"><a href="https://angularui.dev">Documentation and live demos →</a></p>
+
+## Why Angular UI
+
+- **Yours to change.** No black box: every component is plain Angular code in your repository.
+- **Signals and signal forms.** Standalone components, no zone.js, no `NgModule`s.
+- **Tailwind CSS 4 theming.** Colors are named by their use (`bg-primary`, `text-subtle`, `border-line`) and live in one file.
+- **Dark mode and Spanish / English built in.**
 
 ## Getting started
 

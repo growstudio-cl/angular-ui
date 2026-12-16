@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/brand/banner.png" alt="Angular UI: Angular components with Tailwind CSS 4" width="100%">
+  <img src="public/brand/banner.webp" alt="Angular UI: Angular components with Tailwind CSS 4" width="100%">
 </p>
 
 <h1 align="center">@growstudio/angular-ui</h1>
